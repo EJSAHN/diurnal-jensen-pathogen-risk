@@ -1,0 +1,23 @@
+{
+  "n_surveys": 657,
+  "n_studies": 10,
+  "n_species": 11,
+  "mean_survey_DTR_c": 11.05,
+  "mean_survey_corr_T_RH": -0.796,
+  "thermal_mae_vs_hourly": {
+    "window_mean": 0.11972,
+    "dmid": 0.09157,
+    "d24": 0.08257,
+    "gc3": 0.01195,
+    "gc3m": 0.0057
+  },
+  "hygro_ramp_rel_err_vs_coupled_pct": {
+    "decoupled_pure_cov": 17.03,
+    "daily_naive": 38.58,
+    "month_naive": 63.97
+  },
+  "hygro_rh85_rel_err_vs_coupled_pct": {
+    "decoupled_pure_cov": 18.49,
+    "daily_naive": 63.42
+  }
+}

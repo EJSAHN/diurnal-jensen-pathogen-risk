@@ -1,0 +1,66 @@
+{
+  "source_pathogen_file": "41467_2020_16778_MOESM6_ESM.xlsx",
+  "source_pathogen_sheet": "Fig. 1 Cardinal Temperature",
+  "canonical_dataset_doi": "10.5061/dryad.tqjq2bvw6",
+  "source_article_doi": "10.1038/s41467-020-16778-5",
+  "raw_rows_total": 1172,
+  "raw_unique_species": 695,
+  "excluded_missing_cardinals": 430,
+  "excluded_non_monotonic": 6,
+  "valid_species_process_records": 736,
+  "primary_unique_species": 474,
+  "primary_fungi_species": 430,
+  "primary_oomycete_species": 44,
+  "primary_unique_genera": 210,
+  "primary_left_skewed_count": 405,
+  "primary_left_skewed_pct": 85.44,
+  "primary_t_inf1_median_c": 17.5,
+  "primary_t_inf1_iqr_c": [
+    13.3,
+    21.0
+  ],
+  "primary_t_opt_median_c": 25.0,
+  "primary_process_counts": {
+    "GC": 262,
+    "SG": 108,
+    "IN": 62,
+    "DD": 15,
+    "FR": 14,
+    "SP": 13
+  },
+  "pathogen_split_counts": {
+    "pilot_species": 97,
+    "held_out_species": 377,
+    "pilot_genera": 49,
+    "held_out_genera": 161,
+    "genus_overlap": 0,
+    "pilot_fungi": 86,
+    "pilot_oomycete": 11,
+    "held_out_fungi": 344,
+    "held_out_oomycete": 33
+  },
+  "weather_archive": {
+    "source": "ERA5 reanalysis via Open-Meteo Historical Weather API",
+    "date_range": [
+      "1995-01-01",
+      "2024-12-31"
+    ],
+    "n_years": 30,
+    "n_sites_total": 48,
+    "n_clusters_total": 16,
+    "n_continents_held_out": 6,
+    "pilot_clusters": 4,
+    "pilot_sites": 12,
+    "held_out_clusters": 12,
+    "held_out_sites": 36,
+    "min_pilot_to_heldout_separation_km": 1314.1,
+    "matrix_shape": [
+      48,
+      262992
+    ],
+    "total_hourly_observations": 12623616,
+    "missing_hourly_values": 0
+  },
+  "min_lower_margin_c": 2.0,
+  "min_upper_margin_c": 0.5
+}

@@ -1,0 +1,113 @@
+{
+  "manifest_type": "R4_FINAL_NCC_SUBMISSION_FREEZE",
+  "generated_utc": "2026-11-30T01:03:55Z",
+  "target_primary": "Nature Climate Change (Article)",
+  "target_transfer": "Nature Communications",
+  "github_repo": "https://github.com/EJSAHN/diurnal-jensen-pathogen-risk",
+  "upstream_data_freeze": {
+    "path": "results\\FREEZE_MANIFEST_R4.json",
+    "sha256": "a2b09115851aec080c42f89d4cb868ee9c7b58bb0f5fd2bb4a36b301deab667c"
+  },
+  "submission_artifacts": [
+    {
+      "path": "manuscript_r4/Manuscript_Diurnal_Jensen_R4_NatureFamily.docx",
+      "size_bytes": 3773497,
+      "sha256": "46a9f311924b9d99bd6d392bef2070f1cec1b4a455eab70e2a879c898091630a"
+    },
+    {
+      "path": "manuscript_r4/Manuscript_Diurnal_Jensen_R4_NatureFamily.md",
+      "size_bytes": 49338,
+      "sha256": "71b1db32e75ac12b9cc66cd83e7cf7a5eef73143684ce0c830f360a9dbd90ea2"
+    },
+    {
+      "path": "manuscript_r4/Supplementary_Information_R4.docx",
+      "size_bytes": 56624,
+      "sha256": "9af832f5b5b0c57388c890a55ff9c93d73b9608aaabfc732e0c2715242117946"
+    },
+    {
+      "path": "manuscript_r4/Supplementary_Data_1_R4.zip",
+      "size_bytes": 254473,
+      "sha256": "4a25b5aab09420d7c8bd541a3489417e01862a580ba0988c17670a8c60c5723f"
+    },
+    {
+      "path": "manuscript_r4/Cover_Letter_NatureClimateChange_R4.docx",
+      "size_bytes": 38686,
+      "sha256": "6dadf2097911282069b17402173fa085ded0e72f61eb73605be71f7a5ac2060a"
+    },
+    {
+      "path": "manuscript_r4/Cover_Letter_NatureCommunications_R4.docx",
+      "size_bytes": 38693,
+      "sha256": "6b89e6f369105fa15f568a6f0bb6972d78dbcafc3c0068bd66fbd2f2e638e033"
+    },
+    {
+      "path": "manuscript_r4/manuscript_r4_qa_audit.json",
+      "size_bytes": 2280,
+      "sha256": "a1e31c87149679b83b80eeb403fd117226691d6aeab7cfd73a54d483b032336b"
+    },
+    {
+      "path": "figures_r4/Fig1_Global_Mechanism_and_Spatial_Bias.png",
+      "size_bytes": 743079,
+      "sha256": "133a6610f1240a8b1379a4f3fe63bcb8b21bc00d92c3661c6a6ef78430ae3118"
+    },
+    {
+      "path": "figures_r4/Fig1_Global_Mechanism_and_Spatial_Bias.pdf",
+      "size_bytes": 206311,
+      "sha256": "b1320aba78ff860af3531f0a3c60e03d6c93e4648b364ca3ae63a2372ebe582f"
+    },
+    {
+      "path": "figures_r4/Fig2_Estimator_Hierarchy_BiasCorrection_Sensitivities.png",
+      "size_bytes": 811254,
+      "sha256": "4e7102c37e8fa0e4fdad0c86ff0940f35bc04a36699db665822279336ce8844f"
+    },
+    {
+      "path": "figures_r4/Fig2_Estimator_Hierarchy_BiasCorrection_Sensitivities.pdf",
+      "size_bytes": 68281,
+      "sha256": "f8d2da4516052acc4d6e3142c87043a0decc7b4cd33b68c65b1a921f104dd9c4"
+    },
+    {
+      "path": "figures_r4/Fig3_ERA5_1h_DiscreteRef_and_Station_Audits.png",
+      "size_bytes": 892747,
+      "sha256": "74fb94763e3e1fe23fea8d18fd77b860911eec910ef16a362190caa6ed588be1"
+    },
+    {
+      "path": "figures_r4/Fig3_ERA5_1h_DiscreteRef_and_Station_Audits.pdf",
+      "size_bytes": 66199,
+      "sha256": "bc465095469e099d4d43da7336860b7436e740c906156db7d6d01bd7cda12afd"
+    },
+    {
+      "path": "figures_r4/Fig4_HygroThermal_Covariance_Global_Shifts.png",
+      "size_bytes": 876085,
+      "sha256": "9d1ee9a96591e02926523399ed337079c33427d80292eb7b2608a6585e5dffa4"
+    },
+    {
+      "path": "figures_r4/Fig4_HygroThermal_Covariance_Global_Shifts.pdf",
+      "size_bytes": 161678,
+      "sha256": "2af00d22dd2822c1a6867261f8614904ddc22e39570d66a127a973ca7fea8bbc"
+    },
+    {
+      "path": "figures_r4/Fig5_Coffee_Rust_Bebber2016_Case_Study.png",
+      "size_bytes": 854374,
+      "sha256": "a137ae43ab7e81b101185949a061b6540fb7c77237da028a7b6cf5f3c6250df8"
+    },
+    {
+      "path": "figures_r4/Fig5_Coffee_Rust_Bebber2016_Case_Study.pdf",
+      "size_bytes": 78787,
+      "sha256": "5da05119209c48dc5a809c550b4ab6cd10fa2dcf27f469fb722568c0ed495d2b"
+    },
+    {
+      "path": "figures_r4/figures_r4_audit.json",
+      "size_bytes": 2497,
+      "sha256": "84d9215f5313170c4a52f40d59d3924fad08d31e58d447f20f4809f25dad6ef2"
+    },
+    {
+      "path": "code/18_generate_publication_figures_r4.py",
+      "size_bytes": 54492,
+      "sha256": "5ef62d76001cbf84f1ede12c60f1237861652338bef51d6df77e45c25a02cb65"
+    },
+    {
+      "path": "code/19_build_manuscript_r4.py",
+      "size_bytes": 125725,
+      "sha256": "3e34ba040549bdb167226ba25fbce63807c9b85ea50e996ad404b55255b5bcea"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "script": "resummarize_era5_1h_r4.py",
+  "package_version": "2.0.2_posthoc_r4",
+  "status": "DONE",
+  "source_run_dir": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0",
+  "source_v3_arrays_npz": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/era5_1h_direct_truth_v3/era5_1h_direct_truth_arrays_v3.npz",
+  "output_dir": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/era5_1h_r4_summary",
+  "period": "1985-2014",
+  "expected_days": 10957,
+  "n_crop_cells": 9287,
+  "n_retained_curves": 47,
+  "era5_reference_terminology": "Hourly ERA5 discrete reference (24-point 1h values on 1.5-deg conservatively regridded land cells; longitude-rounded integer-hour local-solar day). MAE measures 30-year climatological period-mean spatial error (not daily or annual forecast error). Daily Tmin/Tmax/Tmean derive from 24-point discrete hourly values (narrower than continuous station thermometer extrema, quantified separately in the local GHCN-Daily/ASOS station audit).",
+  "phase_dependence_notice": "3-hourly sampling discretization error depends on UTC phase (p0, p1, p2) and source stratum; all three UTC phases and Local-Solar p0 are reported alongside GC3-M.",
+  "fixed_24h_mask_audit": {
+    "mask_policy": "fixed_24hr_active_mask_ge_0p01_intersected_with_joint_finite_day_convention",
+    "active_threshold": 0.01,
+    "utc_fixed_24hr_active_pairs_all47": 425774,
+    "utc_unfixed_8pt_only_pairs_prevented": 286,
+    "utc_unfixed_24hr_only_pairs_retained": 88,
+    "loc_fixed_24hr_active_pairs_all47": 425774,
+    "loc_unfixed_8pt_only_pairs_prevented": 198,
+    "loc_unfixed_24hr_only_pairs_retained": 128,
+    "n_cross_ref_comparisons_checked": 936,
+    "max_active_pair_count_diff": 0,
+    "max_denominator_ha_diff": 0.0,
+    "FIXED_24H_MASK_EQUALITY_PASS": true
+  },
+  "v202_era5_benchmark_crosscheck": {
+    "24hr_utc": {
+      "v202_key": "era5_ann_therm_24hr",
+      "n_finite_compared": 436489,
+      "expected_total": 436489,
+      "max_abs_diff": 0.0,
+      "pass": true
+    },
+    "8pt_p0_utc": {
+      "v202_key": "era5_ann_therm_8hr_p0",
+      "n_finite_compared": 436489,
+      "expected_total": 436489,
+      "max_abs_diff": 0.0,
+      "pass": true
+    },
+    "8pt_p1_utc": {
+      "v202_key": "era5_ann_therm_8hr_p1",
+      "n_finite_compared": 436489,
+      "expected_total": 436489,
+      "max_abs_diff": 0.0,
+      "pass": true
+    },
+    "8pt_p2_utc": {
+      "v202_key": "era5_ann_therm_8hr_p2",
+      "n_finite_compared": 436489,
+      "expected_total": 436489,
+      "max_abs_diff": 0.0,
+      "pass": true
+    },
+    "4pt_6h_utc": {
+      "v202_key": "era5_ann_therm_6hr",
+      "n_finite_compared": 436489,
+      "expected_total": 436489,
+      "max_abs_diff": 0.0,
+      "pass": true
+    }
+  },
+  "decision_manifest": {
+    "decision_version": "R4_SOURCE_AUDIT_2026-11-29",
+    "decision_csv": "<HPC_PROJECT_ROOT>/tools/CODE2_v202_posthoc_r4/inputs/PATHOGEN_51_FINAL_RECOMMENDATION_R4.csv",
+    "decision_csv_sha256": "c1a2e7fe1725155501da291d7c6f27fc44733b72a7abfec85d800e0dda3fba5d",
+    "worker_species_csv": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/inputs/curated_51_pathogens_v2.csv",
+    "worker_species_csv_sha256": "7e764b974c0f698a08f8a6b3494413844ab378969a12536789cd5948953454db",
+    "n_total_source_curves": 51,
+    "n_retained_curves": 47,
+    "n_retained_IN": 26,
+    "n_retained_SG": 21,
+    "n_crop_attributed_curves": 43,
+    "n_crop_attributed_IN": 24,
+    "n_crop_attributed_SG": 19,
+    "n_function_only_curves": 4,
+    "n_excluded_curves": 4,
+    "excluded_species_indices": [
+      29,
+      40,
+      49,
+      50
+    ],
+    "excluded_species_names": [
+      "ustilago tritici",
+      "erysiphe polygoni",
+      "phomopsis phaseoli",
+      "hemileia vastatrix"
+    ],
+    "function_only_species_indices": [
+      0,
+      23,
+      36,
+      38
+    ],
+    "function_only_species_names": [
+      "rhizoctonia solani",
+      "ceratocystis fimbriata",
+      "fusarium fujikuroi",
+      "colletotrichum gloeosporioides"
+    ],
+    "aerial_in_example_indices": [
+      2,
+      7,
+      9
+    ],
+    "taxon_mapping_unresolved_indices": [
+      30
+    ],
+    "legacy_source_conflict_indices": [
+      48
+    ],
+    "active_crops_linked": [
+      "barley",
+      "cacao",
+      "canola",
+      "maize",
+      "potato",
+      "rice",
+      "sorghum",
+      "soybean",
+      "wheat"
+    ],
+    "n_active_crops_linked": 9,
+    "coffee_linked_curves": 0,
+    "pairs_by_crop": {
+      "wheat": 13,
+      "rice": 6,
+      "maize": 14,
+      "potato": 7,
+      "soybean": 4,
+      "sorghum": 7,
+      "barley": 10,
+      "canola": 5,
+      "cacao": 2
+    },
+    "n_retained_pairs_10crops": 68,
+    "n_retained_pairs_9crops_primary": 68,
+    "n_retained_pairs_8crops_annual": 66,
+    "author_decision_counts": {
+      "PENDING_AUTHOR_REVIEW": 51
+    },
+    "pending_author_review_count": 51,
+    "author_review_complete": false,
+    "author_review_notice": "Decision manifest still carries PENDING_AUTHOR_REVIEW; numeric outputs are audit-ready post-hoc evaluations awaiting explicit author sign-off."
+  },
+  "elapsed_seconds": 38.49,
+  "finished_utc": "2026-11-29T22:42:17Z"
+}

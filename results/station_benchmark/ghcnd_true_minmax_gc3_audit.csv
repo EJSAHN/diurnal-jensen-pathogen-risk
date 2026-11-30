@@ -1,0 +1,7 @@
+cluster_id,ghcnh_id,ghcnd_id,ghcnd_name,sep_km,n_overlap_days,dtr_hourly_c,dtr_ghcnd_thermometer_c,dtr_excess_ghcnd_minus_hr_c,tmid_diff_ghcnd_minus_hr_c,mae_dmid_from_hourly,mae_gc3_from_hourly,mae_pl_from_hourly,mae_gc3m_from_hourly,mae_dmid_from_ghcnd,mae_gc3_from_ghcnd,mae_pl_from_ghcnd,gc3_red_vs_dmid_ghcnd_pct,obs_day_alignment_group
+H05_Argentina_Pampas,ARI0000SAOM,ARM00087467,MARCOS JUAREZ,0.05,489,12.077,15.508,3.431,1.487,0.03486,0.009365,0.008272,0.003607,0.076513,0.042777,0.035027,44.09,obs_day_shifted_3_AU_AR_IN
+H06_US_Plains_SorghumWheat,USW00053926,USW00053926,STILLWATER 2 W,0.0,1805,12.416,13.386,0.97,-0.029,0.028503,0.001588,0.006082,0.000549,0.027146,0.004897,0.012019,81.96,midnight_aligned_3_US_CA_HU
+H07_Canada_Prairies,CAN04057152,CAN04057152,SASKATOON INTL A,0.09,1780,12.15,12.986,0.836,-0.013,0.01985,0.004769,0.003269,0.00141,0.019814,0.005274,0.005516,73.38,midnight_aligned_3_US_CA_HU
+H09_Central_Europe_Continental,HUI0000LHDC,HUE00152440,DEBRECEN AIRPORT,0.39,729,9.36,10.212,0.851,0.193,0.022379,0.002982,0.004926,0.001097,0.027803,0.006775,0.008244,75.63,midnight_aligned_3_US_CA_HU
+H10_IndoGangetic_RiceWheat,INI0000VILK,IN023351400,LUCKNOW/AMAUSI,1.33,573,10.524,12.639,2.115,0.467,0.033135,0.010698,0.00864,0.003563,0.033446,0.033628,0.031184,-0.54,obs_day_shifted_3_AU_AR_IN
+H12_SE_Australia_Wheatbelt,ASU095719-1,ASN00065070,DUBBO AIRPORT AWS,0.5,1808,13.614,14.511,0.896,0.294,0.048338,0.007898,0.005055,0.001899,0.05415,0.012309,0.009146,77.27,obs_day_shifted_3_AU_AR_IN

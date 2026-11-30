@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime caches & downloaded external data (keep ONLY canonical station match JSON)
+scratch/*
+!scratch/ghcnh_matched_stations.json
+
+# Large downloaded / intermediate climate archives
+*.nc
+*.nc4
+*.zarr/
+*.grib
+*.tif
+*.npz
+*.zip
+manuscript_r4/

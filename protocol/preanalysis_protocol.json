@@ -1,0 +1,122 @@
+{
+  "protocol_version": "2.0_post_external_review",
+  "project_id": "07_diurnal_jensen_pathogen_risk",
+  "registration_status": "locally_frozen_sha256_not_externally_registered_on_OSF",
+  "superseded_v1_utc_protocol_sha256": "38e7f49f9cb21791dfc843b6a0624acf98b1a66dde22c7ca74ef129e522be19a",
+  "v2_revision_disclosure": "Following independent external review of v1, two structural defects were corrected and refrozen as v2: (1) daily aggregation windows were changed from UTC calendar days to local mean-solar days (UTC + round(lon/15) h); (2) Parton-Logan nocturnal cooling duration was corrected to exact C^0 continuity (nl_eff = 24 - t_ss + t_min_h) and calibrated under both pure temperature-waveform RMSE (PL_temp) and daily thermal-suitability RMSE (PL_risk) strictly on the 12 pilot sites. v1 UTC results are preserved and reported alongside v2 in Supplementary Data S1.",
+  "random_seed": 20261127,
+  "primary_tpc_model": {
+    "family": "Yan-Hunt (1999) / Chaloner et al. (2020, 2021) Beta thermal performance curve",
+    "shape_exponent_a": 1.0,
+    "sensitivity_shape_exponent_a": 2.0
+  },
+  "data_sources": {
+    "pathogen_cardinal_temperatures": {
+      "canonical_dataset_doi": "10.5061/dryad.tqjq2bvw6",
+      "source_article_doi": "10.1038/s41467-020-16778-5",
+      "source_file": "41467_2020_16778_MOESM6_ESM.xlsx",
+      "source_sheet": "Fig. 1 Cardinal Temperature",
+      "process_priority": [
+        "IN",
+        "SG",
+        "DD",
+        "SP",
+        "FR",
+        "GC"
+      ],
+      "primary_unique_species": 474,
+      "valid_species_process_records": 736
+    },
+    "meteorology": {
+      "source": "ERA5 reanalysis hourly 2m temperature via Open-Meteo Historical Weather API",
+      "date_range": [
+        "1995-01-01",
+        "2024-12-31"
+      ],
+      "n_years": 30,
+      "day_definition": "local_solar",
+      "open_meteo_downscaling": "default_90m_dem",
+      "n_clusters_total": 16,
+      "n_sites_total": 48
+    }
+  },
+  "two_way_disjoint_split": {
+    "pilot_clusters": [
+      "P01_Ethiopia_Highland_Coffee",
+      "P02_California_CentralValley",
+      "P03_NorthChina_Plain_Grain",
+      "P04_Brazil_Bahia_Cacao"
+    ],
+    "held_out_clusters": [
+      "H01_CoteDIvoire_Cacao",
+      "H02_SouthAfrica_Highveld",
+      "H03_Andes_Highland_Potato",
+      "H04_Colombia_Andes_Coffee",
+      "H05_Argentina_Pampas",
+      "H06_US_Plains_SorghumWheat",
+      "H07_Canada_Prairies",
+      "H08_NW_Europe_Maritime",
+      "H09_Central_Europe_Continental",
+      "H10_IndoGangetic_RiceWheat",
+      "H11_SEAsia_Lowland_Rice",
+      "H12_SE_Australia_Wheatbelt"
+    ],
+    "pilot_n_sites": 12,
+    "held_out_n_sites": 36,
+    "min_pilot_to_heldout_distance_km": 1314.1,
+    "pilot_n_species": 97,
+    "held_out_n_species": 377,
+    "pilot_n_genera": 49,
+    "held_out_n_genera": 161,
+    "genus_overlap": 0,
+    "held_out_species_list_sha256": "0e94b747d76b53ab3a9790c599e4861dff0d9497c1cb20d3b6658870978539b3"
+  },
+  "pilot_calibrated_parton_logan_params": {
+    "a_lag_hours_after_noon": 2.7497,
+    "b_lag_hours_after_sunrise": 1.5962,
+    "c_nighttime_decay": 1.8441,
+    "temp_calibrated_params": {
+      "a_lag": 2.6893,
+      "b_lag": 0.9154,
+      "c_decay": 2.0756
+    },
+    "default_literature_params": {
+      "a_lag": 1.86,
+      "b_lag": -0.17,
+      "c_decay": 2.2
+    },
+    "pilot_calibration_diagnostics": {
+      "pilot_mae_30yr_daily_mid": 0.047832,
+      "pilot_mae_30yr_daily_true24": 0.041713,
+      "pilot_mae_30yr_gc3": 0.012964,
+      "pilot_mae_30yr_gc3m": 0.003247,
+      "pilot_mae_30yr_pl_default": 0.009005,
+      "pilot_mae_30yr_pl_temp": 0.007981,
+      "pilot_mae_30yr_pl_risk": 0.006182,
+      "pilot_gc3_error_reduction_vs_dmid_pct": 72.9,
+      "pilot_hourly_temp_rmse_c": {
+        "cosine_14h30": 1.7442,
+        "pl_default": 1.6907,
+        "pl_temp_calibrated": 1.4217,
+        "pl_risk_calibrated": 1.4819
+      },
+      "pilot_daily_suitability_rmse": {
+        "pl_default": 0.03392,
+        "pl_temp_calibrated": 0.032869,
+        "pl_risk_calibrated": 0.031776
+      }
+    }
+  },
+  "hypotheses": {
+    "H1_diurnal_jensen_sign_reversal": "Exact support-contained convex vs concave sign reversal and finite-amplitude crossover diagnostics across K=12 held-out clusters.",
+    "H2_asymmetric_warming_trend_bias": "30-year (1995-2024) OLS, Newey-West HAC, and Theil-Sen trend errors and sign reversals across K=12 clusters, plus empirical evaluation of the leading-order trend-bias diagnostic.",
+    "H3_thermal_suitability_ranking": "Host-restricted (USDA NFC) and host-agnostic thermal-suitability ranking fidelity (Spearman rho, normalized rank error, tie-aware Top-1, Top-k Jaccard, Top-1 selection regret).",
+    "H4_quadrature_and_diurnal_asymmetry": "30-year mean MAE, year-by-year annual MAE, daily RMSE/MAE, and direct daily quadrature (GC3-Qref) vs waveform (Qref-hourly) decomposition across 2-input (GC3, PL) and 3-input (GC3-M) estimators.",
+    "H5_boundary_conditions": "Local mean-solar diurnal asymmetry, midnight-to-midnight frontal shifts, and stenothermal cardinal truncation boundaries."
+  },
+  "inference_unit": {
+    "primary_unit": "K=12 held-out agroclimatic clusters across 6 continents",
+    "primary_test": "Exact two-sided paired sign-flip permutation test (2^12 = 4096 enumerations; min P = 0.00048828125)",
+    "secondary_test": "Exact two-sided Wilcoxon signed-rank test across K=12 clusters"
+  }
+}

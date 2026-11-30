@@ -1,0 +1,282 @@
+[
+  {
+    "source_id": "BCC-CSM2-MR",
+    "member_id": "r1i1p1f1",
+    "grid_label": "gn",
+    "modeling_center": "BCC",
+    "sftlf_zstore": "s3://cmip6-pds/CMIP6/GMMIP/BCC/BCC-CSM2-MR/hist-resIPO/r1i1p1f1/fx/sftlf/gn/v20190613/",
+    "sftlf_shape": [
+      160,
+      320
+    ],
+    "sftlf_units": "%",
+    "ps_amon_stores": {
+      "historical": "s3://cmip6-pds/CMIP6/CMIP/BCC/BCC-CSM2-MR/historical/r1i1p1f1/Amon/ps/gn/v20181126/",
+      "ssp245": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp245/r1i1p1f1/Amon/ps/gn/v20190314/",
+      "ssp585": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp585/r1i1p1f1/Amon/ps/gn/v20190314/"
+    },
+    "ps_3hr_hist_zstore": null,
+    "stores": {
+      "3hr_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/BCC/BCC-CSM2-MR/historical/r1i1p1f1/3hr/tas/gn/v20181127/",
+      "3hr_historical_huss": "s3://cmip6-pds/CMIP6/CMIP/BCC/BCC-CSM2-MR/historical/r1i1p1f1/3hr/huss/gn/v20181127/",
+      "3hr_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp245/r1i1p1f1/3hr/tas/gn/v20190315/",
+      "3hr_ssp245_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp245/r1i1p1f1/3hr/huss/gn/v20190315/",
+      "3hr_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp585/r1i1p1f1/3hr/tas/gn/v20190318/",
+      "3hr_ssp585_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp585/r1i1p1f1/3hr/huss/gn/v20190318/",
+      "day_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/BCC/BCC-CSM2-MR/historical/r1i1p1f1/day/tas/gn/v20181126/",
+      "day_historical_tasmin": "s3://cmip6-pds/CMIP6/CMIP/BCC/BCC-CSM2-MR/historical/r1i1p1f1/day/tasmin/gn/v20181126/",
+      "day_historical_tasmax": "s3://cmip6-pds/CMIP6/CMIP/BCC/BCC-CSM2-MR/historical/r1i1p1f1/day/tasmax/gn/v20181126/",
+      "day_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp245/r1i1p1f1/day/tas/gn/v20190318/",
+      "day_ssp245_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp245/r1i1p1f1/day/tasmin/gn/v20190318/",
+      "day_ssp245_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp245/r1i1p1f1/day/tasmax/gn/v20190318/",
+      "day_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp585/r1i1p1f1/day/tas/gn/v20190318/",
+      "day_ssp585_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp585/r1i1p1f1/day/tasmin/gn/v20190318/",
+      "day_ssp585_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/BCC/BCC-CSM2-MR/ssp585/r1i1p1f1/day/tasmax/gn/v20190318/"
+    }
+  },
+  {
+    "source_id": "CNRM-CM6-1",
+    "member_id": "r1i1p1f2",
+    "grid_label": "gr",
+    "modeling_center": "CNRM-CERFACS",
+    "sftlf_zstore": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/historical/r29i1p1f2/fx/sftlf/gr/v20200529/",
+    "sftlf_shape": [
+      128,
+      256
+    ],
+    "sftlf_units": "%",
+    "ps_amon_stores": {
+      "historical": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/historical/r1i1p1f2/Amon/ps/gr/v20180917/",
+      "ssp245": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp245/r1i1p1f2/Amon/ps/gr/v20190219/",
+      "ssp585": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp585/r1i1p1f2/Amon/ps/gr/v20190219/"
+    },
+    "ps_3hr_hist_zstore": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/historical/r1i1p1f2/3hr/ps/gr/v20180917/",
+    "stores": {
+      "3hr_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/historical/r1i1p1f2/3hr/tas/gr/v20180917/",
+      "3hr_historical_huss": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/historical/r1i1p1f2/3hr/huss/gr/v20180917/",
+      "3hr_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp245/r1i1p1f2/3hr/tas/gr/v20190219/",
+      "3hr_ssp245_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp245/r1i1p1f2/3hr/huss/gr/v20190219/",
+      "3hr_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp585/r1i1p1f2/3hr/tas/gr/v20190219/",
+      "3hr_ssp585_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp585/r1i1p1f2/3hr/huss/gr/v20190219/",
+      "day_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/historical/r1i1p1f2/day/tas/gr/v20180917/",
+      "day_historical_tasmin": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/historical/r1i1p1f2/day/tasmin/gr/v20180917/",
+      "day_historical_tasmax": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-CM6-1/historical/r1i1p1f2/day/tasmax/gr/v20180917/",
+      "day_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp245/r1i1p1f2/day/tas/gr/v20190219/",
+      "day_ssp245_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp245/r1i1p1f2/day/tasmin/gr/v20190219/",
+      "day_ssp245_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp245/r1i1p1f2/day/tasmax/gr/v20190219/",
+      "day_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp585/r1i1p1f2/day/tas/gr/v20190219/",
+      "day_ssp585_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp585/r1i1p1f2/day/tasmin/gr/v20190219/",
+      "day_ssp585_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-CM6-1/ssp585/r1i1p1f2/day/tasmax/gr/v20190219/"
+    }
+  },
+  {
+    "source_id": "CNRM-ESM2-1",
+    "member_id": "r1i1p1f2",
+    "grid_label": "gr",
+    "modeling_center": "CNRM-CERFACS",
+    "sftlf_zstore": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/esm-hist/r1i1p1f3/fx/sftlf/gr/v20200715/",
+    "sftlf_shape": [
+      128,
+      256
+    ],
+    "sftlf_units": "%",
+    "ps_amon_stores": {
+      "historical": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/Amon/ps/gr/v20181206/",
+      "ssp245": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp245/r1i1p1f2/Amon/ps/gr/v20190328/",
+      "ssp585": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp585/r1i1p1f2/Amon/ps/gr/v20191021/"
+    },
+    "ps_3hr_hist_zstore": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/3hr/ps/gr/v20181206/",
+    "stores": {
+      "3hr_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/3hr/tas/gr/v20181206/",
+      "3hr_historical_huss": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/3hr/huss/gr/v20181206/",
+      "3hr_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp245/r1i1p1f2/3hr/tas/gr/v20190328/",
+      "3hr_ssp245_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp245/r1i1p1f2/3hr/huss/gr/v20190328/",
+      "3hr_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp585/r1i1p1f2/3hr/tas/gr/v20191021/",
+      "3hr_ssp585_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp585/r1i1p1f2/3hr/huss/gr/v20191021/",
+      "day_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/day/tas/gr/v20181206/",
+      "day_historical_tasmin": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/day/tasmin/gr/v20181206/",
+      "day_historical_tasmax": "s3://cmip6-pds/CMIP6/CMIP/CNRM-CERFACS/CNRM-ESM2-1/historical/r1i1p1f2/day/tasmax/gr/v20181206/",
+      "day_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp245/r1i1p1f2/day/tas/gr/v20190328/",
+      "day_ssp245_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp245/r1i1p1f2/day/tasmin/gr/v20190328/",
+      "day_ssp245_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp245/r1i1p1f2/day/tasmax/gr/v20190328/",
+      "day_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp585/r1i1p1f2/day/tas/gr/v20191021/",
+      "day_ssp585_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp585/r1i1p1f2/day/tasmin/gr/v20191021/",
+      "day_ssp585_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/CNRM-CERFACS/CNRM-ESM2-1/ssp585/r1i1p1f2/day/tasmax/gr/v20191021/"
+    }
+  },
+  {
+    "source_id": "CanESM5",
+    "member_id": "r1i1p2f1",
+    "grid_label": "gn",
+    "modeling_center": "CCCma",
+    "sftlf_zstore": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp370/r23i1p2f1/fx/sftlf/gn/v20190429/",
+    "sftlf_shape": [
+      64,
+      128
+    ],
+    "sftlf_units": "%",
+    "ps_amon_stores": {
+      "historical": "s3://cmip6-pds/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/Amon/ps/gn/v20190429/",
+      "ssp245": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp245/r1i1p2f1/Amon/ps/gn/v20190429/",
+      "ssp585": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp585/r1i1p2f1/Amon/ps/gn/v20190429/"
+    },
+    "ps_3hr_hist_zstore": "s3://cmip6-pds/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/3hr/ps/gn/v20190429/",
+    "stores": {
+      "3hr_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/3hr/tas/gn/v20190429/",
+      "3hr_historical_huss": "s3://cmip6-pds/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/3hr/huss/gn/v20190429/",
+      "3hr_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp245/r1i1p2f1/3hr/tas/gn/v20190429/",
+      "3hr_ssp245_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp245/r1i1p2f1/3hr/huss/gn/v20190429/",
+      "3hr_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp585/r1i1p2f1/3hr/tas/gn/v20190429/",
+      "3hr_ssp585_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp585/r1i1p2f1/3hr/huss/gn/v20190429/",
+      "day_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/day/tas/gn/v20190429/",
+      "day_historical_tasmin": "s3://cmip6-pds/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/day/tasmin/gn/v20190429/",
+      "day_historical_tasmax": "s3://cmip6-pds/CMIP6/CMIP/CCCma/CanESM5/historical/r1i1p2f1/day/tasmax/gn/v20190429/",
+      "day_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp245/r1i1p2f1/day/tas/gn/v20190429/",
+      "day_ssp245_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp245/r1i1p2f1/day/tasmin/gn/v20190429/",
+      "day_ssp245_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp245/r1i1p2f1/day/tasmax/gn/v20190429/",
+      "day_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp585/r1i1p2f1/day/tas/gn/v20190429/",
+      "day_ssp585_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp585/r1i1p2f1/day/tasmin/gn/v20190429/",
+      "day_ssp585_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/CCCma/CanESM5/ssp585/r1i1p2f1/day/tasmax/gn/v20190429/"
+    }
+  },
+  {
+    "source_id": "EC-Earth3",
+    "member_id": "r13i1p1f1",
+    "grid_label": "gr",
+    "modeling_center": "EC-Earth",
+    "sftlf_zstore": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3/piControl/r1i1p1f1/fx/sftlf/gr/v20200312/",
+    "sftlf_shape": [
+      256,
+      512
+    ],
+    "sftlf_units": "%",
+    "ps_amon_stores": {
+      "historical": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3/historical/r13i1p1f1/Amon/ps/gr/v20200201/",
+      "ssp245": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp245/r13i1p1f1/Amon/ps/gr/v20200201/",
+      "ssp585": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp585/r13i1p1f1/Amon/ps/gr/v20200201/"
+    },
+    "ps_3hr_hist_zstore": null,
+    "stores": {
+      "3hr_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3/historical/r13i1p1f1/3hr/tas/gr/v20200201/",
+      "3hr_historical_huss": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3/historical/r13i1p1f1/3hr/huss/gr/v20200201/",
+      "3hr_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp245/r13i1p1f1/3hr/tas/gr/v20200201/",
+      "3hr_ssp245_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp245/r13i1p1f1/3hr/huss/gr/v20200201/",
+      "3hr_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp585/r13i1p1f1/3hr/tas/gr/v20200201/",
+      "3hr_ssp585_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp585/r13i1p1f1/3hr/huss/gr/v20200201/",
+      "day_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3/historical/r13i1p1f1/day/tas/gr/v20200201/",
+      "day_historical_tasmin": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3/historical/r13i1p1f1/day/tasmin/gr/v20200201/",
+      "day_historical_tasmax": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3/historical/r13i1p1f1/day/tasmax/gr/v20200201/",
+      "day_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp245/r13i1p1f1/day/tas/gr/v20200201/",
+      "day_ssp245_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp245/r13i1p1f1/day/tasmin/gr/v20200201/",
+      "day_ssp245_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp245/r13i1p1f1/day/tasmax/gr/v20200201/",
+      "day_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp585/r13i1p1f1/day/tas/gr/v20200201/",
+      "day_ssp585_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp585/r13i1p1f1/day/tasmin/gr/v20200201/",
+      "day_ssp585_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3/ssp585/r13i1p1f1/day/tasmax/gr/v20200201/"
+    }
+  },
+  {
+    "source_id": "MPI-ESM1-2-HR",
+    "member_id": "r1i1p1f1",
+    "grid_label": "gn",
+    "modeling_center": "MPI-M",
+    "sftlf_zstore": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-HR/historical/r5i1p1f1/fx/sftlf/gn/v20190710/",
+    "sftlf_shape": [
+      192,
+      384
+    ],
+    "sftlf_units": "%",
+    "ps_amon_stores": {
+      "historical": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-HR/historical/r1i1p1f1/Amon/ps/gn/v20190710/",
+      "ssp245": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp245/r1i1p1f1/Amon/ps/gn/v20190710/",
+      "ssp585": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp585/r1i1p1f1/Amon/ps/gn/v20190710/"
+    },
+    "ps_3hr_hist_zstore": null,
+    "stores": {
+      "3hr_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-HR/historical/r1i1p1f1/3hr/tas/gn/v20190710/",
+      "3hr_historical_huss": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-HR/historical/r1i1p1f1/3hr/huss/gn/v20190710/",
+      "3hr_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp245/r1i1p1f1/3hr/tas/gn/v20190710/",
+      "3hr_ssp245_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp245/r1i1p1f1/3hr/huss/gn/v20190710/",
+      "3hr_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp585/r1i1p1f1/3hr/tas/gn/v20190710/",
+      "3hr_ssp585_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp585/r1i1p1f1/3hr/huss/gn/v20190710/",
+      "day_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-HR/historical/r1i1p1f1/day/tas/gn/v20190710/",
+      "day_historical_tasmin": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-HR/historical/r1i1p1f1/day/tasmin/gn/v20190710/",
+      "day_historical_tasmax": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-HR/historical/r1i1p1f1/day/tasmax/gn/v20190710/",
+      "day_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp245/r1i1p1f1/day/tas/gn/v20190710/",
+      "day_ssp245_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp245/r1i1p1f1/day/tasmin/gn/v20190710/",
+      "day_ssp245_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp245/r1i1p1f1/day/tasmax/gn/v20190710/",
+      "day_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp585/r1i1p1f1/day/tas/gn/v20190710/",
+      "day_ssp585_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp585/r1i1p1f1/day/tasmin/gn/v20190710/",
+      "day_ssp585_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/DKRZ/MPI-ESM1-2-HR/ssp585/r1i1p1f1/day/tasmax/gn/v20190710/"
+    }
+  },
+  {
+    "source_id": "EC-Earth3-Veg",
+    "member_id": "r1i1p1f1",
+    "grid_label": "gr",
+    "modeling_center": "EC-Earth",
+    "sftlf_zstore": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3-Veg/1pctCO2/r1i1p1f1/fx/sftlf/gr/v20200325/",
+    "sftlf_shape": [
+      256,
+      512
+    ],
+    "sftlf_units": "%",
+    "ps_amon_stores": {
+      "historical": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3-Veg/historical/r1i1p1f1/Amon/ps/gr/v20200225/",
+      "ssp245": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp245/r1i1p1f1/Amon/ps/gr/v20200225/",
+      "ssp585": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp585/r1i1p1f1/Amon/ps/gr/v20200225/"
+    },
+    "ps_3hr_hist_zstore": null,
+    "stores": {
+      "3hr_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3-Veg/historical/r1i1p1f1/3hr/tas/gr/v20200225/",
+      "3hr_historical_huss": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3-Veg/historical/r1i1p1f1/3hr/huss/gr/v20200225/",
+      "3hr_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp245/r1i1p1f1/3hr/tas/gr/v20200225/",
+      "3hr_ssp245_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp245/r1i1p1f1/3hr/huss/gr/v20200225/",
+      "3hr_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp585/r1i1p1f1/3hr/tas/gr/v20200225/",
+      "3hr_ssp585_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp585/r1i1p1f1/3hr/huss/gr/v20200225/",
+      "day_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3-Veg/historical/r1i1p1f1/day/tas/gr/v20200225/",
+      "day_historical_tasmin": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3-Veg/historical/r1i1p1f1/day/tasmin/gr/v20200225/",
+      "day_historical_tasmax": "s3://cmip6-pds/CMIP6/CMIP/EC-Earth-Consortium/EC-Earth3-Veg/historical/r1i1p1f1/day/tasmax/gr/v20200225/",
+      "day_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp245/r1i1p1f1/day/tas/gr/v20200225/",
+      "day_ssp245_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp245/r1i1p1f1/day/tasmin/gr/v20200225/",
+      "day_ssp245_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp245/r1i1p1f1/day/tasmax/gr/v20200225/",
+      "day_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp585/r1i1p1f1/day/tas/gr/v20200225/",
+      "day_ssp585_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp585/r1i1p1f1/day/tasmin/gr/v20200225/",
+      "day_ssp585_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/EC-Earth-Consortium/EC-Earth3-Veg/ssp585/r1i1p1f1/day/tasmax/gr/v20200225/"
+    }
+  },
+  {
+    "source_id": "MPI-ESM1-2-LR",
+    "member_id": "r10i1p1f1",
+    "grid_label": "gn",
+    "modeling_center": "MPI-M",
+    "sftlf_zstore": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-LR/esm-piControl/r1i1p1f1/fx/sftlf/gn/v20190815/",
+    "sftlf_shape": [
+      96,
+      192
+    ],
+    "sftlf_units": "%",
+    "ps_amon_stores": {
+      "historical": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r10i1p1f1/Amon/ps/gn/v20190710/",
+      "ssp245": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r10i1p1f1/Amon/ps/gn/v20190710/",
+      "ssp585": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r10i1p1f1/Amon/ps/gn/v20190710/"
+    },
+    "ps_3hr_hist_zstore": null,
+    "stores": {
+      "3hr_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r10i1p1f1/3hr/tas/gn/v20190710/",
+      "3hr_historical_huss": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r10i1p1f1/3hr/huss/gn/v20190710/",
+      "3hr_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r10i1p1f1/3hr/tas/gn/v20190710/",
+      "3hr_ssp245_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r10i1p1f1/3hr/huss/gn/v20190710/",
+      "3hr_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r10i1p1f1/3hr/tas/gn/v20190710/",
+      "3hr_ssp585_huss": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r10i1p1f1/3hr/huss/gn/v20190710/",
+      "day_historical_tas": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r10i1p1f1/day/tas/gn/v20190710/",
+      "day_historical_tasmin": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r10i1p1f1/day/tasmin/gn/v20190710/",
+      "day_historical_tasmax": "s3://cmip6-pds/CMIP6/CMIP/MPI-M/MPI-ESM1-2-LR/historical/r10i1p1f1/day/tasmax/gn/v20190710/",
+      "day_ssp245_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r10i1p1f1/day/tas/gn/v20190710/",
+      "day_ssp245_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r10i1p1f1/day/tasmin/gn/v20190710/",
+      "day_ssp245_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp245/r10i1p1f1/day/tasmax/gn/v20190710/",
+      "day_ssp585_tas": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r10i1p1f1/day/tas/gn/v20190710/",
+      "day_ssp585_tasmin": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r10i1p1f1/day/tasmin/gn/v20190710/",
+      "day_ssp585_tasmax": "s3://cmip6-pds/CMIP6/ScenarioMIP/MPI-M/MPI-ESM1-2-LR/ssp585/r10i1p1f1/day/tasmax/gn/v20190710/"
+    }
+  }
+]

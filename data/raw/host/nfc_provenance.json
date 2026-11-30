@@ -1,0 +1,40 @@
+{
+  "source_title": "United States National Fungus Collections Fungus-Host Dataset",
+  "doi": "10.15482/USDA.ADC/1524414",
+  "download_url": "https://ndownloader.figshare.com/files/43732281",
+  "upstream_filename": "Fungus-Host-Data_20211105.csv",
+  "upstream_bytes": 187658073,
+  "upstream_md5": "72269bcf94e77595fbe57dc100de5221",
+  "upstream_sha256": "4ef50e7da4ca44b3818d11def2392206f7080bb08cf529ba966e051e286e34e0",
+  "upstream_total_rows": 827669,
+  "header_columns": [
+    "fungushostcounter",
+    "sciName",
+    "host",
+    "FHLRcounter",
+    "litnum",
+    "stateProvince",
+    "country",
+    "occurrenceRemarks",
+    "citation"
+  ],
+  "filter_genus_tokens": [
+    "andropogon",
+    "brassica",
+    "coffea",
+    "glycine",
+    "holcus",
+    "hordeum",
+    "oryza",
+    "soja",
+    "solanum",
+    "sorghum",
+    "theobroma",
+    "triticum",
+    "zea"
+  ],
+  "filtered_csv": "nfc_study_crops_filtered.csv",
+  "filtered_rows": 45860,
+  "filtered_bytes": 9796288,
+  "filtered_sha256": "358f499173ab1e0d30e55ab75cf6c163fae8a2fa15cb656dde1c319cfdb979aa"
+}

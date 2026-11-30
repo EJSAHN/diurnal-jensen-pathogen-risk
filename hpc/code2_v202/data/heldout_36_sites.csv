@@ -1,0 +1,37 @@
+site_index,site_id,site_name,cluster_id,split,continent,regime,crop,req_lat,req_lon,era5_grid_lat,era5_grid_lon,elevation_m,n_hours,n_days,mean_temp_c,mean_dtr_c,min_temp_c,max_temp_c
+12,H01_Daloa_CI,"Daloa, Cote d'Ivoire",H01_CoteDIvoire_Cacao,held_out,Africa,Humid Tropical Lowland,Cacao,6.88,-6.45,7.0,-6.5,258.0,262992,10958,26.1448,8.8486,13.7,39.1
+13,H01_SanPedro_CI,"San-Pedro, Cote d'Ivoire",H01_CoteDIvoire_Cacao,held_out,Africa,Humid Tropical Lowland,Cacao,4.75,-6.64,4.75,-6.75,4.0,262992,10958,25.9716,3.5776,20.9,32.1
+14,H01_Abengourou_CI,"Abengourou, Cote d'Ivoire",H01_CoteDIvoire_Cacao,held_out,Africa,Humid Tropical Lowland,Cacao,6.73,-3.5,6.75,-3.5,192.0,262992,10958,26.5605,8.6841,14.8,39.3
+15,H02_Bethlehem_ZA,"Bethlehem, South Africa",H02_SouthAfrica_Highveld,held_out,Africa,Subtropical Highland,Maize & sorghum,-28.23,28.31,-28.25,28.25,1619.0,262992,10958,15.0719,13.6943,-8.9,39.0
+16,H02_Bothaville_ZA,"Bothaville, South Africa",H02_SouthAfrica_Highveld,held_out,Africa,Subtropical Highland,Maize & sorghum,-27.39,26.62,-27.5,26.5,1270.0,262992,10958,17.9142,15.0427,-6.4,40.9
+17,H02_Standerton_ZA,"Standerton, South Africa",H02_SouthAfrica_Highveld,held_out,Africa,Subtropical Highland,Maize & sorghum,-26.93,29.24,-27.0,29.25,1561.0,262992,10958,15.8926,13.2773,-5.3,36.6
+18,H03_Huancayo_PE,"Huancayo, Peru",H03_Andes_Highland_Potato,held_out,South America,Tropical Highland,Potato,-12.07,-75.21,-12.0,-75.25,3254.0,262992,10958,11.5823,9.6292,-2.1,22.5
+19,H03_Cajamarca_PE,"Cajamarca, Peru",H03_Andes_Highland_Potato,held_out,South America,Tropical Highland,Potato,-7.16,-78.51,-7.25,-78.5,2703.0,262992,10958,14.0178,9.6979,2.2,26.3
+20,H03_Riobamba_EC,"Riobamba, Ecuador",H03_Andes_Highland_Potato,held_out,South America,Tropical Highland,Potato,-1.67,-78.65,-1.75,-78.75,2762.0,262992,10958,14.3815,10.0972,4.0,27.2
+21,H04_Manizales_CO,"Manizales, Colombia",H04_Colombia_Andes_Coffee,held_out,South America,Tropical Highland,Arabica coffee,5.07,-75.52,5.0,-75.5,2116.0,262992,10958,16.8331,9.0248,7.3,27.0
+22,H04_Armenia_CO,"Armenia, Colombia",H04_Colombia_Andes_Coffee,held_out,South America,Tropical Highland,Arabica coffee,4.53,-75.68,4.5,-75.75,1482.0,262992,10958,20.2601,8.4353,11.3,31.8
+23,H04_Pitalito_CO,"Pitalito, Colombia",H04_Colombia_Andes_Coffee,held_out,South America,Tropical Highland,Arabica coffee,1.85,-76.05,1.75,-76.0,1271.0,262992,10958,19.9146,9.2903,10.1,31.1
+24,H05_Pergamino_AR,"Pergamino, Argentina",H05_Argentina_Pampas,held_out,South America,Temperate Subhumid,"Soybean, wheat & maize",-33.89,-60.57,-34.0,-60.5,68.0,262992,10958,16.9729,10.9358,-6.4,40.2
+25,H05_MarcosJuarez_AR,"Marcos Juarez, Argentina",H05_Argentina_Pampas,held_out,South America,Temperate Subhumid,"Soybean, wheat & maize",-32.7,-62.11,-32.75,-62.0,113.0,262992,10958,17.7243,11.04,-5.8,40.1
+26,H05_Balcarce_AR,"Balcarce, Argentina",H05_Argentina_Pampas,held_out,South America,Temperate Subhumid,"Soybean, wheat & maize",-37.85,-58.26,-37.75,-58.25,116.0,262992,10958,13.9837,10.1278,-5.1,39.7
+27,H06_Hays_US,"Hays, Kansas, USA",H06_US_Plains_SorghumWheat,held_out,North America,Semi-Arid Continental,Sorghum & winter wheat,38.88,-99.33,39.0,-99.25,615.0,262992,10958,12.8707,12.9642,-25.9,43.3
+28,H06_Lubbock_US,"Lubbock, Texas, USA",H06_US_Plains_SorghumWheat,held_out,North America,Semi-Arid Continental,Sorghum & winter wheat,33.58,-101.85,33.5,-101.75,977.0,262992,10958,16.3972,13.8124,-18.2,42.9
+29,H06_Stillwater_US,"Stillwater, Oklahoma, USA",H06_US_Plains_SorghumWheat,held_out,North America,Semi-Arid Continental,Sorghum & winter wheat,36.12,-97.06,36.0,-97.0,276.0,262992,10958,16.3855,11.1894,-25.9,44.0
+30,H07_Saskatoon_CA,"Saskatoon, Canada",H07_Canada_Prairies,held_out,North America,Cool Temperate Continental,Spring wheat & canola,52.13,-106.67,52.25,-106.75,486.0,262992,10958,2.8176,11.053,-45.4,38.3
+31,H07_Lethbridge_CA,"Lethbridge, Canada",H07_Canada_Prairies,held_out,North America,Cool Temperate Continental,Spring wheat & canola,49.69,-112.84,49.75,-112.75,903.0,262992,10958,6.6042,11.7154,-42.7,39.6
+32,H07_Brandon_CA,"Brandon, Canada",H07_Canada_Prairies,held_out,North America,Cool Temperate Continental,Spring wheat & canola,49.85,-99.95,49.75,-100.0,365.0,262992,10958,3.4345,10.3656,-42.6,36.1
+33,H08_Rothamsted_UK,"Rothamsted, UK",H08_NW_Europe_Maritime,held_out,Europe,Temperate Maritime,Wheat & potato,51.81,-0.36,51.75,-0.25,124.0,262992,10958,10.499,6.6526,-11.8,37.7
+34,H08_Wageningen_NL,"Wageningen, Netherlands",H08_NW_Europe_Maritime,held_out,Europe,Temperate Maritime,Wheat & potato,51.97,5.67,52.0,5.75,16.0,262992,10958,10.6799,7.0263,-15.1,39.1
+35,H08_Chartres_FR,"Chartres, France",H08_NW_Europe_Maritime,held_out,Europe,Temperate Maritime,Wheat & potato,48.45,1.49,48.5,1.5,128.0,262992,10958,11.5818,8.148,-16.9,40.6
+36,H09_Poznan_PL,"Poznan, Poland",H09_Central_Europe_Continental,held_out,Europe,Temperate Continental,"Wheat, barley & potato",52.41,16.93,52.5,17.0,69.0,262992,10958,9.6496,7.6457,-26.7,37.4
+37,H09_Debrecen_HU,"Debrecen, Hungary",H09_Central_Europe_Continental,held_out,Europe,Temperate Continental,"Wheat, barley & potato",47.53,21.63,47.5,21.75,127.0,262992,10958,11.7354,9.3262,-22.6,40.2
+38,H09_Olomouc_CZ,"Olomouc, Czechia",H09_Central_Europe_Continental,held_out,Europe,Temperate Continental,"Wheat, barley & potato",49.59,17.25,49.5,17.25,220.0,262992,10958,10.1277,7.9567,-25.7,37.8
+39,H10_Ludhiana_IN,"Ludhiana, India",H10_IndoGangetic_RiceWheat,held_out,Asia,Subtropical Monsoon,Rice & wheat,30.9,75.86,31.0,75.75,250.0,262992,10958,23.5467,11.5455,0.8,46.1
+40,H10_Karnal_IN,"Karnal, India",H10_IndoGangetic_RiceWheat,held_out,Asia,Subtropical Monsoon,Rice & wheat,29.69,76.99,29.75,77.0,250.0,262992,10958,24.1168,11.1574,3.0,46.1
+41,H10_Kanpur_IN,"Kanpur, India",H10_IndoGangetic_RiceWheat,held_out,Asia,Subtropical Monsoon,Rice & wheat,26.45,80.33,26.5,80.25,132.0,262992,10958,25.4279,11.1884,3.1,47.0
+42,H11_CanTho_VN,"Can Tho, Vietnam",H11_SEAsia_Lowland_Rice,held_out,Asia,Humid Tropical Lowland,Tropical rice,10.04,105.75,10.0,105.75,4.0,262992,10958,27.3477,6.3284,16.8,38.1
+43,H11_SuphanBuri_TH,"Suphan Buri, Thailand",H11_SEAsia_Lowland_Rice,held_out,Asia,Humid Tropical Lowland,Tropical rice,14.47,100.12,14.5,100.0,11.0,262992,10958,29.1192,9.3809,11.3,42.9
+44,H11_Battambang_KH,"Battambang, Cambodia",H11_SEAsia_Lowland_Rice,held_out,Asia,Humid Tropical Lowland,Tropical rice,13.1,103.2,13.0,103.25,10.0,262992,10958,28.709,9.0881,12.1,43.0
+45,H12_WaggaWagga_AU,"Wagga Wagga, Australia",H12_SE_Australia_Wheatbelt,held_out,Oceania,Semi-Arid Temperate,Wheat & barley,-35.11,147.37,-35.0,147.25,183.0,262992,10958,16.2694,12.3499,-4.6,45.6
+46,H12_Horsham_AU,"Horsham, Australia",H12_SE_Australia_Wheatbelt,held_out,Oceania,Semi-Arid Temperate,Wheat & barley,-36.71,142.2,-36.75,142.25,133.0,262992,10958,14.6352,11.383,-3.9,45.8
+47,H12_Dubbo_AU,"Dubbo, Australia",H12_SE_Australia_Wheatbelt,held_out,Oceania,Semi-Arid Temperate,Wheat & barley,-32.24,148.61,-32.25,148.5,266.0,262992,10958,17.4257,12.5732,-4.8,44.4

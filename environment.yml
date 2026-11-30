@@ -1,0 +1,23 @@
+name: diurnal-jensen-pathogen-risk
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10,<3.13
+  - numpy>=1.24
+  - scipy>=1.10
+  - pandas>=2.0
+  - matplotlib>=3.7
+  - xarray>=2023.6
+  - zarr>=2.16,<3.0
+  - fsspec>=2023.6
+  - s3fs>=2023.6
+  - gcsfs>=2023.6
+  - netcdf4>=1.6
+  - cftime>=1.6
+  - openpyxl>=3.1
+  - requests>=2.31
+  - pytest>=7.4
+  - pip
+  - pip:
+      - python-docx>=1.1
+      - PyMuPDF>=1.23

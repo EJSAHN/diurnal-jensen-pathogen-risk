@@ -1,0 +1,145 @@
+{
+  "manifest_version": "R4_FINAL_4PILLAR_FREEZE_2026-11-29",
+  "created_utc": "2026-11-29T23:21:11Z",
+  "source_ceres_run_id": "CODE2_20261128T182107Z_9f7a37b0",
+  "final_panel_summary": {
+    "source_togashi_curves_audited": 51,
+    "retained_historical_functions": 47,
+    "retained_IN": 26,
+    "retained_SG": 21,
+    "crop_linked_functions": 43,
+    "crop_linked_IN": 24,
+    "crop_linked_SG": 19,
+    "primary_crops": 9,
+    "primary_crop_function_pairs": 68,
+    "annual_crops": 8,
+    "annual_crop_function_pairs": 66,
+    "coffee_linked_pairs": 0,
+    "function_only_indices": [
+      0,
+      23,
+      36,
+      38
+    ],
+    "excluded_indices": [
+      29,
+      40,
+      49,
+      50
+    ],
+    "required_sensitivity_indices": {
+      "taxon_mapping_unresolved": [
+        30
+      ],
+      "legacy_source_conflict": [
+        48
+      ]
+    }
+  },
+  "verification_gates": {
+    "all_r4_gates_pass": true,
+    "identity51_regression_pass": true,
+    "era5_fixed_24h_mask_pass": true,
+    "era5_v202_crosscheck_max_abs_diff": 0.0,
+    "zero_inf_all_r4_outputs": true
+  },
+  "n_locked_artifacts": 16,
+  "artifacts": [
+    {
+      "role": "pillar1_global_cmip6_era5",
+      "rel_path": "results/DIURNAL_JENSEN_CODE2_CERES_REVIEW_CODE2_20261128T182107Z_9f7a37b0.zip",
+      "size_bytes": 79486569,
+      "sha256": "73843967a76382922420ac1defe0dad90c62657c1a9bacd0a9abf9653e0f002b"
+    },
+    {
+      "role": "pillar1_global_cmip6_era5_v3_archive",
+      "rel_path": "results/DIURNAL_JENSEN_POSTHOC_V3_REVIEW_CODE2_20261128T182107Z_9f7a37b0.zip",
+      "size_bytes": 37289116,
+      "sha256": "4237db1fc615505f60144b4f78dab25dd9f157cef7b9838cfc97118bca7015bb"
+    },
+    {
+      "role": "pillar1_global_cmip6_era5_r4_final",
+      "rel_path": "results/DIURNAL_JENSEN_POSTHOC_R4_REVIEW_CODE2_20261128T182107Z_9f7a37b0.zip",
+      "size_bytes": 66211866,
+      "sha256": "0b2cb7726c13af6548b3c19ae6cd38bd635cd00c54987094cf4102597f02248d"
+    },
+    {
+      "role": "pillar1_r4_code_package",
+      "rel_path": "ceres_packages/CODE2_v202_POSTHOC_R4_FINAL.zip",
+      "size_bytes": 87222,
+      "sha256": "54dd15dc4b7881d0385f91e8aa82be5f937d2339747c6fa08018f83ed57d535f"
+    },
+    {
+      "role": "pillar1_r4_decision_table",
+      "rel_path": "ceres_packages/CODE2_v202_posthoc_r4/inputs/PATHOGEN_51_FINAL_RECOMMENDATION_R4.csv",
+      "size_bytes": 73347,
+      "sha256": "c1a2e7fe1725155501da291d7c6f27fc44733b72a7abfec85d800e0dda3fba5d"
+    },
+    {
+      "role": "pillar1_r4_cmip6_verdict",
+      "rel_path": "results/ceres_code2_v202_posthoc_r4/analysis_curated47_r4/CURATED47_R4_VERDICT.json",
+      "size_bytes": 4885,
+      "sha256": "acaf2e216bb964e3b76ca1e6e5ea3b36a23c4c1e3c20f87ffff9f6dce9e9dd91"
+    },
+    {
+      "role": "pillar1_r4_era5_verdict",
+      "rel_path": "results/ceres_code2_v202_posthoc_r4/era5_1h_r4_summary/era5_1h_r4_verdict.json",
+      "size_bytes": 5363,
+      "sha256": "d90896a32073d80a6a682cc6b92651f3416aa3c2076f5d3dd9a03641b8c03553"
+    },
+    {
+      "role": "pillar1_r4_gate_report",
+      "rel_path": "results/ceres_code2_v202_posthoc_r4/logs_posthoc_r4/R4_VERIFICATION_GATE_REPORT.json",
+      "size_bytes": 1404,
+      "sha256": "35b455518c918bdfd8b06be94e783c7284b15702307bffb0a356a4aee8ad5006"
+    },
+    {
+      "role": "pillar1_r4_identity51_report",
+      "rel_path": "results/ceres_code2_v202_posthoc_r4/logs_posthoc_r4/identity51_r4_regression_report.json",
+      "size_bytes": 14736,
+      "sha256": "4b6f9918930b38dae41c02ce3343d4f674f4001744c53fbf151d9c2e3b421c73"
+    },
+    {
+      "role": "pillar2_heldout_36site_377sp",
+      "rel_path": "results/headline_summary.json",
+      "size_bytes": 10425,
+      "sha256": "fa2133dcf22d5f75f4836fcd38f004e6428802a2b24b9fcd561b65ed4bab42df"
+    },
+    {
+      "role": "pillar3_station_ghcnh_summary",
+      "rel_path": "results/station_benchmark/ghcnh_benchmark_summary.json",
+      "size_bytes": 5641,
+      "sha256": "ec5073b5b9a9535e28fb5fd4affb2f9ff20a03577c1da5c592d735f33da881af"
+    },
+    {
+      "role": "pillar3_station_ghcnd_thermometer",
+      "rel_path": "results/station_benchmark/ghcnd_true_minmax_gc3_audit.csv",
+      "size_bytes": 1518,
+      "sha256": "752ab975894d71784f02d41b5c2ea5c232962b3bca682308c0ef50032c024c64"
+    },
+    {
+      "role": "pillar3_field_kirk_summary",
+      "rel_path": "results/empirical_validation/kirk_validation_summary.json",
+      "size_bytes": 502,
+      "sha256": "01dc1d7819d1f0c50658d8431754644ec126d60e2cf2b8d1dce01f96c9226f83"
+    },
+    {
+      "role": "pillar4_coffee_bebber2016_table",
+      "rel_path": "results/empirical_validation_bebber2016/coffee_rust_bebber2016_vs_legacy_comparison.csv",
+      "size_bytes": 2479,
+      "sha256": "da9cedee29090803b7bfc5483c165fd893a4e5b61d3ba2f3f75fd385ef93eea1"
+    },
+    {
+      "role": "pillar4_coffee_bebber2016_summary",
+      "rel_path": "results/empirical_validation_bebber2016/coffee_rust_bebber2016_validation_summary.json",
+      "size_bytes": 18573,
+      "sha256": "7015a4e20009493e45ec0d0d42b2763605391f092d2c9f230ed297256039cc4d"
+    },
+    {
+      "role": "references_verified_log",
+      "rel_path": "results/REFERENCE_VERIFICATION_LOG.json",
+      "size_bytes": 34348,
+      "sha256": "80624463ca50a4b1585ffa3d54ecfa2ca31c569a5c54d6398f04ab4d63a694d2"
+    }
+  ]
+}

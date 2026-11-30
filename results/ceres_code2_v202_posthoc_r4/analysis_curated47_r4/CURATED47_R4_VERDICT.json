@@ -1,0 +1,120 @@
+{
+  "script": "analyze_curated47_r4.py",
+  "package_version": "2.0.2_posthoc_r4",
+  "status": "DONE",
+  "source_run_dir": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0",
+  "output_dir": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/analysis_curated47_r4",
+  "n_gcms_completed": 8,
+  "gcms": [
+    "BCC-CSM2-MR",
+    "CNRM-CM6-1",
+    "CNRM-ESM2-1",
+    "CanESM5",
+    "EC-Earth3",
+    "MPI-ESM1-2-HR",
+    "EC-Earth3-Veg",
+    "MPI-ESM1-2-LR"
+  ],
+  "modeling_centers": [
+    "BCC",
+    "CCCma",
+    "CNRM-CERFACS",
+    "EC-Earth",
+    "MPI-M"
+  ],
+  "coverage_threshold": 0.9,
+  "min_required_gcms": 6,
+  "min_required_centers": 4,
+  "decision_manifest": {
+    "decision_version": "R4_SOURCE_AUDIT_2026-11-29",
+    "decision_csv": "<HPC_PROJECT_ROOT>/tools/CODE2_v202_posthoc_r4/inputs/PATHOGEN_51_FINAL_RECOMMENDATION_R4.csv",
+    "decision_csv_sha256": "c1a2e7fe1725155501da291d7c6f27fc44733b72a7abfec85d800e0dda3fba5d",
+    "worker_species_csv": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/inputs/curated_51_pathogens_v2.csv",
+    "worker_species_csv_sha256": "7e764b974c0f698a08f8a6b3494413844ab378969a12536789cd5948953454db",
+    "n_total_source_curves": 51,
+    "n_retained_curves": 47,
+    "n_retained_IN": 26,
+    "n_retained_SG": 21,
+    "n_crop_attributed_curves": 43,
+    "n_crop_attributed_IN": 24,
+    "n_crop_attributed_SG": 19,
+    "n_function_only_curves": 4,
+    "n_excluded_curves": 4,
+    "excluded_species_indices": [
+      29,
+      40,
+      49,
+      50
+    ],
+    "excluded_species_names": [
+      "ustilago tritici",
+      "erysiphe polygoni",
+      "phomopsis phaseoli",
+      "hemileia vastatrix"
+    ],
+    "function_only_species_indices": [
+      0,
+      23,
+      36,
+      38
+    ],
+    "function_only_species_names": [
+      "rhizoctonia solani",
+      "ceratocystis fimbriata",
+      "fusarium fujikuroi",
+      "colletotrichum gloeosporioides"
+    ],
+    "aerial_in_example_indices": [
+      2,
+      7,
+      9
+    ],
+    "taxon_mapping_unresolved_indices": [
+      30
+    ],
+    "legacy_source_conflict_indices": [
+      48
+    ],
+    "active_crops_linked": [
+      "barley",
+      "cacao",
+      "canola",
+      "maize",
+      "potato",
+      "rice",
+      "sorghum",
+      "soybean",
+      "wheat"
+    ],
+    "n_active_crops_linked": 9,
+    "coffee_linked_curves": 0,
+    "pairs_by_crop": {
+      "wheat": 13,
+      "rice": 6,
+      "maize": 14,
+      "potato": 7,
+      "soybean": 4,
+      "sorghum": 7,
+      "barley": 10,
+      "canola": 5,
+      "cacao": 2
+    },
+    "n_retained_pairs_10crops": 68,
+    "n_retained_pairs_9crops_primary": 68,
+    "n_retained_pairs_8crops_annual": 66,
+    "author_decision_counts": {
+      "PENDING_AUTHOR_REVIEW": 51
+    },
+    "pending_author_review_count": 51,
+    "author_review_complete": false,
+    "author_review_notice": "Decision manifest still carries PENDING_AUTHOR_REVIEW; numeric outputs are audit-ready post-hoc evaluations awaiting explicit author sign-off."
+  },
+  "primary_crop_rollup_definition": "primary_9crops_68pairs (9 crops, 43 crop-attributed historical functions [24 IN, 19 SG], 68 crop-function pairs; zero coffee pairs in R4; annual_8crops_66pairs reported alongside).",
+  "strata_separation_policy": "IN strata reflect original-source organ/stage categories (AERIAL_IN_EXAMPLE [idx 2,7,9], MIXED_OR_UNRESOLVED_SOURCE, MIXED_ORGAN_OR_STAGE, SOIL_OR_SEEDLING); SG strata reflect endpoint/disease-associated proxies and are NEVER merged with IN experimental aerial-organ evidence.",
+  "function_only_definition": "function_only_47curves_benchmark_r4.csv evaluates all 47 retained historical thermal functions uniformly across active cropland cells (9-crop, 10-crop, and unweighted alternatives), strictly separated from crop-disease harvested-area attribution.",
+  "raw_vs_bc_common_mask_definition": "raw_vs_bc_common_mask_comparison_r4.csv intersects saved per-GCM/cell/species/period finite, active, and strong masks (not raw daily series); sign-reversal comparison direction depends on standalone vs joint-strong conditioning.",
+  "covariance_definition": "Hygro-thermal covariance is the daily within-day thermal-response x humidity-gate covariance Cov(r(T_h), g(RH_h)) = mean_h[r(T_h) g(RH_h)] - mean_h[r(T_h)] mean_h[g(RH_h)] (NOT raw Cov(T, RH)). union_pct_area_any_cov_reversal sums per-crop harvested areas with >=1 reversing eligible curve and includes cross-crop harvested-area overlap (NOT deduplicated unique physical land area).",
+  "decomposition_definition": "month_minus_daily and daily_minus_3hr are absolute component MAEs on common support; they are NOT additive percentages of total MAE.",
+  "elapsed_seconds": 964.9,
+  "finished_utc": "2026-11-29T22:41:36Z"
+}

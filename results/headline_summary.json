@@ -1,0 +1,391 @@
+{
+  "protocol_version": "2.0_post_external_review",
+  "protocol_sha256": "99adc2515fdb612cda0557c92e0f82aa70c669417fed4e37e239a23c38432313",
+  "day_definition": "local_solar",
+  "open_meteo_downscaling": "default_90m_dem",
+  "n_clusters_held_out": 12,
+  "n_sites_held_out": 36,
+  "n_species_held_out": 377,
+  "pl_calibrated_params": {
+    "a_lag": 2.7497,
+    "b_lag": 1.5962,
+    "c_decay": 1.8441
+  },
+  "pl_temp_calibrated_params": {
+    "a_lag": 2.6893,
+    "b_lag": 0.9154,
+    "c_decay": 2.0756
+  },
+  "utc_artifact_diagnostic": {
+    "r_asym_vs_abslon_utc": 0.4215,
+    "p_asym_vs_abslon_utc": 0.01047,
+    "r_asym_vs_abslon_local_solar": -0.038,
+    "p_asym_vs_abslon_local_solar": 0.82586,
+    "mean_dtr_utc_c": 10.118,
+    "mean_dtr_local_solar_c": 10.062,
+    "mean_asym_utc_c": 0.459,
+    "mean_asym_local_solar_c": 0.343
+  },
+  "k12_mean_hourly_temp_rmse_c": {
+    "cosine_14h30": 1.9082,
+    "pl_def": 1.7948,
+    "pl_temp": 1.5869,
+    "pl_cal": 1.6295
+  },
+  "k12_mean_mae_30yr": {
+    "month": 0.049114,
+    "dmid": 0.044418,
+    "d24": 0.038808,
+    "gc2": 0.018027,
+    "gc3": 0.017663,
+    "gc4": 0.017677,
+    "gc24": 0.017671,
+    "qref": 0.017672,
+    "gc3m": 0.002434,
+    "pl_def": 0.013391,
+    "pl_temp": 0.012145,
+    "pl_cal": 0.010213
+  },
+  "k12_mean_mae_yrbyyr": {
+    "month": 0.050746,
+    "dmid": 0.045389,
+    "d24": 0.039747,
+    "gc2": 0.01867,
+    "gc3": 0.018101,
+    "gc4": 0.018099,
+    "gc24": 0.018086,
+    "qref": 0.018086,
+    "gc3m": 0.002865,
+    "pl_def": 0.013763,
+    "pl_temp": 0.012605,
+    "pl_cal": 0.010695
+  },
+  "k12_mean_mae_day": {
+    "month": 0.112565,
+    "dmid": 0.082859,
+    "d24": 0.074262,
+    "gc2": 0.035494,
+    "gc3": 0.032053,
+    "gc4": 0.031656,
+    "gc24": 0.03135,
+    "qref": 0.03135,
+    "gc3m": 0.00998,
+    "pl_def": 0.02605,
+    "pl_temp": 0.025497,
+    "pl_cal": 0.024446
+  },
+  "k12_mean_rmse_day": {
+    "month": 0.162406,
+    "dmid": 0.125532,
+    "d24": 0.115364,
+    "gc2": 0.052905,
+    "gc3": 0.046453,
+    "gc4": 0.045608,
+    "gc24": 0.045018,
+    "qref": 0.045016,
+    "gc3m": 0.019176,
+    "pl_def": 0.039163,
+    "pl_temp": 0.038462,
+    "pl_cal": 0.037258
+  },
+  "k12_daily_quadrature_vs_waveform": {
+    "quad_mae_day_gc3_vs_qref": 0.003711,
+    "quad_rmse_day_gc3_vs_qref": 0.011412,
+    "quad_p95_day_gc3_vs_qref": 0.015057,
+    "wave_mae_day_qref_vs_hourly": 0.03135,
+    "wave_rmse_day_qref_vs_hourly": 0.045016,
+    "quad_wave_cov": -6e-06
+  },
+  "k12_h1_4regime_summary": {
+    "strict_convex_bias": 0.027813,
+    "strict_concave_bias": -0.082399,
+    "strict_contrast": 0.110212,
+    "inflection_cross_bias": -0.028933,
+    "cardinal_cross_bias": 0.006539,
+    "frac_strict_convex_pct": 9.37,
+    "frac_strict_concave_pct": 25.97,
+    "frac_inflection_cross_pct": 27.03,
+    "frac_cardinal_cross_pct": 37.63,
+    "sign_agree_strict_convex_pct": 97.38,
+    "sign_agree_strict_concave_pct": 99.98,
+    "sign_agree_inflection_cross_pct": 94.57,
+    "r_th1_sine_vs_obs": 0.8588,
+    "r_th1_var_vs_obs": 0.8584,
+    "r_th1_var3_vs_obs": 0.8544,
+    "r_temp_vs_bias": -0.6311,
+    "p_temp_vs_bias": 0.02775,
+    "r_abslat_vs_bias": 0.2683,
+    "p_abslat_vs_bias": 0.39907
+  },
+  "k12_h2_trend_summary": {
+    "mean_abs_hourly_trend_per_dec": 0.011905,
+    "r_eq6_trend_bias_vs_obs": 0.073,
+    "trend_mae": {
+      "month": 0.006226,
+      "dmid": 0.005053,
+      "d24": 0.004662,
+      "gc3": 0.002665,
+      "gc3m": 0.000869,
+      "pl_temp": 0.002388,
+      "pl_cal": 0.002265
+    },
+    "rel_trend_mae_pct": {
+      "month": 61.23,
+      "dmid": 48.93,
+      "d24": 43.01,
+      "gc3": 21.47,
+      "gc3m": 8.28,
+      "pl_temp": 19.37,
+      "pl_cal": 18.59
+    },
+    "pooled_and_cluster_reversals": {
+      "active": {
+        "denom": 13342,
+        "month": {
+          "count": 1020,
+          "pooled_pct": 7.645,
+          "cluster_mean_pct": 7.626
+        },
+        "dmid": {
+          "count": 749,
+          "pooled_pct": 5.614,
+          "cluster_mean_pct": 5.591
+        },
+        "d24": {
+          "count": 794,
+          "pooled_pct": 5.951,
+          "cluster_mean_pct": 5.932
+        },
+        "gc3": {
+          "count": 448,
+          "pooled_pct": 3.358,
+          "cluster_mean_pct": 3.413
+        },
+        "gc3m": {
+          "count": 232,
+          "pooled_pct": 1.739,
+          "cluster_mean_pct": 1.723
+        },
+        "pl_temp": {
+          "count": 359,
+          "pooled_pct": 2.691,
+          "cluster_mean_pct": 2.737
+        },
+        "pl_cal": {
+          "count": 318,
+          "pooled_pct": 2.383,
+          "cluster_mean_pct": 2.426
+        }
+      },
+      "sig_ols": {
+        "denom": 8098,
+        "month": {
+          "count": 283,
+          "pooled_pct": 3.495,
+          "cluster_mean_pct": 2.815
+        },
+        "dmid": {
+          "count": 175,
+          "pooled_pct": 2.161,
+          "cluster_mean_pct": 1.934
+        },
+        "d24": {
+          "count": 218,
+          "pooled_pct": 2.692,
+          "cluster_mean_pct": 2.103
+        },
+        "gc3": {
+          "count": 26,
+          "pooled_pct": 0.321,
+          "cluster_mean_pct": 0.206
+        },
+        "gc3m": {
+          "count": 4,
+          "pooled_pct": 0.049,
+          "cluster_mean_pct": 0.033
+        },
+        "pl_temp": {
+          "count": 11,
+          "pooled_pct": 0.136,
+          "cluster_mean_pct": 0.088
+        },
+        "pl_cal": {
+          "count": 6,
+          "pooled_pct": 0.074,
+          "cluster_mean_pct": 0.048
+        }
+      },
+      "sig_hac": {
+        "denom": 8719,
+        "month": {
+          "count": 297,
+          "pooled_pct": 3.406,
+          "cluster_mean_pct": 3.001
+        },
+        "dmid": {
+          "count": 175,
+          "pooled_pct": 2.007,
+          "cluster_mean_pct": 2.378
+        },
+        "d24": {
+          "count": 211,
+          "pooled_pct": 2.42,
+          "cluster_mean_pct": 2.353
+        },
+        "gc3": {
+          "count": 27,
+          "pooled_pct": 0.31,
+          "cluster_mean_pct": 0.213
+        },
+        "gc3m": {
+          "count": 4,
+          "pooled_pct": 0.046,
+          "cluster_mean_pct": 0.032
+        },
+        "pl_temp": {
+          "count": 11,
+          "pooled_pct": 0.126,
+          "cluster_mean_pct": 0.087
+        },
+        "pl_cal": {
+          "count": 6,
+          "pooled_pct": 0.069,
+          "cluster_mean_pct": 0.047
+        }
+      },
+      "prac005": {
+        "denom": 9897,
+        "month": {
+          "count": 315,
+          "pooled_pct": 3.183,
+          "cluster_mean_pct": 2.95
+        },
+        "dmid": {
+          "count": 187,
+          "pooled_pct": 1.889,
+          "cluster_mean_pct": 1.783
+        },
+        "d24": {
+          "count": 229,
+          "pooled_pct": 2.314,
+          "cluster_mean_pct": 2.13
+        },
+        "gc3": {
+          "count": 18,
+          "pooled_pct": 0.182,
+          "cluster_mean_pct": 0.148
+        },
+        "gc3m": {
+          "count": 6,
+          "pooled_pct": 0.061,
+          "cluster_mean_pct": 0.051
+        },
+        "pl_temp": {
+          "count": 8,
+          "pooled_pct": 0.081,
+          "cluster_mean_pct": 0.066
+        },
+        "pl_cal": {
+          "count": 4,
+          "pooled_pct": 0.04,
+          "cluster_mean_pct": 0.033
+        }
+      }
+    }
+  },
+  "pl_cal_vs_gc3_site_wins": {
+    "pl_cal_wins": 25,
+    "gc3_wins": 11,
+    "gc3_win_sites": [
+      {
+        "site_id": "H05_Pergamino_AR",
+        "cluster_id": "H05_Argentina_Pampas",
+        "lon": -60.57,
+        "mean_diurnal_asym_c": 0.15465113625992513,
+        "mae_30yr_gc3": 0.0039007710206007263,
+        "mae_30yr_pl_cal": 0.008116514610612241
+      },
+      {
+        "site_id": "H05_Balcarce_AR",
+        "cluster_id": "H05_Argentina_Pampas",
+        "lon": -58.26,
+        "mean_diurnal_asym_c": 0.09277212436494174,
+        "mae_30yr_gc3": 0.002731082585092218,
+        "mae_30yr_pl_cal": 0.00994497491797759
+      },
+      {
+        "site_id": "H06_Stillwater_US",
+        "cluster_id": "H06_US_Plains_SorghumWheat",
+        "lon": -97.06,
+        "mean_diurnal_asym_c": 0.14520435946579052,
+        "mae_30yr_gc3": 0.0016728923878373254,
+        "mae_30yr_pl_cal": 0.005313456441601787
+      },
+      {
+        "site_id": "H07_Lethbridge_CA",
+        "cluster_id": "H07_Canada_Prairies",
+        "lon": -112.84,
+        "mean_diurnal_asym_c": -0.0487040248243132,
+        "mae_30yr_gc3": 0.0015662150002859966,
+        "mae_30yr_pl_cal": 0.0022456518003733605
+      },
+      {
+        "site_id": "H07_Brandon_CA",
+        "cluster_id": "H07_Canada_Prairies",
+        "lon": -99.95,
+        "mean_diurnal_asym_c": -0.18362234188190196,
+        "mae_30yr_gc3": 0.0028110674785067086,
+        "mae_30yr_pl_cal": 0.0036224619819632035
+      },
+      {
+        "site_id": "H08_Rothamsted_UK",
+        "cluster_id": "H08_NW_Europe_Maritime",
+        "lon": -0.36,
+        "mean_diurnal_asym_c": -0.018088763156293743,
+        "mae_30yr_gc3": 0.0010435107334096198,
+        "mae_30yr_pl_cal": 0.0038134037192780494
+      },
+      {
+        "site_id": "H08_Wageningen_NL",
+        "cluster_id": "H08_NW_Europe_Maritime",
+        "lon": 5.67,
+        "mean_diurnal_asym_c": -0.06407000973413639,
+        "mae_30yr_gc3": 0.002232948857418369,
+        "mae_30yr_pl_cal": 0.004792105528147942
+      },
+      {
+        "site_id": "H08_Chartres_FR",
+        "cluster_id": "H08_NW_Europe_Maritime",
+        "lon": 1.49,
+        "mean_diurnal_asym_c": -0.03344170164871933,
+        "mae_30yr_gc3": 0.0007231262063719852,
+        "mae_30yr_pl_cal": 0.005257517213814097
+      },
+      {
+        "site_id": "H09_Poznan_PL",
+        "cluster_id": "H09_Central_Europe_Continental",
+        "lon": 16.93,
+        "mean_diurnal_asym_c": -0.0867386906391652,
+        "mae_30yr_gc3": 0.002620476608608015,
+        "mae_30yr_pl_cal": 0.004061111645915239
+      },
+      {
+        "site_id": "H09_Olomouc_CZ",
+        "cluster_id": "H09_Central_Europe_Continental",
+        "lon": 17.25,
+        "mean_diurnal_asym_c": -0.07955112409114412,
+        "mae_30yr_gc3": 0.0019638682760719944,
+        "mae_30yr_pl_cal": 0.004540697136256421
+      },
+      {
+        "site_id": "H12_Horsham_AU",
+        "cluster_id": "H12_SE_Australia_Wheatbelt",
+        "lon": 142.2,
+        "mean_diurnal_asym_c": 0.03806736941376895,
+        "mae_30yr_gc3": 0.0047972300137009444,
+        "mae_30yr_pl_cal": 0.007097208402978417
+      }
+    ]
+  },
+  "runtime_seconds": 360.89
+}

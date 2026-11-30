@@ -1,0 +1,52 @@
+species_clean,modern_accepted_name,process,t_min,t_opt,t_max,upper_margin_c,is_cliff_lt3c,crops_matched,iconic_disease_label,author_reviewed_by,author_decision,audit_flag
+rhizoctonia solani,Rhizoctonia solani (teleomorph Thanatephorus cucumeris),IN,21.07,26.94,34.1,7.16,0,coffee;barley;cacao;canola;maize;potato;rice;sorghum;soybean;wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,FLAG_BROAD_HOST: Valid broad soilborne/sheath blight pathogen; check if coffee/cacao link should be kept or limited to field crops
+puccinia graminis,Puccinia graminis,IN,13.31,21.03,27.07,6.04,0,barley;wheat,Wheat/barley stem rust,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_ICONIC: Wheat & barley stem rust
+puccinia sorghi,Puccinia sorghi,IN,8.0,18.0,32.0,14.0,0,maize,Maize common rust,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,FIX_REQUIRED: Remove sorghum (USDA Cereal Rusts Vol II p.212 confirms P. sorghi does NOT infect Sorghum; maize ONLY)
+phytophthora infestans,Phytophthora infestans,IN,4.28,18.6,32.67,14.07,0,potato,Potato late blight,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_ICONIC: Potato late blight
+fusarium graminearum,Fusarium graminearum (teleomorph Gibberella zeae),IN,10.42,20.91,31.32,10.41,0,barley;maize;wheat,Cereal Fusarium head blight / ear rot,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_ICONIC: Wheat/barley FHB & maize Gibberella ear rot (check potato/rice/soybean links)
+alternaria solani,Alternaria solani,IN,5.0,19.88,25.0,5.12,0,potato,Potato early blight,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+sclerotinia sclerotiorum,Sclerotinia sclerotiorum,IN,0.17,21.0,28.17,7.17,0,canola;maize;potato;sorghum;soybean,Soybean/canola/potato white mold,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+puccinia recondita,Puccinia triticina (historically P. recondita f.sp. tritici),IN,15.0,20.67,29.5,8.83,0,wheat,Wheat leaf rust (P. triticina),Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,"OK_ICONIC: Wheat leaf rust (P. triticina; check if barley should be dropped — P. triticina is wheat-specific, barley leaf rust is P. hordei!)"
+macrophomina phaseolina,Macrophomina phaseolina,IN,18.77,34.67,37.0,2.33,1,cacao;canola;maize;potato;sorghum;soybean,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,"FLAG_CLIFF: Tmax-Topt=2.33C (charcoal rot — valid broad host, include in <3C cliff-exclusion sensitivity)"
+puccinia hordei,Puccinia hordei,IN,8.0,17.88,27.17,9.29,0,barley,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,FLAG_HOST_CHECK: Barley leaf rust — check if wheat should be removed (P. hordei is barley-specific!)
+alternaria brassicae,Alternaria brassicae,IN,4.4,28.5,35.35,6.85,0,canola,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,FLAG_HOST_CHECK: Brassica black spot — check if wheat should be removed (NFC incidental?)
+botrytis cinerea,Botrytis cinerea,IN,3.25,18.94,25.67,6.73,0,canola;potato;soybean,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,"FLAG_HOST_CHECK: Gray mold on coffee/wheat/maize? Primary field hosts are potato/canola/soybean (minor/rare on coffee, wheat, maize)"
+sporisorium reilianum,Sporisorium reilianum,IN,16.0,24.0,36.0,12.0,0,maize;sorghum,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+bipolaris sorokiniana,Bipolaris sorokiniana (syn. Cochliobolus sativus),IN,9.0,29.0,34.75,5.75,0,barley;maize;rice;wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+pythium arrhenomanes,Pythium arrhenomanes,IN,12.0,16.0,38.0,22.0,0,barley;maize;potato;rice;sorghum;soybean;wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+sporisorium sorghi,Sporisorium sorghi,IN,12.5,23.5,35.0,11.5,0,sorghum,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+urocystis tritici,Urocystis tritici,IN,7.0,15.5,24.0,8.5,0,wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+bipolaris oryzae,Bipolaris oryzae (syn. Cochliobolus miyabeanus),IN,17.0,26.86,37.6,10.74,0,rice,Rice brown spot,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+gaeumannomyces graminis,Gaeumannomyces graminis,IN,13.5,18.07,29.0,10.93,0,barley;maize;rice;wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+tilletia tritici,Tilletia tritici,IN,10.0,24.0,30.0,6.0,0,wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+synchytrium endobioticum,Synchytrium endobioticum,IN,9.6,15.6,26.18,10.58,0,potato,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+sporisorium cruentum,Sporisorium cruentum,IN,15.0,23.0,35.0,12.0,0,sorghum,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+sclerospora graminicola,Sclerospora graminicola,IN,11.0,19.25,34.0,14.75,0,maize;sorghum,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+ceratocystis fimbriata,Ceratocystis fimbriata,IN,9.75,25.0,35.12,10.12,0,coffee;cacao,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+phytophthora nicotianae,Phytophthora nicotianae,IN,20.0,28.0,34.0,6.0,0,cacao;potato,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+phytophthora cactorum,Phytophthora cactorum,IN,9.5,22.33,29.5,7.17,0,cacao;potato,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+puccinia striiformis,Puccinia striiformis,SG,0.83,12.33,24.75,12.42,0,barley;wheat,Wheat/barley stripe rust,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_ICONIC: Wheat & barley stripe rust
+ustilago maydis,Ustilago maydis,SG,10.17,26.79,37.38,10.59,0,maize,Maize common smut,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+ustilago nuda,Ustilago nuda,SG,5.17,21.5,29.5,8.0,0,barley,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,FLAG_HOST_CHECK: Barley loose smut — check if wheat should be removed (wheat loose smut is U. tritici!)
+ustilago tritici,Ustilago tritici,SG,5.16,17.94,26.73,8.79,0,wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,FLAG_HOST_CHECK: Wheat loose smut — check if barley should be removed (barley loose smut is U. nuda!)
+ustilago hordei,Ustilago hordei,SG,3.88,21.2,31.88,10.68,0,barley,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+nigrospora oryzae,Nigrospora oryzae,SG,11.33,27.5,41.0,13.5,0,maize;rice;sorghum;wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+albugo candida,Albugo candida,SG,0.5,10.0,22.5,12.5,0,canola,Canola white rust,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+phytophthora palmivora,Phytophthora palmivora,SG,7.0,23.31,30.5,7.19,0,cacao,Cacao black pod,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+bipolaris maydis,Bipolaris maydis (syn. Cochliobolus heterostrophus),SG,5.5,29.45,43.0,13.55,0,maize;sorghum,Southern corn leaf blight,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+tilletia laevis,Tilletia laevis,SG,4.5,18.67,25.33,6.66,0,wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+fusarium fujikuroi,Fusarium fujikuroi,SG,9.5,30.0,37.0,7.0,0,maize;rice;soybean,Rice bakanae / stalk rot,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+physoderma maydis,Physoderma maydis,SG,23.0,28.5,30.0,1.5,1,maize,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,"FLAG_CLIFF: Tmax-Topt=1.5C (maize brown spot — valid maize host, include in <3C cliff-exclusion sensitivity)"
+colletotrichum gloeosporioides,Colletotrichum gloeosporioides (species complex),SG,10.0,26.25,34.5,8.25,0,coffee;cacao;canola;soybean,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+corynespora cassiicola,Corynespora cassiicola,SG,6.0,30.0,36.0,6.0,0,cacao;soybean,Soybean/cacao target spot,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+erysiphe polygoni,Erysiphe polygoni,SG,13.5,19.62,30.33,10.71,0,canola,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+peronosclerospora sorghi,Peronosclerospora sorghi,SG,11.62,15.0,30.0,15.0,0,maize;sorghum,Sorghum/maize downy mildew,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+tilletia barclayana,Tilletia barclayana,SG,19.0,29.5,40.0,10.5,0,rice,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+dilophospora alopecuri,Dilophospora alopecuri,SG,8.0,25.0,30.0,5.0,0,barley;wheat,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+stenocarpella macrospora,Stenocarpella macrospora,SG,6.5,28.5,37.0,8.5,0,maize,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+mycosphaerella brassicicola,Mycosphaerella brassicicola,SG,2.2,18.5,28.0,9.5,0,canola,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+zymoseptoria tritici,Zymoseptoria tritici (syn. Mycosphaerella graminicola),SG,2.5,24.0,32.0,8.0,0,wheat,Wheat Septoria tritici blotch,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_ICONIC: Wheat Septoria tritici blotch
+eballistra oryzae,Eballistra oryzae,SG,21.5,28.0,33.5,5.5,0,rice,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+peronosclerospora philippinensis,Peronosclerospora philippinensis,SG,6.5,22.0,25.0,3.0,0,maize,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+phomopsis phaseoli,Phomopsis phaseoli,SG,4.9,28.0,34.8,6.8,0,soybean,,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_STANDARD
+hemileia vastatrix,Hemileia vastatrix,IN,10.0,22.0,32.5,10.5,0,coffee,Coffee leaf rust,Dr. Ezekiel Ahn (USDA-ARS),APPROVED_V2,OK_ICONIC_LIT: Coffee leaf rust (Bebber 2016 literature curve; not in Togashi)

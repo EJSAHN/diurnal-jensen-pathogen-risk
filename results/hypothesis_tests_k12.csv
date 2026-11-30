@@ -1,0 +1,25 @@
+test_id,unit,expected_direction,k_clusters,mean,sd,median,min,max,wins_k12,exact_sign_flip_p,exact_wilcoxon_p
+H1_strict_convex_minus_concave_bias_d24,suitability units,positive,12,0.110212,0.029564,0.107111,0.069862,0.14663,12/12,0.00048828,0.00048828
+H1_strict_convex_days_underestimation_d24,suitability units,positive,12,0.027813,0.006255,0.029443,0.015562,0.038338,12/12,0.00048828,0.00048828
+H1_strict_concave_days_overestimation_d24,suitability units,negative,12,-0.082399,0.025823,-0.083708,-0.117269,-0.049263,12/12,0.00048828,0.00048828
+H1_mean_only_convex_minus_concave_d24,suitability units,positive,12,0.130816,0.047755,0.129956,0.079751,0.197718,12/12,0.00048828,0.00048828
+H2_trend_mae_reduction_gc3_vs_dmid,suitability/decade,positive,12,0.002388,0.001633,0.002448,-0.001182,0.005848,11/12,0.00146484,0.00146484
+H2_trend_mae_reduction_gc3_vs_month,suitability/decade,positive,12,0.003561,0.002881,0.003186,-0.000519,0.01034,11/12,0.00097656,0.00097656
+H2_trend_mae_reduction_gc3m_vs_d24,suitability/decade,positive,12,0.003793,0.002893,0.002836,0.001293,0.010512,12/12,0.00048828,0.00048828
+H2_trend_rev_active_reduction_gc3_vs_dmid,percentage points,positive,12,2.178696,4.141828,1.429356,-6.831457,10.33357,10/12,0.10009766,0.05224609
+H2_trend_rev_active_reduction_gc3_vs_month,percentage points,positive,12,4.213046,4.657133,2.411532,-2.947203,12.030092,10/12,0.00976562,0.01220703
+H2_trend_rev_prac005_reduction_gc3_vs_dmid,percentage points,positive,12,1.634258,3.564566,0.291868,-0.209862,12.537883,7/12,0.015625,0.015625
+H3_host_agnostic_rank_err_red_gc3_vs_dmid,rank positions,positive,12,6.343428,1.901564,6.009726,2.62069,9.51901,12/12,0.0,0.00048828
+H4_mae_30yr_reduction_gc3_vs_dmid,suitability units,positive,12,0.026755,0.010477,0.02995,0.011909,0.043057,12/12,0.00048828,0.00048828
+H4_mae_30yr_reduction_gc3_vs_d24,suitability units,positive,12,0.021146,0.008072,0.020854,0.009322,0.033029,12/12,0.00048828,0.00048828
+H4_mae_yrbyyr_reduction_gc3_vs_dmid,suitability units,positive,12,0.027288,0.01041,0.030548,0.012171,0.043769,12/12,0.00048828,0.00048828
+H4_mae_yrbyyr_reduction_gc3m_vs_d24,suitability units,positive,12,0.036882,0.015904,0.035161,0.013273,0.061978,12/12,0.00048828,0.00048828
+H4_day_rmse_reduction_gc3_vs_dmid,suitability units,positive,12,0.079079,0.027634,0.073177,0.03955,0.126341,12/12,0.00048828,0.00048828
+H4_mae_30yr_pl_temp_minus_gc3,suitability units,positive,12,0.005518,0.006105,0.004896,-0.002434,0.01318,8/12,0.015625,0.04248047
+H4_mae_30yr_pl_cal_minus_gc3,suitability units,positive,12,0.007449,0.009329,0.00453,-0.003288,0.019867,7/12,0.02490234,0.06396484
+H4_mae_yrbyyr_pl_cal_minus_gc3,suitability units,positive,12,0.007407,0.00912,0.004392,-0.002912,0.019896,7/12,0.02392578,0.06396484
+H4_day_rmse_pl_cal_minus_gc3,suitability units,positive,12,0.009196,0.008049,0.009134,-0.000171,0.01906,11/12,0.00097656,0.00097656
+H4_day_rmse_gc3m_minus_gc3,suitability units,positive,12,0.027278,0.011822,0.02585,0.013487,0.052266,12/12,0.00048828,0.00048828
+H5_gc3_day_rmse_high_vs_low_asym,suitability units,positive,12,0.048274,0.013519,0.048663,0.028705,0.077882,12/12,0.00048828,0.00048828
+H5_gc3_day_rmse_frontal_vs_nonfrontal,suitability units,positive,12,-0.01172,0.018098,-0.011554,-0.040495,0.015327,4/12,0.05078125,0.09228516
+H5_gc3_quad_day_mae_steno_vs_eury,suitability units,positive,12,0.008743,0.003088,0.00845,0.004564,0.014973,12/12,0.00048828,0.00048828

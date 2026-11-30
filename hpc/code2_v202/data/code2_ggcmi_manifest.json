@@ -1,0 +1,122 @@
+{
+  "wwh_ir": {
+    "filename": "wwh_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/wwh_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 116072,
+    "md5": "7f2fa18beb3bacca7e03c437476a0d4e"
+  },
+  "wwh_rf": {
+    "filename": "wwh_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/wwh_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 107837,
+    "md5": "b561771b343efd3978326611fa058442"
+  },
+  "swh_ir": {
+    "filename": "swh_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/swh_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 143031,
+    "md5": "bfba2387651c337a42879431036bc964"
+  },
+  "swh_rf": {
+    "filename": "swh_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/swh_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 139563,
+    "md5": "68a597731d26b1ea5f3348131413c22c"
+  },
+  "ri1_ir": {
+    "filename": "ri1_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/ri1_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 95915,
+    "md5": "ece9aede389db223ff2919470c61bc4c"
+  },
+  "ri1_rf": {
+    "filename": "ri1_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/ri1_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 95909,
+    "md5": "087961d0c2b5cb16971804318908337d"
+  },
+  "ri2_ir": {
+    "filename": "ri2_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/ri2_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 74324,
+    "md5": "491aa2312f06494962bad863d881e8b6"
+  },
+  "ri2_rf": {
+    "filename": "ri2_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/ri2_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 74318,
+    "md5": "ffdb642ddee073e253f65b4185430baa"
+  },
+  "mai_ir": {
+    "filename": "mai_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/mai_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 128888,
+    "md5": "b51586de1f1017ab06439300386b1abb"
+  },
+  "mai_rf": {
+    "filename": "mai_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/mai_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 130885,
+    "md5": "30886422bdfb9d3655e8396c4f7cff41"
+  },
+  "pot_ir": {
+    "filename": "pot_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/pot_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 67265,
+    "md5": "c42b2bc346cb2f0992aa58eaede6f406"
+  },
+  "pot_rf": {
+    "filename": "pot_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/pot_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 74294,
+    "md5": "679ce8117778adffa3a173aea08075cc"
+  },
+  "soy_ir": {
+    "filename": "soy_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/soy_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 106621,
+    "md5": "e5a62341a09c684e9af6cf64a2d36bc5"
+  },
+  "soy_rf": {
+    "filename": "soy_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/soy_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 118976,
+    "md5": "ff26e022c463fccbf96ceb72ce05b7a3"
+  },
+  "sor_ir": {
+    "filename": "sor_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/sor_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 73417,
+    "md5": "c973a29c398b0912cfc169b0361f9d17"
+  },
+  "sor_rf": {
+    "filename": "sor_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/sor_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 79155,
+    "md5": "aaeaa0b1586d1234544734cdf328086e"
+  },
+  "bar_ir": {
+    "filename": "bar_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/bar_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 70083,
+    "md5": "82012a2a2596bbe91a1eb02473df33cb"
+  },
+  "bar_rf": {
+    "filename": "bar_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/bar_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 78411,
+    "md5": "30ba42271958437fae7da0166ca287f9"
+  },
+  "rap_ir": {
+    "filename": "rap_ir_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/rap_ir_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 58207,
+    "md5": "4bf98b6535fc645496c455cb5dc6e1ff"
+  },
+  "rap_rf": {
+    "filename": "rap_rf_ggcmi_crop_calendar_phase3_v1.01.nc4",
+    "url": "https://zenodo.org/api/records/5062513/files/rap_rf_ggcmi_crop_calendar_phase3_v1.01.nc4/content",
+    "size": 65919,
+    "md5": "78a37709b76c68b4031266a157aceb71"
+  }
+}

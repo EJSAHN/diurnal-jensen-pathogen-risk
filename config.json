@@ -1,0 +1,220 @@
+{
+  "project_id": "07_diurnal_jensen_pathogen_risk",
+  "repo_slug": "diurnal-jensen-pathogen-risk",
+  "github_url": "https://github.com/EJSAHN/diurnal-jensen-pathogen-risk",
+  "random_seed": 20261127,
+  "weather_start_date": "1995-01-01",
+  "weather_end_date": "2024-12-31",
+  "weather_model": "era5",
+  "weather_source_api": "https://archive-api.open-meteo.com/v1/archive",
+  "day_definition": "local_solar",
+  "open_meteo_elevation_downscaling": "default_90m_dem",
+  "protocol_version": "2.0",
+  "dryad_doi": "10.5061/dryad.tqjq2bvw6",
+  "dryad_article_doi": "10.1038/s41467-020-16778-5",
+  "ncc_article_doi": "10.1038/s41558-021-01104-8",
+  "togashi_xlsx_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-16778-5/MediaObjects/41467_2020_16778_MOESM6_ESM.xlsx",
+  "togashi_filename": "41467_2020_16778_MOESM6_ESM.xlsx",
+  "togashi_sheet_fig1": "Fig. 1 Cardinal Temperature",
+  "togashi_sheet_fig3": "Fig. 3 Niche co-specialisation",
+  "process_priority": ["IN", "SG", "DD", "SP", "FR", "GC"],
+  "pilot_pathogen_fraction_target": 0.20,
+  "beta_shape_a_primary": 1.0,
+  "beta_shape_a_sensitivity": 2.0,
+  "trend_alpha_significance": 0.05,
+  "non_sinusoidal_skew_threshold_quantile": 0.75,
+  "clusters": [
+    {
+      "cluster_id": "P01_Ethiopia_Highland_Coffee",
+      "split": "pilot",
+      "continent": "Africa",
+      "regime": "Tropical Highland",
+      "crop": "Arabica coffee",
+      "sites": [
+        {"site_id": "P01_Jimma_ET", "name": "Jimma, Ethiopia", "lat": 7.67, "lon": 36.83},
+        {"site_id": "P01_Yirgacheffe_ET", "name": "Yirgacheffe, Ethiopia", "lat": 6.16, "lon": 38.20},
+        {"site_id": "P01_Nekemte_ET", "name": "Nekemte, Ethiopia", "lat": 9.09, "lon": 36.55}
+      ]
+    },
+    {
+      "cluster_id": "P02_California_CentralValley",
+      "split": "pilot",
+      "continent": "North America",
+      "regime": "Mediterranean Warm-Dry",
+      "crop": "Grapevine & perennial tree crops",
+      "sites": [
+        {"site_id": "P02_Fresno_US", "name": "Fresno, California, USA", "lat": 36.74, "lon": -119.79},
+        {"site_id": "P02_Stockton_US", "name": "Stockton, California, USA", "lat": 37.96, "lon": -121.29},
+        {"site_id": "P02_Chico_US", "name": "Chico, California, USA", "lat": 39.73, "lon": -121.84}
+      ]
+    },
+    {
+      "cluster_id": "P03_NorthChina_Plain_Grain",
+      "split": "pilot",
+      "continent": "Asia",
+      "regime": "Temperate Continental",
+      "crop": "Winter wheat & summer maize",
+      "sites": [
+        {"site_id": "P03_Shijiazhuang_CN", "name": "Shijiazhuang, China", "lat": 38.04, "lon": 114.51},
+        {"site_id": "P03_Zhengzhou_CN", "name": "Zhengzhou, China", "lat": 34.75, "lon": 113.62},
+        {"site_id": "P03_Jinan_CN", "name": "Jinan, China", "lat": 36.65, "lon": 117.12}
+      ]
+    },
+    {
+      "cluster_id": "P04_Brazil_Bahia_Cacao",
+      "split": "pilot",
+      "continent": "South America",
+      "regime": "Humid Tropical Lowland",
+      "crop": "Cacao",
+      "sites": [
+        {"site_id": "P04_Ilheus_BR", "name": "Ilheus, Bahia, Brazil", "lat": -14.79, "lon": -39.05},
+        {"site_id": "P04_Itabuna_BR", "name": "Itabuna, Bahia, Brazil", "lat": -14.79, "lon": -39.28},
+        {"site_id": "P04_Camaca_BR", "name": "Camaca, Bahia, Brazil", "lat": -15.42, "lon": -39.50}
+      ]
+    },
+    {
+      "cluster_id": "H01_CoteDIvoire_Cacao",
+      "split": "held_out",
+      "continent": "Africa",
+      "regime": "Humid Tropical Lowland",
+      "crop": "Cacao",
+      "sites": [
+        {"site_id": "H01_Daloa_CI", "name": "Daloa, Cote d'Ivoire", "lat": 6.88, "lon": -6.45},
+        {"site_id": "H01_SanPedro_CI", "name": "San-Pedro, Cote d'Ivoire", "lat": 4.75, "lon": -6.64},
+        {"site_id": "H01_Abengourou_CI", "name": "Abengourou, Cote d'Ivoire", "lat": 6.73, "lon": -3.50}
+      ]
+    },
+    {
+      "cluster_id": "H02_SouthAfrica_Highveld",
+      "split": "held_out",
+      "continent": "Africa",
+      "regime": "Subtropical Highland",
+      "crop": "Maize & sorghum",
+      "sites": [
+        {"site_id": "H02_Bethlehem_ZA", "name": "Bethlehem, South Africa", "lat": -28.23, "lon": 28.31},
+        {"site_id": "H02_Bothaville_ZA", "name": "Bothaville, South Africa", "lat": -27.39, "lon": 26.62},
+        {"site_id": "H02_Standerton_ZA", "name": "Standerton, South Africa", "lat": -26.93, "lon": 29.24}
+      ]
+    },
+    {
+      "cluster_id": "H03_Andes_Highland_Potato",
+      "split": "held_out",
+      "continent": "South America",
+      "regime": "Tropical Highland",
+      "crop": "Potato",
+      "sites": [
+        {"site_id": "H03_Huancayo_PE", "name": "Huancayo, Peru", "lat": -12.07, "lon": -75.21},
+        {"site_id": "H03_Cajamarca_PE", "name": "Cajamarca, Peru", "lat": -7.16, "lon": -78.51},
+        {"site_id": "H03_Riobamba_EC", "name": "Riobamba, Ecuador", "lat": -1.67, "lon": -78.65}
+      ]
+    },
+    {
+      "cluster_id": "H04_Colombia_Andes_Coffee",
+      "split": "held_out",
+      "continent": "South America",
+      "regime": "Tropical Highland",
+      "crop": "Arabica coffee",
+      "sites": [
+        {"site_id": "H04_Manizales_CO", "name": "Manizales, Colombia", "lat": 5.07, "lon": -75.52},
+        {"site_id": "H04_Armenia_CO", "name": "Armenia, Colombia", "lat": 4.53, "lon": -75.68},
+        {"site_id": "H04_Pitalito_CO", "name": "Pitalito, Colombia", "lat": 1.85, "lon": -76.05}
+      ]
+    },
+    {
+      "cluster_id": "H05_Argentina_Pampas",
+      "split": "held_out",
+      "continent": "South America",
+      "regime": "Temperate Subhumid",
+      "crop": "Soybean, wheat & maize",
+      "sites": [
+        {"site_id": "H05_Pergamino_AR", "name": "Pergamino, Argentina", "lat": -33.89, "lon": -60.57},
+        {"site_id": "H05_MarcosJuarez_AR", "name": "Marcos Juarez, Argentina", "lat": -32.70, "lon": -62.11},
+        {"site_id": "H05_Balcarce_AR", "name": "Balcarce, Argentina", "lat": -37.85, "lon": -58.26}
+      ]
+    },
+    {
+      "cluster_id": "H06_US_Plains_SorghumWheat",
+      "split": "held_out",
+      "continent": "North America",
+      "regime": "Semi-Arid Continental",
+      "crop": "Sorghum & winter wheat",
+      "sites": [
+        {"site_id": "H06_Hays_US", "name": "Hays, Kansas, USA", "lat": 38.88, "lon": -99.33},
+        {"site_id": "H06_Lubbock_US", "name": "Lubbock, Texas, USA", "lat": 33.58, "lon": -101.85},
+        {"site_id": "H06_Stillwater_US", "name": "Stillwater, Oklahoma, USA", "lat": 36.12, "lon": -97.06}
+      ]
+    },
+    {
+      "cluster_id": "H07_Canada_Prairies",
+      "split": "held_out",
+      "continent": "North America",
+      "regime": "Cool Temperate Continental",
+      "crop": "Spring wheat & canola",
+      "sites": [
+        {"site_id": "H07_Saskatoon_CA", "name": "Saskatoon, Canada", "lat": 52.13, "lon": -106.67},
+        {"site_id": "H07_Lethbridge_CA", "name": "Lethbridge, Canada", "lat": 49.69, "lon": -112.84},
+        {"site_id": "H07_Brandon_CA", "name": "Brandon, Canada", "lat": 49.85, "lon": -99.95}
+      ]
+    },
+    {
+      "cluster_id": "H08_NW_Europe_Maritime",
+      "split": "held_out",
+      "continent": "Europe",
+      "regime": "Temperate Maritime",
+      "crop": "Wheat & potato",
+      "sites": [
+        {"site_id": "H08_Rothamsted_UK", "name": "Rothamsted, UK", "lat": 51.81, "lon": -0.36},
+        {"site_id": "H08_Wageningen_NL", "name": "Wageningen, Netherlands", "lat": 51.97, "lon": 5.67},
+        {"site_id": "H08_Chartres_FR", "name": "Chartres, France", "lat": 48.45, "lon": 1.49}
+      ]
+    },
+    {
+      "cluster_id": "H09_Central_Europe_Continental",
+      "split": "held_out",
+      "continent": "Europe",
+      "regime": "Temperate Continental",
+      "crop": "Wheat, barley & potato",
+      "sites": [
+        {"site_id": "H09_Poznan_PL", "name": "Poznan, Poland", "lat": 52.41, "lon": 16.93},
+        {"site_id": "H09_Debrecen_HU", "name": "Debrecen, Hungary", "lat": 47.53, "lon": 21.63},
+        {"site_id": "H09_Olomouc_CZ", "name": "Olomouc, Czechia", "lat": 49.59, "lon": 17.25}
+      ]
+    },
+    {
+      "cluster_id": "H10_IndoGangetic_RiceWheat",
+      "split": "held_out",
+      "continent": "Asia",
+      "regime": "Subtropical Monsoon",
+      "crop": "Rice & wheat",
+      "sites": [
+        {"site_id": "H10_Ludhiana_IN", "name": "Ludhiana, India", "lat": 30.90, "lon": 75.86},
+        {"site_id": "H10_Karnal_IN", "name": "Karnal, India", "lat": 29.69, "lon": 76.99},
+        {"site_id": "H10_Kanpur_IN", "name": "Kanpur, India", "lat": 26.45, "lon": 80.33}
+      ]
+    },
+    {
+      "cluster_id": "H11_SEAsia_Lowland_Rice",
+      "split": "held_out",
+      "continent": "Asia",
+      "regime": "Humid Tropical Lowland",
+      "crop": "Tropical rice",
+      "sites": [
+        {"site_id": "H11_CanTho_VN", "name": "Can Tho, Vietnam", "lat": 10.04, "lon": 105.75},
+        {"site_id": "H11_SuphanBuri_TH", "name": "Suphan Buri, Thailand", "lat": 14.47, "lon": 100.12},
+        {"site_id": "H11_Battambang_KH", "name": "Battambang, Cambodia", "lat": 13.10, "lon": 103.20}
+      ]
+    },
+    {
+      "cluster_id": "H12_SE_Australia_Wheatbelt",
+      "split": "held_out",
+      "continent": "Oceania",
+      "regime": "Semi-Arid Temperate",
+      "crop": "Wheat & barley",
+      "sites": [
+        {"site_id": "H12_WaggaWagga_AU", "name": "Wagga Wagga, Australia", "lat": -35.11, "lon": 147.37},
+        {"site_id": "H12_Horsham_AU", "name": "Horsham, Australia", "lat": -36.71, "lon": 142.20},
+        {"site_id": "H12_Dubbo_AU", "name": "Dubbo, Australia", "lat": -32.24, "lon": 148.61}
+      ]
+    }
+  ]
+}

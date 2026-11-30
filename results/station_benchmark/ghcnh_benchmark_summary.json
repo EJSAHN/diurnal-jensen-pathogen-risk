@@ -1,0 +1,177 @@
+{
+  "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "completeness_gate_code": "Primary >=22/24 observed hours/day & >=300 valid days across 2019-2023; fallback >=18/24 hours & >=180 days (triggered ONLY by SFI0000FABM Bethlehem_ZA with 214 days / 9.96h mean obs).",
+  "strict_9_stations_excl_bethlehem": {
+    "n_stations": 9,
+    "station_ids": [
+      "IVI0000DIYO",
+      "ARI0000SAOM",
+      "USW00053926",
+      "CAN04057152",
+      "FRU28070001",
+      "HUI0000LHDC",
+      "INI0000VILK",
+      "VMI0000VVCT",
+      "ASU095719-1"
+    ],
+    "mean_dtr_c": 11.13,
+    "mean_diurnal_asym_c": 0.276,
+    "temp_rmse_cosine_c": 2.2406,
+    "temp_rmse_pl_def_c": 2.1389,
+    "temp_rmse_pl_temp_c": 1.8568,
+    "temp_rmse_pl_cal_c": 1.9013,
+    "mae_5yr": {
+      "dmid": 0.045643,
+      "d24": 0.043268,
+      "gc3": 0.015818,
+      "gc3m": 0.002138,
+      "pl_def": 0.013853,
+      "pl_temp": 0.012508,
+      "pl_cal": 0.011195
+    },
+    "rmse_day": {
+      "dmid": 0.14733,
+      "d24": 0.136725,
+      "gc3": 0.052455,
+      "gc3m": 0.023527,
+      "pl_def": 0.045483,
+      "pl_temp": 0.044781,
+      "pl_cal": 0.044078
+    },
+    "hygro_thermal_covariance": {
+      "n_stations": 9,
+      "mean_hourly_corr_T_RH": -0.6204,
+      "mean_rel_cov_err_pct_rh85": 23.94,
+      "mean_rel_daily_err_pct_rh85": 46.59,
+      "mean_rel_cov_err_pct_ramp": 22.44,
+      "mean_rel_daily_err_pct_ramp": 38.25
+    }
+  },
+  "all_10_stations_incl_bethlehem": {
+    "n_stations": 10,
+    "station_ids": [
+      "IVI0000DIYO",
+      "SFI0000FABM",
+      "ARI0000SAOM",
+      "USW00053926",
+      "CAN04057152",
+      "FRU28070001",
+      "HUI0000LHDC",
+      "INI0000VILK",
+      "VMI0000VVCT",
+      "ASU095719-1"
+    ],
+    "mean_dtr_c": 11.593,
+    "mean_diurnal_asym_c": 0.311,
+    "temp_rmse_cosine_c": 2.2716,
+    "temp_rmse_pl_def_c": 2.1536,
+    "temp_rmse_pl_temp_c": 1.8672,
+    "temp_rmse_pl_cal_c": 1.9282,
+    "mae_5yr": {
+      "dmid": 0.046339,
+      "d24": 0.04408,
+      "gc3": 0.016894,
+      "gc3m": 0.002174,
+      "pl_def": 0.013793,
+      "pl_temp": 0.01235,
+      "pl_cal": 0.010497
+    },
+    "rmse_day": {
+      "dmid": 0.149393,
+      "d24": 0.139053,
+      "gc3": 0.05266,
+      "gc3m": 0.023695,
+      "pl_def": 0.045505,
+      "pl_temp": 0.04481,
+      "pl_cal": 0.044098
+    },
+    "hygro_thermal_covariance": {
+      "n_stations": 10,
+      "mean_hourly_corr_T_RH": -0.612,
+      "mean_rel_cov_err_pct_rh85": 27.49,
+      "mean_rel_daily_err_pct_rh85": 49.75,
+      "mean_rel_cov_err_pct_ramp": 26.23,
+      "mean_rel_daily_err_pct_ramp": 40.22
+    }
+  },
+  "ghcnd_true_minmax_thermometer_audit": {
+    "methodological_note": "True daily extreme-thermometer TMAX/TMIN yields wider DTR (+0.84 to +0.97 C at the 3 midnight-aligned automated stations US/CA/HU) than 24-hr discrete hourly samples, inflating GC3 MAE by 1.82x (0.00311 -> 0.00565; still -77.3% vs dmid 0.02492) and 2.83x across all 6 stations including 3 observation-day-shifted stations (Dubbo AU BoM 09:00 rule, Marcos Juarez AR, Lucknow IN: 0.00622 -> 0.01761). Hence discrete hourly-sampled GC3 benchmarks are optimistic; in Ceres CODE2 v2.0.2, ERA5 24h vs 8pt/4pt sampling diagnostics separately quantify sub-daily truth-sampling bias. Circular GC3-M using hourly-truth T24 is excluded.",
+    "primary_midnight_aligned_3_stations_US_CA_HU": {
+      "n_stations": 3,
+      "station_ids": [
+        "USW00053926",
+        "CAN04057152",
+        "HUE00152440"
+      ],
+      "mean_dtr_hourly_c": 11.309,
+      "mean_dtr_ghcnd_thermometer_c": 12.195,
+      "mean_dtr_excess_c": 0.886,
+      "mean_mae_dmid_from_hourly": 0.023577,
+      "mean_mae_gc3_from_hourly": 0.003113,
+      "mean_mae_dmid_from_ghcnd": 0.024921,
+      "mean_mae_gc3_from_ghcnd": 0.005649,
+      "mean_mae_pl_from_ghcnd": 0.008593,
+      "gc3_error_inflation_ratio_ghcnd_vs_hourly": 1.81,
+      "gc3_red_vs_dmid_ghcnd_pct": 77.33
+    },
+    "obs_day_shifted_3_stations_AU_AR_IN": {
+      "n_stations": 3,
+      "station_ids": [
+        "ARM00087467",
+        "IN023351400",
+        "ASN00065070"
+      ],
+      "mean_dtr_hourly_c": 12.072,
+      "mean_dtr_ghcnd_thermometer_c": 14.219,
+      "mean_dtr_excess_c": 2.147,
+      "mean_mae_dmid_from_hourly": 0.038778,
+      "mean_mae_gc3_from_hourly": 0.00932,
+      "mean_mae_dmid_from_ghcnd": 0.054703,
+      "mean_mae_gc3_from_ghcnd": 0.029571,
+      "mean_mae_pl_from_ghcnd": 0.025119,
+      "gc3_error_inflation_ratio_ghcnd_vs_hourly": 3.17,
+      "gc3_red_vs_dmid_ghcnd_pct": 45.94
+    },
+    "all_6_colocated_stations": {
+      "n_stations": 6,
+      "station_ids": [
+        "ARM00087467",
+        "USW00053926",
+        "CAN04057152",
+        "HUE00152440",
+        "IN023351400",
+        "ASN00065070"
+      ],
+      "mean_dtr_hourly_c": 11.69,
+      "mean_dtr_ghcnd_thermometer_c": 13.207,
+      "mean_dtr_excess_c": 1.516,
+      "mean_mae_dmid_from_hourly": 0.031177,
+      "mean_mae_gc3_from_hourly": 0.006217,
+      "mean_mae_dmid_from_ghcnd": 0.039812,
+      "mean_mae_gc3_from_ghcnd": 0.01761,
+      "mean_mae_pl_from_ghcnd": 0.016856,
+      "gc3_error_inflation_ratio_ghcnd_vs_hourly": 2.83,
+      "gc3_red_vs_dmid_ghcnd_pct": 55.77
+    },
+    "dubbo_bom_09h_check": {
+      "n_days_00h": 1808,
+      "mae_00h_tmax_c": 0.776,
+      "mae_00h_tmin_c": 0.667,
+      "r_00h_tmax": 0.9976,
+      "r_00h_tmin": 0.9858,
+      "n_days_bom09h": 1805,
+      "mae_bom09h_tmax_c": 0.765,
+      "mae_bom09h_tmin_c": 0.412,
+      "r_bom09h_tmax": 0.9983,
+      "r_bom09h_tmin": 0.9985,
+      "verdict": "BoM 09:00-to-09:00 local obs-day matches GHCN-Daily better than 00:00 midnight"
+    }
+  },
+  "runtime_seconds": 47.5
+}

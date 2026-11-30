@@ -1,0 +1,41 @@
+{
+  "_note": "Crop -> host plant name patterns (lower-case, matched as prefixes of the normalized host name in the USDA NFC Fungus-Host dataset). Historical synonyms are included because Togashi (1949) and older NFC records use them.",
+  "crop_hosts": {
+    "cacao": ["theobroma cacao"],
+    "arabica_coffee": ["coffea arabica"],
+    "potato": ["solanum tuberosum"],
+    "maize": ["zea mays"],
+    "sorghum": ["sorghum bicolor", "sorghum vulgare", "holcus sorghum", "andropogon sorghum"],
+    "wheat": ["triticum aestivum", "triticum vulgare", "triticum sativum", "triticum durum", "triticum turgidum"],
+    "barley": ["hordeum vulgare", "hordeum sativum"],
+    "rice": ["oryza sativa"],
+    "soybean": ["glycine max", "soja max", "glycine hispida"],
+    "canola": ["brassica napus", "brassica rapa", "brassica campestris"]
+  },
+  "crop_genus_fallback": {
+    "cacao": "theobroma",
+    "arabica_coffee": "coffea",
+    "potato": null,
+    "maize": null,
+    "sorghum": null,
+    "wheat": "triticum",
+    "barley": "hordeum",
+    "rice": "oryza",
+    "soybean": "glycine",
+    "canola": null
+  },
+  "cluster_crops": {
+    "H01_CoteDIvoire_Cacao": ["cacao"],
+    "H02_SouthAfrica_Highveld": ["maize", "sorghum"],
+    "H03_Andes_Highland_Potato": ["potato"],
+    "H04_Colombia_Andes_Coffee": ["arabica_coffee"],
+    "H05_Argentina_Pampas": ["soybean", "wheat", "maize"],
+    "H06_US_Plains_SorghumWheat": ["sorghum", "wheat"],
+    "H07_Canada_Prairies": ["wheat", "canola"],
+    "H08_NW_Europe_Maritime": ["wheat", "potato"],
+    "H09_Central_Europe_Continental": ["wheat", "barley", "potato"],
+    "H10_IndoGangetic_RiceWheat": ["rice", "wheat"],
+    "H11_SEAsia_Lowland_Rice": ["rice"],
+    "H12_SE_Australia_Wheatbelt": ["wheat", "barley"]
+  }
+}

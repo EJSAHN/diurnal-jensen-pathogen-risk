@@ -1,0 +1,34 @@
+{
+  "togashi_pathogen_db": {
+    "filename": "41467_2020_16778_MOESM6_ESM.xlsx",
+    "sheet_name": "Fig. 1 Cardinal Temperature",
+    "canonical_dataset_doi": "10.5061/dryad.tqjq2bvw6",
+    "article_doi": "10.1038/s41467-020-16778-5",
+    "download_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-16778-5/MediaObjects/41467_2020_16778_MOESM6_ESM.xlsx",
+    "license": "CC BY 4.0 (Nature Communications Source Data; underlying Dryad archive CC0-1.0)",
+    "bytes": 1260389,
+    "sha256": "1bc7011b09b3d9ca1ab30889c892186686059108c3ec3da1371894e2fdf38aba",
+    "raw_rows": 1172,
+    "raw_cols": 8
+  },
+  "era5_hourly": {
+    "npz_filename": "era5_hourly_48sites_1995_2024.npz",
+    "npz_bytes": 13613366,
+    "npz_sha256": "ffdbd9644118b3e593849fbe33af340389651fc8d4ce7340b6f5a515bdece719",
+    "catalog_filename": "site_catalog_48.csv",
+    "catalog_sha256": "fe816eddcdd63d9fca9864ec157f4d6d22e1cf4043ebb1c1fc978259a1260e23",
+    "n_sites": 48,
+    "n_hours_per_site": 262992,
+    "n_days_per_site": 10958,
+    "start_time": "1995-01-01T00:00",
+    "end_time": "2024-12-31T23:00",
+    "model": "era5",
+    "source_api": "https://archive-api.open-meteo.com/v1/archive",
+    "license": "Copernicus Climate Change Service (C3S) ERA5 via Open-Meteo (CC BY 4.0)"
+  },
+  "expected_sha256": {
+    "41467_2020_16778_MOESM6_ESM.xlsx": "1bc7011b09b3d9ca1ab30889c892186686059108c3ec3da1371894e2fdf38aba",
+    "era5_hourly_48sites_1995_2024.npz": "ffdbd9644118b3e593849fbe33af340389651fc8d4ce7340b6f5a515bdece719",
+    "site_catalog_48.csv": "fe816eddcdd63d9fca9864ec157f4d6d22e1cf4043ebb1c1fc978259a1260e23"
+  }
+}

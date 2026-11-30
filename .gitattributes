@@ -1,0 +1,10 @@
+# Preserve exact byte checksums of frozen CSV/JSON data and consistent LF on all text files across Windows/macOS/Linux
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv -text
+*.json -text
+*.sha256 -text
+*.png binary
+*.pdf binary

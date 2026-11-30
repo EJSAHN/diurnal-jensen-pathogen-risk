@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code or data ledger, please cite the accompanying manuscript."
+title: "Temporal averaging bias in thermal pathogen-risk projections rivals multi-model spread"
+type: software
+version: "1.0.0-r4"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/EJSAHN/diurnal-jensen-pathogen-risk"
+authors:
+  - family-names: "Ahn"
+    given-names: "Ezekiel"
+    email: "ezekiel.ahn@usda.gov"
+    affiliation: "Sustainable Perennial Crops Laboratory, USDA-ARS, Beltsville, MD 20705, USA"
+  - family-names: "Baek"
+    given-names: "Insuck"
+    affiliation: "Environmental Microbial and Food Safety Laboratory, USDA-ARS, Beltsville, MD 20705, USA"
+  - family-names: "Kim"
+    given-names: "Moon S."
+    affiliation: "Environmental Microbial and Food Safety Laboratory, USDA-ARS, Beltsville, MD 20705, USA"
+  - family-names: "Meinhardt"
+    given-names: "Lyndel W."
+    affiliation: "Sustainable Perennial Crops Laboratory, USDA-ARS, Beltsville, MD 20705, USA"
+  - family-names: "Magill"
+    given-names: "Clint"
+    affiliation: "Department of Plant Pathology and Microbiology, Texas A&M University, College Station, TX 77843, USA"
+keywords:
+  - plant pathology
+  - thermal performance curves
+  - Jensen inequality
+  - diurnal temperature range
+  - Gauss-Chebyshev quadrature
+  - CMIP6
+  - ERA5
+  - hygro-thermal covariance

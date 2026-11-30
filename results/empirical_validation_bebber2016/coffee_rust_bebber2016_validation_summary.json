@@ -1,0 +1,562 @@
+{
+  "provenance_source": "Bebber, Castillo & Gurr (2016) Phil. Trans. R. Soc. B 371(1709): 20150458, DOI 10.1098/rstb.2015.0458, PMC5095537 Results (from de Jong et al. 1987).",
+  "model_scope_disclosure": "Yan-Hunt Beta thermal performance curves parameterized with Bebber et al. (2016)'s exact SG (12.9/21.4/30.9 C) and AP (11.0/11.5/32.1 C; fitted 11.6/11.6/32.1 C) cardinal temperatures paired with hourly ERA5 RH>=85% and 75-95% RH-ramp proxies. This does NOT claim to reproduce Bebber et al. (2016)'s full mechanistic Weibull survival / cumulative leaf-wetness-duration / canopy-energy-balance infection model.",
+  "process_separation_disclosure": "SG (urediniospore germination) and AP (appressorium formation) are evaluated strictly separately and NEVER relabeled as IN (infection).",
+  "registration_disclosure": "Post-hoc provenance audit update; not externally pre-registered; hyg_night_coupled_85 is exploratory.",
+  "curves": [
+    {
+      "curve": "Bebber2016_SG_12p9_21p4_30p9",
+      "process_stage": "SG",
+      "provenance_tag": "BEBBER_2016_VERIFIED_SG",
+      "t_min": 12.9,
+      "t_opt": 21.4,
+      "t_max": 30.9,
+      "citation": "Bebber et al. 2016 Phil Trans B (PMC5095537 Results; from de Jong et al. 1987): urediniospore germination"
+    },
+    {
+      "curve": "Bebber2016_AP_11p0_11p5_32p1",
+      "process_stage": "AP",
+      "provenance_tag": "BEBBER_2016_VERIFIED_AP",
+      "t_min": 11.0,
+      "t_opt": 11.5,
+      "t_max": 32.1,
+      "citation": "Bebber et al. 2016 Phil Trans B (PMC5095537 Results; from de Jong et al. 1987): appressorium formation (fitted 11.6/11.6/32.1, adjusted 11.0/11.5/32.1)"
+    },
+    {
+      "curve": "Legacy_Rounded_10_22_32p5",
+      "process_stage": "LEGACY_UNATTRIBUTED",
+      "provenance_tag": "LEGACY_AUDIT_BRIDGE_NOT_BEBBER2016",
+      "t_min": 10.0,
+      "t_opt": 22.0,
+      "t_max": 32.5,
+      "citation": "Legacy Stage 13/16 rounded sensitivity curve retained ONLY for transparent comparison with frozen v1.2; NOT Bebber 2016"
+    }
+  ],
+  "multiple_testing_counts": {
+    "total_block_tests": 462,
+    "total_paired_tests": 108,
+    "min_possible_nonwrap_p_colombia_L4": 0.037,
+    "min_possible_nonwrap_p_ca_L2": 0.0345
+  },
+  "regions": {
+    "Colombia_RawGrid_3sites": {
+      "Bebber2016_SG_12p9_21p4_30p9": {
+        "process_stage": "SG",
+        "provenance_tag": "BEBBER_2016_VERIFIED_SG",
+        "cardinals_c": [
+          12.9,
+          21.4,
+          30.9
+        ],
+        "mean_T_c": 17.09,
+        "mean_DTR_c": 8.94,
+        "mean_RH_pct": 87.73,
+        "mean_therm_hourly": 0.6305,
+        "mean_hyg_coupled_85": 0.3587,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.10141,
+          "therm_d24": 0.0961,
+          "therm_dmid": 0.14827,
+          "therm_gc3": 0.04269,
+          "therm_pl_temp": 0.02797,
+          "therm_gc3m": 0.01492
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 22.1,
+          "daily_naive": 45.83
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": 0.147,
+          "rank": "14/27",
+          "p_block_nonwrap_one_sided": 0.5185
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": 1.159,
+          "rank": "1/27",
+          "p_block_nonwrap_one_sided": 0.037,
+          "p_ar1_one_sided": 0.0975
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": 1.098,
+          "rank": "2/27",
+          "p_block_nonwrap_one_sided": 0.0741,
+          "p_ar1_one_sided": 0.1079
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.501,
+          "rank": "10/27",
+          "p_block_nonwrap_one_sided": 0.3704,
+          "p_ar1_one_sided": 0.2935
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": -0.203,
+          "rh85_p_nonwrap_one_sided": 0.6296,
+          "rh85_p_ar1_one_sided": 0.6649,
+          "ramp_delta_z": -0.241,
+          "ramp_p_nonwrap_one_sided": 0.7778,
+          "ramp_p_ar1_one_sided": 0.7825
+        }
+      },
+      "Bebber2016_AP_11p0_11p5_32p1": {
+        "process_stage": "AP",
+        "provenance_tag": "BEBBER_2016_VERIFIED_AP",
+        "cardinals_c": [
+          11.0,
+          11.5,
+          32.1
+        ],
+        "mean_T_c": 17.09,
+        "mean_DTR_c": 8.94,
+        "mean_RH_pct": 87.73,
+        "mean_therm_hourly": 0.7399,
+        "mean_hyg_coupled_85": 0.565,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.03299,
+          "therm_d24": 0.03278,
+          "therm_dmid": 0.03716,
+          "therm_gc3": 0.03654,
+          "therm_pl_temp": 0.02021,
+          "therm_gc3m": 0.01491
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 7.05,
+          "daily_naive": 11.26
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": 0.155,
+          "rank": "10/27",
+          "p_block_nonwrap_one_sided": 0.3704
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.93,
+          "rank": "8/27",
+          "p_block_nonwrap_one_sided": 0.2963,
+          "p_ar1_one_sided": 0.1501
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": 0.88,
+          "rank": "8/27",
+          "p_block_nonwrap_one_sided": 0.2963,
+          "p_ar1_one_sided": 0.1597
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 1.174,
+          "rank": "3/27",
+          "p_block_nonwrap_one_sided": 0.1111,
+          "p_ar1_one_sided": 0.0757
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": 0.561,
+          "rh85_p_nonwrap_one_sided": 0.037,
+          "rh85_p_ar1_one_sided": 0.0001,
+          "ramp_delta_z": 0.477,
+          "ramp_p_nonwrap_one_sided": 0.037,
+          "ramp_p_ar1_one_sided": 0.0012
+        }
+      },
+      "Legacy_Rounded_10_22_32p5": {
+        "process_stage": "LEGACY_UNATTRIBUTED",
+        "provenance_tag": "LEGACY_AUDIT_BRIDGE_NOT_BEBBER2016",
+        "cardinals_c": [
+          10.0,
+          22.0,
+          32.5
+        ],
+        "mean_T_c": 17.09,
+        "mean_DTR_c": 8.94,
+        "mean_RH_pct": 87.73,
+        "mean_therm_hourly": 0.7186,
+        "mean_hyg_coupled_85": 0.441,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.06558,
+          "therm_d24": 0.06271,
+          "therm_dmid": 0.10063,
+          "therm_gc3": 0.02716,
+          "therm_pl_temp": 0.01884,
+          "therm_gc3m": 0.00614
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 13.59,
+          "daily_naive": 29.89
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": 0.199,
+          "rank": "14/27",
+          "p_block_nonwrap_one_sided": 0.5185
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": 1.791,
+          "rank": "1/27",
+          "p_block_nonwrap_one_sided": 0.037,
+          "p_ar1_one_sided": 0.0169
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": 1.679,
+          "rank": "2/27",
+          "p_block_nonwrap_one_sided": 0.0741,
+          "p_ar1_one_sided": 0.0212
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.789,
+          "rank": "5/27",
+          "p_block_nonwrap_one_sided": 0.1852,
+          "p_ar1_one_sided": 0.1857
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": 0.366,
+          "rh85_p_nonwrap_one_sided": 0.4074,
+          "rh85_p_ar1_one_sided": 0.3149,
+          "ramp_delta_z": 0.134,
+          "ramp_p_nonwrap_one_sided": 0.5185,
+          "ramp_p_ar1_one_sided": 0.3995
+        }
+      }
+    },
+    "Colombia_DEM90m_3sites": {
+      "Bebber2016_SG_12p9_21p4_30p9": {
+        "process_stage": "SG",
+        "provenance_tag": "BEBBER_2016_VERIFIED_SG",
+        "cardinals_c": [
+          12.9,
+          21.4,
+          30.9
+        ],
+        "mean_T_c": 19.0,
+        "mean_DTR_c": 8.94,
+        "mean_RH_pct": 87.89,
+        "mean_therm_hourly": 0.7762,
+        "mean_hyg_coupled_85": 0.5118,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.11755,
+          "therm_d24": 0.1124,
+          "therm_dmid": 0.13855,
+          "therm_gc3": 0.01814,
+          "therm_pl_temp": 0.01296,
+          "therm_gc3m": 0.01269
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 7.4,
+          "daily_naive": 30.5
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": 0.228,
+          "rank": "14/27",
+          "p_block_nonwrap_one_sided": 0.5185
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": 1.925,
+          "rank": "1/27",
+          "p_block_nonwrap_one_sided": 0.037,
+          "p_ar1_one_sided": 0.0091
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": 1.797,
+          "rank": "1/27",
+          "p_block_nonwrap_one_sided": 0.037,
+          "p_ar1_one_sided": 0.0132
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.859,
+          "rank": "5/27",
+          "p_block_nonwrap_one_sided": 0.1852,
+          "p_ar1_one_sided": 0.1662
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": 0.574,
+          "rh85_p_nonwrap_one_sided": 0.2593,
+          "rh85_p_ar1_one_sided": 0.2512,
+          "ramp_delta_z": 0.331,
+          "ramp_p_nonwrap_one_sided": 0.4815,
+          "ramp_p_ar1_one_sided": 0.3314
+        }
+      },
+      "Bebber2016_AP_11p0_11p5_32p1": {
+        "process_stage": "AP",
+        "provenance_tag": "BEBBER_2016_VERIFIED_AP",
+        "cardinals_c": [
+          11.0,
+          11.5,
+          32.1
+        ],
+        "mean_T_c": 19.0,
+        "mean_DTR_c": 8.94,
+        "mean_RH_pct": 87.89,
+        "mean_therm_hourly": 0.6741,
+        "mean_hyg_coupled_85": 0.5305,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.00509,
+          "therm_d24": 0.00497,
+          "therm_dmid": 0.02231,
+          "therm_gc3": 0.02752,
+          "therm_pl_temp": 0.01802,
+          "therm_gc3m": 0.00065
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 9.26,
+          "daily_naive": 6.46
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": -0.201,
+          "rank": "14/27",
+          "p_block_nonwrap_one_sided": 0.5185
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.432,
+          "rank": "12/27",
+          "p_block_nonwrap_one_sided": 0.4444,
+          "p_ar1_one_sided": 0.3213
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": 0.422,
+          "rank": "13/27",
+          "p_block_nonwrap_one_sided": 0.4815,
+          "p_ar1_one_sided": 0.3214
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.312,
+          "rank": "14/27",
+          "p_block_nonwrap_one_sided": 0.5185,
+          "p_ar1_one_sided": 0.368
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": 0.148,
+          "rh85_p_nonwrap_one_sided": 0.1481,
+          "rh85_p_ar1_one_sided": 0.1456,
+          "ramp_delta_z": 0.089,
+          "ramp_p_nonwrap_one_sided": 0.2593,
+          "ramp_p_ar1_one_sided": 0.2161
+        }
+      },
+      "Legacy_Rounded_10_22_32p5": {
+        "process_stage": "LEGACY_UNATTRIBUTED",
+        "provenance_tag": "LEGACY_AUDIT_BRIDGE_NOT_BEBBER2016",
+        "cardinals_c": [
+          10.0,
+          22.0,
+          32.5
+        ],
+        "mean_T_c": 19.0,
+        "mean_DTR_c": 8.94,
+        "mean_RH_pct": 87.89,
+        "mean_therm_hourly": 0.83,
+        "mean_hyg_coupled_85": 0.5548,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.07329,
+          "therm_d24": 0.07014,
+          "therm_dmid": 0.09216,
+          "therm_gc3": 0.01325,
+          "therm_pl_temp": 0.0098,
+          "therm_gc3m": 0.00739
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 5.6,
+          "daily_naive": 22.46
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": 0.216,
+          "rank": "14/27",
+          "p_block_nonwrap_one_sided": 0.5185
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": 2.275,
+          "rank": "2/27",
+          "p_block_nonwrap_one_sided": 0.0741,
+          "p_ar1_one_sided": 0.0021
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": 2.004,
+          "rank": "3/27",
+          "p_block_nonwrap_one_sided": 0.1111,
+          "p_ar1_one_sided": 0.0049
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 1.194,
+          "rank": "2/27",
+          "p_block_nonwrap_one_sided": 0.0741,
+          "p_ar1_one_sided": 0.0724
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": 0.851,
+          "rh85_p_nonwrap_one_sided": 0.037,
+          "rh85_p_ar1_one_sided": 0.0614,
+          "ramp_delta_z": 0.552,
+          "ramp_p_nonwrap_one_sided": 0.037,
+          "ramp_p_ar1_one_sided": 0.1045
+        }
+      }
+    },
+    "CentralAmerica_RawGrid_4sites": {
+      "Bebber2016_SG_12p9_21p4_30p9": {
+        "process_stage": "SG",
+        "provenance_tag": "BEBBER_2016_VERIFIED_SG",
+        "cardinals_c": [
+          12.9,
+          21.4,
+          30.9
+        ],
+        "mean_T_c": 20.97,
+        "mean_DTR_c": 8.49,
+        "mean_RH_pct": 81.77,
+        "mean_therm_hourly": 0.8174,
+        "mean_hyg_coupled_85": 0.4763,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.11028,
+          "therm_d24": 0.09983,
+          "therm_dmid": 0.09806,
+          "therm_gc3": 0.02407,
+          "therm_pl_temp": 0.01666,
+          "therm_gc3m": 0.00768
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 8.21,
+          "daily_naive": 28.41
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": 1.396,
+          "rank": "4/29",
+          "p_block_nonwrap_one_sided": 0.1379
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.413,
+          "rank": "12/29",
+          "p_block_nonwrap_one_sided": 0.4138,
+          "p_ar1_one_sided": 0.3123
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": 0.391,
+          "rank": "11/29",
+          "p_block_nonwrap_one_sided": 0.3793,
+          "p_ar1_one_sided": 0.3161
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 1.148,
+          "rank": "4/29",
+          "p_block_nonwrap_one_sided": 0.1379,
+          "p_ar1_one_sided": 0.1032
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": -0.117,
+          "rh85_p_nonwrap_one_sided": 0.6207,
+          "rh85_p_ar1_one_sided": 0.5882,
+          "ramp_delta_z": 0.056,
+          "ramp_p_nonwrap_one_sided": 0.5172,
+          "ramp_p_ar1_one_sided": 0.4342
+        }
+      },
+      "Bebber2016_AP_11p0_11p5_32p1": {
+        "process_stage": "AP",
+        "provenance_tag": "BEBBER_2016_VERIFIED_AP",
+        "cardinals_c": [
+          11.0,
+          11.5,
+          32.1
+        ],
+        "mean_T_c": 20.97,
+        "mean_DTR_c": 8.49,
+        "mean_RH_pct": 81.77,
+        "mean_therm_hourly": 0.5773,
+        "mean_hyg_coupled_85": 0.3797,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.00293,
+          "therm_d24": 0.00279,
+          "therm_dmid": 0.02556,
+          "therm_gc3": 0.02764,
+          "therm_pl_temp": 0.01841,
+          "therm_gc3m": 0.0004
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 12.26,
+          "daily_naive": 29.84
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": 0.147,
+          "rank": "15/29",
+          "p_block_nonwrap_one_sided": 0.5172
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": -0.013,
+          "rank": "18/29",
+          "p_block_nonwrap_one_sided": 0.6207,
+          "p_ar1_one_sided": 0.5074
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": -0.074,
+          "rank": "18/29",
+          "p_block_nonwrap_one_sided": 0.6207,
+          "p_ar1_one_sided": 0.5353
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.448,
+          "rank": "8/29",
+          "p_block_nonwrap_one_sided": 0.2759,
+          "p_ar1_one_sided": 0.3176
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": -0.253,
+          "rh85_p_nonwrap_one_sided": 0.7931,
+          "rh85_p_ar1_one_sided": 0.7875,
+          "ramp_delta_z": -0.046,
+          "ramp_p_nonwrap_one_sided": 0.6207,
+          "ramp_p_ar1_one_sided": 0.5946
+        }
+      },
+      "Legacy_Rounded_10_22_32p5": {
+        "process_stage": "LEGACY_UNATTRIBUTED",
+        "provenance_tag": "LEGACY_AUDIT_BRIDGE_NOT_BEBBER2016",
+        "cardinals_c": [
+          10.0,
+          22.0,
+          32.5
+        ],
+        "mean_T_c": 20.97,
+        "mean_DTR_c": 8.49,
+        "mean_RH_pct": 81.77,
+        "mean_therm_hourly": 0.8632,
+        "mean_hyg_coupled_85": 0.4917,
+        "thermal_annual_mae_vs_hourly": {
+          "therm_month": 0.07876,
+          "therm_d24": 0.07141,
+          "therm_dmid": 0.07383,
+          "therm_gc3": 0.0189,
+          "therm_pl_temp": 0.01323,
+          "therm_gc3m": 0.00517
+        },
+        "hygro_85_rel_err_vs_coupled_pct": {
+          "decoupled": 5.56,
+          "daily_naive": 27.4
+        },
+        "therm_hourly_block": {
+          "z_ep_vs_other_sd": 1.338,
+          "rank": "5/29",
+          "p_block_nonwrap_one_sided": 0.1724
+        },
+        "primary_hyg_coupled_85_block": {
+          "z_ep_vs_other_sd": 0.339,
+          "rank": "12/29",
+          "p_block_nonwrap_one_sided": 0.4138,
+          "p_ar1_one_sided": 0.3374
+        },
+        "hyg_coupled_ramp_block": {
+          "z_ep_vs_other_sd": 0.306,
+          "rank": "12/29",
+          "p_block_nonwrap_one_sided": 0.4138,
+          "p_ar1_one_sided": 0.3504
+        },
+        "exploratory_hyg_night_coupled_85_block": {
+          "z_ep_vs_other_sd": 1.196,
+          "rank": "2/29",
+          "p_block_nonwrap_one_sided": 0.069,
+          "p_ar1_one_sided": 0.0914
+        },
+        "paired_coupled_vs_daily_naive": {
+          "rh85_delta_z": -0.192,
+          "rh85_p_nonwrap_one_sided": 0.7241,
+          "rh85_p_ar1_one_sided": 0.7031,
+          "ramp_delta_z": -0.019,
+          "ramp_p_nonwrap_one_sided": 0.5862,
+          "ramp_p_ar1_one_sided": 0.5464
+        }
+      }
+    }
+  }
+}

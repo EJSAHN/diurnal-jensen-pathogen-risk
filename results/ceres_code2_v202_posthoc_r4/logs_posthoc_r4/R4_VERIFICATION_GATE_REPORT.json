@@ -1,0 +1,32 @@
+{
+  "script": "verify_r4_outputs.py",
+  "checked_utc": "2026-11-29T23:01:27Z",
+  "cmip6_dir": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/analysis_curated47_r4",
+  "era5_dir": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/era5_1h_r4_summary",
+  "identity_report": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/logs_posthoc_r4/identity51_r4_regression_report.json",
+  "checks": {
+    "panel_counts_match": true,
+    "cmip6_strata_complete": true,
+    "raw_vs_bc_common_mask_max_den_diff": 0.0,
+    "era5_fixed_24h_mask_pair_diff": 0,
+    "era5_fixed_24h_mask_den_diff": 0.0,
+    "inf_scan_cmip6": {
+      "directory": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/analysis_curated47_r4",
+      "csv_files_checked": 18,
+      "npz_files_checked": 1,
+      "inf_hits": [],
+      "zero_inf_pass": true
+    },
+    "inf_scan_era5": {
+      "directory": "<HPC_PROJECT_ROOT>/runs/CODE2_20261128T182107Z_9f7a37b0/era5_1h_r4_summary",
+      "csv_files_checked": 3,
+      "npz_files_checked": 1,
+      "inf_hits": [],
+      "zero_inf_pass": true
+    },
+    "identity51_regression_pass": true
+  },
+  "n_failures": 0,
+  "failures": [],
+  "ALL_R4_GATES_PASS": true
+}
