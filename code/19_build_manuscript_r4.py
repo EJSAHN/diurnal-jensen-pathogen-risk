@@ -19,7 +19,7 @@ Key methodological and formatting specifications implemented in this builder:
     & null field-incidence wild cluster bootstrap, GHCN-Daily GC3-specific caveat without unvalidated
     shrinkage recommendation, Coffee native (17.09 C) / DEM (19.00 C) / Central America (20.97 C)
     exact temperatures & exploratory 462-block / 108-paired multiplicity disclosure
-  - Exact 5-author list, USDA-ARS funding, GitHub (https://github.com/EJSAHN/diurnal-jensen-pathogen-risk)
+  - Exact 7-author list, USDA-ARS funding, GitHub (https://github.com/EJSAHN/diurnal-jensen-pathogen-risk)
     + Zenodo DOI (https://doi.org/10.5281/zenodo.24668179), and the manuscript AI disclosure
     (code development, refactoring, analytical verification, and language editing only).
 """
@@ -689,7 +689,7 @@ def main() -> None:
 
     add_rich_p(
         doc,
-        "Ezekiel Ahn<sup>1,*</sup>, Insuck Baek<sup>2</sup>, Moon S. Kim<sup>2</sup>, Lyndel W. Meinhardt<sup>1</sup>, and Clint Magill<sup>3</sup>",
+        "Ezekiel Ahn<sup>1,*</sup>, Insuck Baek<sup>2</sup>, Moon S. Kim<sup>2</sup>, Seunghyun Lim<sup>1</sup>, Sunchung Park<sup>1</sup>, Lyndel W. Meinhardt<sup>1</sup>, and Clint Magill<sup>3</sup>",
         md_lines=md, space_after=4, line_spacing=1.3,
     )
     add_rich_p(doc, "<sup>1</sup>Sustainable Perennial Crops Laboratory, Agricultural Research Service, United States Department of Agriculture, Beltsville, MD 20705, USA", md_lines=md, size=10.5, space_after=1, line_spacing=1.2)
@@ -983,12 +983,12 @@ def main() -> None:
     add_rich_h(doc, "Author contributions", level=1, md_lines=md)
     add_rich_p(
         doc,
-        "E.A. conceptualized and designed the study, curated the data, wrote the analysis code, performed and interpreted the analyses, supervised and administered the project, and wrote the original manuscript. I.B. contributed to data processing, analytical verification, and methodological review. M.S.K. and L.W.M. contributed to supervision, project administration, funding acquisition, and manuscript review. C.M. contributed resources and reviewed and edited the manuscript. All authors read and approved the final version of the manuscript.",
+        "E.A. conceptualized and designed the study, curated the data, wrote the analysis code, performed and interpreted the analyses, supervised and administered the project, and wrote the original manuscript. I.B. contributed to data processing, analytical verification, and methodological review. S.L. and S.P. contributed to analytical support, methodological feedback, and manuscript review. M.S.K. and L.W.M. contributed to supervision, project administration, funding acquisition, and manuscript review. C.M. contributed resources and reviewed and edited the manuscript. All authors read and approved the final version of the manuscript.",
         md_lines=md,
     )
     add_rich_p(
         doc,
-        "<b>CRediT:</b> E.A.: conceptualization, methodology, data curation, software, formal analysis, visualization, supervision, project administration, writing—original draft, writing—review and editing; I.B.: data curation, validation, methodology, writing—review and editing; M.S.K.: supervision, project administration, funding acquisition, writing—review and editing; L.W.M.: supervision, project administration, funding acquisition, writing—review and editing; C.M.: resources, writing—review and editing.",
+        "<b>CRediT:</b> E.A.: conceptualization, methodology, data curation, software, formal analysis, visualization, supervision, project administration, writing—original draft, writing—review and editing; I.B.: data curation, validation, methodology, writing—review and editing; S.L.: formal analysis, writing—review and editing; S.P.: methodology, writing—review and editing; M.S.K.: supervision, project administration, funding acquisition, writing—review and editing; L.W.M.: supervision, project administration, funding acquisition, writing—review and editing; C.M.: resources, writing—review and editing.",
         md_lines=md,
     )
 
@@ -1159,7 +1159,7 @@ def main() -> None:
     configure_doc(si, "Supplementary Information — Temporal averaging bias in pathogen-risk projections", line_numbers=False)
     add_rich_p(si, "Supplementary Information", size=14.5, bold=True, space_after=3, line_spacing=1.25)
     add_rich_p(si, title_str, size=11.5, italic=True, space_after=4, line_spacing=1.25)
-    add_rich_p(si, "Ezekiel Ahn, Insuck Baek, Moon S. Kim, Lyndel W. Meinhardt, and Clint Magill", size=10.5, space_after=8, line_spacing=1.25)
+    add_rich_p(si, "Ezekiel Ahn, Insuck Baek, Moon S. Kim, Seunghyun Lim, Sunchung Park, Lyndel W. Meinhardt, and Clint Magill", size=10.5, space_after=8, line_spacing=1.25)
 
     # Supplementary Note 1 (with decisive modern taxonomic citations!)
     add_rich_h(si, "Supplementary Note 1. Source-provenance audit of the 51 legacy Togashi records (R4 panel)", level=1)

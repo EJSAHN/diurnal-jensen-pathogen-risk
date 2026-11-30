@@ -1,6 +1,6 @@
 # Temporal averaging bias in thermal pathogen-risk projections rivals multi-model spread
 
-**Authors:** Ezekiel Ahn<sup>1,*</sup>, Insuck Baek<sup>2</sup>, Moon S. Kim<sup>2</sup>, Lyndel W. Meinhardt<sup>1</sup>, and Clint Magill<sup>3</sup>  
+**Authors:** Ezekiel Ahn<sup>1,*</sup>, Insuck Baek<sup>2</sup>, Moon S. Kim<sup>2</sup>, Seunghyun Lim<sup>1</sup>, Sunchung Park<sup>1</sup>, Lyndel W. Meinhardt<sup>1</sup>, and Clint Magill<sup>3</sup>  
 <sup>1</sup>Sustainable Perennial Crops Laboratory, USDA-ARS, Beltsville, MD 20705, USA  
 <sup>2</sup>Environmental Microbial and Food Safety Laboratory, USDA-ARS, Beltsville, MD 20705, USA  
 <sup>3</sup>Department of Plant Pathology and Microbiology, Texas A&M University, College Station, TX 77843, USA  
@@ -49,7 +49,7 @@ python tests/run_smoke_test.py --rebuild-manuscript
 6. Parity between `PANEL_DECISIONS_51_EN.csv` and frozen `PATHOGEN_51_FINAL_RECOMMENDATION_R4.csv` (exact actions, scopes, crop pairs, and function-only flags; zero pending rows; zero Korean text).
 7. Synthetic diurnal Jensen sign-reversal and exact hygro-thermal covariance decomposition (`< 1e-14`).
 8. SHA-256 verification of all published repository files (`checksums/SHA256SUMS_GITHUB_RELEASE.txt`) and frozen R4 headline invariants.
-9. With `--rebuild-manuscript`: isolated execution of `code/19_build_manuscript_r4.py` under both frozen (`study_capture_period`/`pre30d_plus_capture_period`) and producer (`survey_window`/`pre30d_plus_survey`) Kirk window labels, reporting raw byte SHA-256 match, line-ending-normalized text match against `results/FREEZE_MANIFEST_R4_SUBMISSION.json` (`739a89b3...`), and exact alias-parity SHA-256 equality.
+9. With `--rebuild-manuscript`: isolated execution of `code/19_build_manuscript_r4.py` under both frozen (`study_capture_period`/`pre30d_plus_capture_period`) and producer (`survey_window`/`pre30d_plus_survey`) Kirk window labels, reporting raw byte SHA-256 match, line-ending-normalized text match against `results/FREEZE_MANIFEST_R4_SUBMISSION.json` (`b927ffd9...`), and exact alias-parity SHA-256 equality.
 
 ---
 
