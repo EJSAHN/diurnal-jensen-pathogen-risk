@@ -20,8 +20,8 @@ Key methodological and formatting specifications implemented in this builder:
     shrinkage recommendation, Coffee native (17.09 C) / DEM (19.00 C) / Central America (20.97 C)
     exact temperatures & exploratory 462-block / 108-paired multiplicity disclosure
   - Exact 5-author list, USDA-ARS funding, GitHub (https://github.com/EJSAHN/diurnal-jensen-pathogen-risk)
-    + Zenodo DOI upon acceptance, Dr. Ahn's exact AI statement (code development, refactoring,
-    analytical verification, and language editing ONLY — zero 'drafting'/'writing').
+    + Zenodo DOI (https://doi.org/10.5281/zenodo.24668179), and the manuscript AI disclosure
+    (code development, refactoring, analytical verification, and language editing only).
 """
 from __future__ import annotations
 
@@ -59,6 +59,7 @@ OUT_DIR = ROOT / "manuscript_r4"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 GITHUB_URL = "https://github.com/EJSAHN/diurnal-jensen-pathogen-risk"
+ZENODO_DOI = "https://doi.org/10.5281/zenodo.24668179"
 
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -79,6 +80,14 @@ VERIFIED_COAUTHOR_OVERRIDES = {
 
 VERIFIED_VOLPAGE_OVERRIDES = {
     "scherm1994": ("84", "1380-1384"),
+}
+
+DIRECT_REFERENCE_OVERRIDES = {
+    "nist_dlmf_gc": (
+        "National Institute of Standards and Technology. Gauss–Chebyshev formula. ",
+        "NIST Digital Library of Mathematical Functions",
+        ", §3.5(v), Eqs. 3.5.22–3.5.23. https://dlmf.nist.gov/3.5#E22 (accessed 30 November 2026).",
+    ),
 }
 
 STRATUM_LABELS: Dict[str, str] = {
@@ -312,7 +321,7 @@ class CitationRegistry:
     def cite(self, keys: List[str]) -> str:
         nums = []
         for k in keys:
-            assert k in self.ref_log, f"Unverified citation key: {k}"
+            assert k in self.ref_log or k in DIRECT_REFERENCE_OVERRIDES, f"Unverified citation key: {k}"
             if k not in self.key_to_num:
                 self.order.append(k)
                 self.key_to_num[k] = len(self.order)
@@ -334,6 +343,8 @@ class CitationRegistry:
         return f"[{','.join(parts)}]"
 
     def format_entry(self, key: str) -> Tuple[str, str, str]:
+        if key in DIRECT_REFERENCE_OVERRIDES:
+            return DIRECT_REFERENCE_OVERRIDES[key]
         rec = self.ref_log[key]
         authors = VERIFIED_COAUTHOR_OVERRIDES.get(key, rec.get("authors", []))
         fmt_auth = []
@@ -635,9 +646,21 @@ def main() -> None:
     ps_hyg_lo = min(b["hygro_coupled_85_mean_abs_diff"] for b in ps_bench)
     ps_hyg_hi = max(b["hygro_coupled_85_mean_abs_diff"] for b in ps_bench)
 
-    # Dynamic Kirk wild cluster bootstrap minimum p-values
-    kirk_therm_min_p = float(kirk_cl[(kirk_cl["window_type"] == "study_capture_period") & (kirk_cl["cluster_level"] == "study_id") & (kirk_cl["predictor"].str.startswith("therm_"))]["wild_boot_webb6_p"].min())
+    # Dynamic Kirk wild cluster bootstrap minimum p-values (accept both frozen & producer window_type aliases)
+    kirk_cl = kirk_cl.copy()
+    kirk_cl["window_type"] = kirk_cl["window_type"].replace({
+        "survey_window": "study_capture_period",
+        "pre30d_plus_survey": "pre30d_plus_capture_period",
+    })
+    kirk_therm_sub = kirk_cl[
+        (kirk_cl["window_type"] == "study_capture_period")
+        & (kirk_cl["cluster_level"] == "study_id")
+        & (kirk_cl["predictor"].str.startswith("therm_"))
+    ]
+    assert len(kirk_therm_sub) > 0, "No thermal rows matched in kirk_clustered_and_loso_audit.csv after window_type normalization"
+    kirk_therm_min_p = float(kirk_therm_sub["wild_boot_webb6_p"].min())
     kirk_all_min_p = float(kirk_cl["wild_boot_webb6_p"].min())
+    assert np.isfinite(kirk_therm_min_p) and np.isfinite(kirk_all_min_p), "Non-finite Kirk minimum P-value"
 
     # Dynamic Coffee Bebber 2016 SG stats
     beb_sg = beb[beb["curve"] == "Bebber2016_SG_12p9_21p4_30p9"].set_index("region")
@@ -872,7 +895,7 @@ def main() -> None:
         doc,
         f"Four scope boundaries govern agronomic translation. "
         f"First, historical Togashi records represent heterogeneous laboratory response functions rather than field-calibrated epidemic models, and our Kirk survey-window audit shows that improved exposure calculation alone does not guarantee field incidence prediction without host, inoculum, and management covariates. "
-        f"Second, 2 m air temperature differs from soil, tuber, and leaf-canopy microclimates {c(['felber2018', 'bernard2022'])}, particularly for the 13 soil/seedling IN curves where subsurface damping attenuates diurnal range. "
+        f"Second, reconstruction of hourly air temperatures from daily summaries {c(['felber2018'])} does not resolve differences between 2 m air temperature and soil or leaf microclimates {c(['parton1981', 'bernard2022'])}; this limitation is particularly relevant to the 13 soil/seedling IN curves, where subsurface damping attenuates diurnal temperature variation. "
         f"Third, continuous extreme thermometers and non-midnight observation windows increase GC3 error relative to discrete hourly extrema in our six-station audit, so discrete-hourly benchmarks should be treated as optimistic for such station networks. "
         f"Fourth, while GC3-M substantially reduces pure thermal bias, unanimous 8/8 GCM increases and regional reversals in Cov(<i>r</i>(<i>T</i>), <i>g</i>(RH)) show that moisture-gated disease models require sub-daily or joint temperature–humidity formulations {c(['pequeno2024'])}. "
         f"Incorporating three-point diurnal quadrature as a standard numerical layer removes a model-spread-sized methodological bias from global thermal suitability projections.",
@@ -910,7 +933,7 @@ def main() -> None:
     add_rich_h(doc, "Mean-preserving three-point Gauss–Chebyshev quadrature (GC3-M)", level=2, md_lines=md)
     add_rich_p(
         doc,
-        f"For a day with minimum temperature <i>T</i><sub>min,d</sub>, maximum <i>T</i><sub>max,d</sub>, midpoint <i>T</i><sub>mid</sub> = (<i>T</i><sub>min,d</sub> + <i>T</i><sub>max,d</sub>)/2, span <i>S</i> = <i>T</i><sub>max,d</sub> − <i>T</i><sub>min,d</sub>, and daily mean <i>T</i><sub>mean</sub>, symmetric 3-point Gauss–Chebyshev quadrature {c(['trefethen2008'])} evaluates <i>r</i>(<i>T</i>) at <i>T</i><sub>k</sub> = <i>T</i><sub>mid</sub> + (<i>S</i>/2) cos((2<i>k</i> − 1)π/6) for <i>k</i> = 1, 2, 3 (nodes at <i>T</i><sub>mid</sub> ± (√3/4)<i>S</i> and <i>T</i><sub>mid</sub>) with weights 1/3. "
+        f"For a day with minimum temperature <i>T</i><sub>min,d</sub>, maximum <i>T</i><sub>max,d</sub>, midpoint <i>T</i><sub>mid</sub> = (<i>T</i><sub>min,d</sub> + <i>T</i><sub>max,d</sub>)/2, span <i>S</i> = <i>T</i><sub>max,d</sub> − <i>T</i><sub>min,d</sub>, and daily mean <i>T</i><sub>mean</sub>, symmetric 3-point Gauss–Chebyshev quadrature {c(['nist_dlmf_gc'])} evaluates <i>r</i>(<i>T</i>) at <i>T</i><sub>k</sub> = <i>T</i><sub>mid</sub> + (<i>S</i>/2) cos((2<i>k</i> − 1)π/6) for <i>k</i> = 1, 2, 3 (nodes at <i>T</i><sub>mid</sub> ± (√3/4)<i>S</i> and <i>T</i><sub>mid</sub>) with weights 1/3. "
         f"GC3-M adjusts outer weights by α = clip((2/√3)(<i>T</i><sub>mid</sub> − <i>T</i><sub>mean</sub>)/max(<i>S</i>, 10<sup>−4</sup>), −1/3, 1/3):",
         md_lines=md,
     )
@@ -996,7 +1019,7 @@ def main() -> None:
     add_rich_h(doc, "Data and code availability", level=1, md_lines=md)
     add_rich_p(
         doc,
-        f"All analysis scripts, figure and manuscript generation pipelines, R4 source-audit decision tables, verification gates, and annual benchmark series are hosted at {GITHUB_URL} for peer review and will be archived with a permanent Zenodo DOI upon acceptance. The complete 51-record decision ledger, 474 matched Togashi cardinal-temperature records, annual coffee germination series (Fig. 5d), and exploratory test tables are also provided in Supplementary Data 1. Primary biological cardinal-temperature compilations are publicly available via Dryad (https://doi.org/10.5061/dryad.tqjq2bvw6; digitized Togashi ledger archived at Zenodo record 3897456), global crop harvested areas via CropGRIDS (https://doi.org/10.1038/s41597-024-03247-7), CMIP6 3-hourly and daily outputs via ESGF/AWS Open Data, hourly ERA5 temperatures via WeatherBench2/Copernicus C3S and Open-Meteo Archive, NOAA GHCN-Hourly/GHCN-Daily records via NCEI, and field disease surveys via Borealis (https://doi.org/10.5683/SP3/OS56WJ).",
+        f"All analysis scripts, figure and manuscript generation pipelines, R4 source-audit decision tables, verification gates, and annual benchmark series are publicly available at {GITHUB_URL} and permanently archived on Zenodo ({ZENODO_DOI}). The complete 51-record decision ledger, 474 matched Togashi cardinal-temperature records, annual coffee germination series (Fig. 5d), and exploratory test tables are also provided in Supplementary Data 1. Primary biological cardinal-temperature compilations are publicly available via Dryad (https://doi.org/10.5061/dryad.tqjq2bvw6; digitized Togashi ledger archived at Zenodo record 3897456), global crop harvested areas via CropGRIDS (https://doi.org/10.1038/s41597-024-03247-7), CMIP6 3-hourly and daily outputs via ESGF/AWS Open Data, hourly ERA5 temperatures via WeatherBench2/Copernicus C3S and Open-Meteo Archive, NOAA GHCN-Hourly/GHCN-Daily records via NCEI, and field disease surveys via Borealis (https://doi.org/10.5683/SP3/OS56WJ).",
         md_lines=md,
     )
 
@@ -1381,7 +1404,7 @@ def main() -> None:
         add_rich_p(
             cl,
             f"Beyond quantifying this bias, we provide an immediate, zero-parameter numerical remedy—mean-preserving three-point Gauss–Chebyshev quadrature (GC3-M)—requiring only native daily minimum, maximum, and mean temperatures to reduce monthly projection error by 94.7% and hourly ERA5 error by 95.1% to the scale of 3-hourly sampling discretization, while also revealing unanimous 8/8-model positive shifts and regional sign reversals in sub-daily thermal–humidity covariance across all 32 evaluated model-level combinations. "
-            f"All 51 legacy panel entries were audited against digitized Togashi cardinal-temperature records (474 matched entries across 50 functions; complete decision ledger in Supplementary Data 1), all code is prepared at {GITHUB_URL} for peer review, and no portion of this manuscript is under consideration elsewhere. "
+            f"All 51 legacy panel entries were audited against digitized Togashi cardinal-temperature records (474 matched entries across 50 functions; complete decision ledger in Supplementary Data 1), all code and verification suites are publicly available at {GITHUB_URL} (archived on Zenodo: {ZENODO_DOI}), and no portion of this manuscript is under consideration elsewhere. "
             f"We look forward to your editorial evaluation.",
             size=11.0, space_after=8, line_spacing=1.25,
         )

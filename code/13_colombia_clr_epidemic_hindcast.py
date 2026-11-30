@@ -7,9 +7,10 @@ H04_Pitalito_CO 1271m) and tests whether sub-daily thermal + coupled hygro-therm
 the documented 2008-2011 epidemic surge (Cristancho et al. 2012; Avelino et al. 2015;
 Bebber et al. 2016) better than Monthly-mean, Daily-mean, and Daily-naive models.
 
-Also runs parameter sensitivity across the full published H. vastatrix cardinal temperature
-literature (Tmin in {10, 12, 15}, Topt in {21, 22, 23}, Tmax in {30, 32.5, 34}) so zero
-parameter tuning or cherry-picking is possible.
+Also runs an exploratory sensitivity grid across four rounded Beta TPC parameter triplets
+(Tmin in {10, 12, 15}, Topt in {21, 22, 23}, Tmax in {30, 32.5, 34}); these exploratory triplets
+are not the published Bebber et al. (2016) parameters. Final R4 coffee analyses use the verified
+SG/AP curves in code/16b_coffee_rust_bebber2016_sg_ap.py.
 """
 from __future__ import annotations
 
@@ -31,12 +32,13 @@ from scipy import stats
 dj = import_module("02_diurnal_jensen_lib")
 HEADERS = {"User-Agent": "USDA-ARS-Research/1.0 (mailto:ezekiel.ahn@usda.gov)"}
 
-# Published Colombian National Coffee Growers Federation (FNC) / USDA FAS Calendar-Year
-# coffee production (millions of 60-kg bags, 1995-2023) — verified public production crash 2009-2012
-# Note: Primary epidemic window in Bebber et al. (2016) Phil. Trans. R. Soc. B is 2008-2011 (1-yr lag to harvest crash 2009-2012).
+# Historical epidemic comparison window for Colombia (2008-2011; Bebber et al. 2016; Avelino et al. 2015).
 EPIDEMIC_YEARS = {2008, 2009, 2010, 2011}
 
-# Published Hemileia vastatrix germination/infection Beta TPC sensitivity grid (de Jong 1987; Bebber 2016)
+# Historical exploratory sensitivity grid retained for reproducibility.
+# These triplets are not the published Bebber et al. (2016) parameters.
+# Final R4 coffee analyses use the verified SG/AP curves in
+# code/16b_coffee_rust_bebber2016_sg_ap.py.
 HV_CURVES = [
     ("HV_primary_10_22_32p5", 10.0, 22.0, 32.5),
     ("HV_narrow_12_22_30", 12.0, 22.0, 30.0),

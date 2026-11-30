@@ -6,6 +6,7 @@ version: "1.0.0-r4"
 date-released: "2026-11-29"
 license: MIT
 repository-code: "https://github.com/EJSAHN/diurnal-jensen-pathogen-risk"
+doi: "10.5281/zenodo.24668179"
 authors:
   - family-names: "Ahn"
     given-names: "Ezekiel"

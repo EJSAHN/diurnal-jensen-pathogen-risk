@@ -1,13 +1,13 @@
 {
   "main": {
     "file": "Manuscript_Diurnal_Jensen_R4_NatureFamily.docx",
-    "size_kb": 3685.1,
+    "size_kb": 3685.2,
     "n_tables": 1,
     "errors": [],
     "title_words": 10,
     "abstract_words": 146,
-    "main_text_words_excl_headings": 2965,
-    "main_text_words_incl_headings": 2965,
+    "main_text_words_excl_headings": 2982,
+    "main_text_words_incl_headings": 2982,
     "methods_words": 833,
     "n_references": 32,
     "n_omml_equations": 2,
@@ -35,14 +35,14 @@
     "size_kb": 37.8,
     "n_tables": 0,
     "errors": [],
-    "cover_letter_words": 281
+    "cover_letter_words": 286
   },
   "cover_letter_ncomms": {
     "file": "Cover_Letter_NatureCommunications_R4.docx",
     "size_kb": 37.8,
     "n_tables": 0,
     "errors": [],
-    "cover_letter_words": 279
+    "cover_letter_words": 284
   },
   "figure_pdfs": {
     "figures": {
@@ -80,7 +80,7 @@
     "errors": []
   },
   "markdown": {
-    "size_kb": 48.2,
+    "size_kb": 48.4,
     "errors": []
   },
   "total_errors": 0,

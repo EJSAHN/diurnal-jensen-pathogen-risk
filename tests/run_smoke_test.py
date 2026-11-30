@@ -217,6 +217,27 @@ def verify_checksums_and_invariants() -> dict:
     assert float(kirk_cl["wild_boot_webb6_p"].min()) > 0.18
     assert bool((kirk_cl["loso_within_study_oos_r2_pct"] < 0).all())
 
+    # Verify Kirk window_type alias normalization yields identical thermal & global minimum P values
+    alias_map = {
+        "survey_window": "study_capture_period",
+        "pre30d_plus_survey": "pre30d_plus_capture_period",
+    }
+    kirk_producer = kirk_cl.copy()
+    kirk_producer["window_type"] = kirk_producer["window_type"].replace({
+        "study_capture_period": "survey_window",
+        "pre30d_plus_capture_period": "pre30d_plus_survey",
+    })
+    for df_k in (kirk_cl, kirk_producer):
+        norm_wt = df_k["window_type"].replace(alias_map)
+        therm_sub = df_k[
+            (norm_wt == "study_capture_period")
+            & (df_k["cluster_level"] == "study_id")
+            & (df_k["predictor"].str.startswith("therm_"))
+        ]
+        assert len(therm_sub) == 5, f"Expected 5 Kirk thermal rows, got {len(therm_sub)}"
+        assert abs(float(therm_sub["wild_boot_webb6_p"].min()) - 0.3194) < 1e-4
+        assert abs(float(df_k["wild_boot_webb6_p"].min()) - 0.1877) < 1e-4
+
     fm = json.loads((REPO_ROOT / "results/FREEZE_MANIFEST_R4.json").read_text(encoding="utf-8"))
     unmodified_checked = 0
     for art in fm["artifacts"]:
@@ -271,11 +292,29 @@ def run_manuscript_rebuild_test() -> dict:
         norm_match = (crlf_sha == exp_md_sha)
         assert norm_match, f"Rebuilt manuscript text differs from frozen submission: crlf_norm={crlf_sha} != {exp_md_sha}"
 
+        # Regression test: rename Kirk window_type to producer labels (survey_window / pre30d_plus_survey)
+        # and verify code/19_build_manuscript_r4.py reproduces bit-for-bit identical manuscript Markdown.
+        kirk_csv = tmp_root / "results/empirical_validation/kirk_clustered_and_loso_audit.csv"
+        df_k = pd.read_csv(kirk_csv)
+        df_k["window_type"] = df_k["window_type"].replace({
+            "study_capture_period": "survey_window",
+            "pre30d_plus_capture_period": "pre30d_plus_survey",
+        })
+        df_k.to_csv(kirk_csv, index=False)
+        run_subprocess(
+            [sys.executable, str(tmp_root / "code/19_build_manuscript_r4.py")],
+            cwd=tmp_root,
+            display_cmd="python code/19_build_manuscript_r4.py (Kirk producer-label alias regression)",
+        )
+        alias_sha = hashlib.sha256(md_p.read_bytes()).hexdigest()
+        assert alias_sha == raw_sha, f"Kirk producer-label rebuild diverged: {alias_sha} != {raw_sha}"
+
         return {
             "status": "passed",
             "executed": True,
             "raw_byte_match": raw_match,
             "normalized_text_match": norm_match,
+            "kirk_producer_alias_exact_match": (alias_sha == raw_sha),
             "rebuilt_md_sha256_raw": raw_sha,
             "rebuilt_md_sha256_crlf_normalized": crlf_sha,
             "expected_frozen_windows_md_sha256": exp_md_sha,
