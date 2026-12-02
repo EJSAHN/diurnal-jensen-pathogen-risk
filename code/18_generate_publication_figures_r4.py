@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate Publication Figures 1-5 for the R4 Final Panel Manuscript (Nature-family layout).
 
-Enforces journal art-direction standards:
+Enforces strict journal art-direction & publication quality rules:
   1. All species names and mathematical variables (r(T), g(RH), r) properly italicized.
   2. ZERO internal code variable names, underscores, or awkward abbreviations
      (Parton-Logan spelled out, RH >= 85%, local solar day, spore germination, aerial/floral).
@@ -62,6 +62,7 @@ mpl.rcParams.update(
         "mathtext.rm": "Arial",
         "mathtext.it": "Arial:italic",
         "mathtext.bf": "Arial:bold",
+        "mathtext.bfit": "Arial:italic:bold",
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "axes.labelsize": 8.0,
@@ -639,7 +640,7 @@ def make_figure4(maps: dict, crop: dict, df_hyg: pd.DataFrame, df_hyg_pg: pd.Dat
     plot_global_map(
         ax_a, g_ch, lat_1d, lon_1d, bg_mask,
         cmap="PuOr_r", vmin=-0.04, vmax=0.04,
-        title=r"Historical $\mathrm{Cov}(r(T),\, g(\mathrm{RH}\geq 85\%))$ (1985–2014)",
+        title=r"Historical Cov($\mathbfit{r}$($\mathbfit{T}$), $\mathbfit{g}$(RH ≥ 85%)) (1985–2014)",
         cbar_label="Mean daily thermal-response × humidity-gate covariance",
         center_zero=True,
     )
@@ -648,7 +649,7 @@ def make_figure4(maps: dict, crop: dict, df_hyg: pd.DataFrame, df_hyg_pg: pd.Dat
     plot_global_map(
         ax_b, g_dc, lat_1d, lon_1d, bg_mask,
         cmap="RdBu_r", vmin=-0.03, vmax=0.03,
-        title=r"Projected shift $\Delta\mathrm{Cov}(r(T),\, g(\mathrm{RH}\geq 85\%))$ (SSP5-8.5)",
+        title=r"Projected shift ΔCov($\mathbfit{r}$($\mathbfit{T}$), $\mathbfit{g}$(RH ≥ 85%)) (SSP5-8.5)",
         cbar_label="Future (2071–2100) minus historical covariance (red: increase)",
         center_zero=True,
     )
@@ -748,7 +749,7 @@ def make_figure5(df_beb_cmp: pd.DataFrame, df_col_raw: pd.DataFrame, df_col_dem:
     ax_a.set_ylim(-0.02, 1.34)
     ax_a.set_yticks([0.0, 0.5, 1.0])
     ax_a.set_ylabel("Germination\nrate", fontsize=7.2)
-    ax_a.set_title(r"$\mathit{H.\ vastatrix}$ spore germination & diurnal spans", fontsize=7.7, fontweight="bold")
+    ax_a.set_title(r"$\mathbfit{H.\ vastatrix}$ spore germination & diurnal spans", fontsize=7.7, fontweight="bold")
     plt.setp(ax_a.get_xticklabels(), visible=False)
     ax_a.tick_params(axis="x", length=0)
 
@@ -784,7 +785,7 @@ def make_figure5(df_beb_cmp: pd.DataFrame, df_col_raw: pd.DataFrame, df_col_dem:
     ax_b.set_xticklabels([e[0] for e in est_cols], fontsize=6.2)
     ax_b.set_ylim(0, 0.172)
     ax_b.set_ylabel("30-yr thermal MAE vs hourly", fontsize=7.4)
-    ax_b.set_title(r"Thermal error: Bebber (2016) $\mathit{H.\ vastatrix}$", fontsize=7.7, fontweight="bold")
+    ax_b.set_title(r"Thermal error: Bebber (2016) $\mathbfit{H.\ vastatrix}$", fontsize=7.7, fontweight="bold")
     ax_b.grid(axis="y", linestyle=":", lw=0.45, color="#CCCCCC", zorder=0)
     ax_b.legend(loc="upper right", frameon=True, framealpha=0.95, edgecolor="#CCCCCC", fontsize=6.0)
     ax_b.annotate("−85% to −93%\nvs monthly", xy=(5, 0.017), xytext=(4.0, 0.068), fontsize=6.0, color=C_TEAL, fontweight="bold", ha="center", arrowprops=dict(arrowstyle="->", lw=0.8, color=C_TEAL))

@@ -1,14 +1,14 @@
 {
   "main": {
     "file": "Manuscript_Diurnal_Jensen_R4_NatureFamily.docx",
-    "size_kb": 3685.2,
+    "size_kb": 3682.5,
     "n_tables": 1,
     "errors": [],
     "title_words": 10,
     "abstract_words": 146,
-    "main_text_words_excl_headings": 2982,
-    "main_text_words_incl_headings": 2982,
-    "methods_words": 833,
+    "main_text_words_excl_headings": 2947,
+    "main_text_words_incl_headings": 2947,
+    "methods_words": 867,
     "n_references": 32,
     "n_omml_equations": 2,
     "n_embedded_figures": 5,
@@ -68,19 +68,19 @@
         "has_2071_2100": true,
         "has_fig1d_delta_err": false,
         "has_fig4d_short_xlabel": true,
-        "size_kb": 157.9
+        "size_kb": 167.0
       },
       "Fig5_Coffee_Rust_Bebber2016_Case_Study.pdf": {
         "has_2071_2100": false,
         "has_fig1d_delta_err": false,
         "has_fig4d_short_xlabel": false,
-        "size_kb": 76.9
+        "size_kb": 78.9
       }
     },
     "errors": []
   },
   "markdown": {
-    "size_kb": 48.6,
+    "size_kb": 48.7,
     "errors": []
   },
   "total_errors": 0,
