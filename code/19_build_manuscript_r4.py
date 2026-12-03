@@ -380,7 +380,13 @@ class CitationRegistry:
 # ---------------------------------------------------------------------------
 # Word styling helpers
 # ---------------------------------------------------------------------------
-def configure_doc(doc: Document, running_head: str, line_numbers: bool = True) -> None:
+def configure_doc(doc: Document, running_head: str, line_numbers: bool = True, doc_title: str = "") -> None:
+    cp = doc.core_properties
+    cp.author = "Ezekiel Ahn, Insuck Baek, Moon S. Kim, Seunghyun Lim, Sunchung Park, Lyndel W. Meinhardt, Clint Magill"
+    cp.last_modified_by = "Ezekiel Ahn"
+    cp.comments = ""
+    if doc_title:
+        cp.title = doc_title
     sec = doc.sections[0]
     sec.page_width = Inches(8.5)
     sec.page_height = Inches(11.0)
@@ -682,7 +688,7 @@ def main() -> None:
 
     title_str = "Temporal averaging bias in thermal pathogen-risk projections rivals multi-model spread"
     running_head = "Temporal averaging bias in thermal pathogen-risk projections"
-    configure_doc(doc, running_head, line_numbers=True)
+    configure_doc(doc, running_head, line_numbers=True, doc_title=title_str)
 
     md.append(f"# {title_str}\n")
     add_rich_p(doc, title_str, size=14.5, bold=True, space_after=6, line_spacing=1.3)
@@ -1159,7 +1165,7 @@ def main() -> None:
     # BUILD SUPPLEMENTARY INFORMATION (Note 1 + Supplementary Methods + Tables S1-S8)
     # =======================================================================
     si = Document()
-    configure_doc(si, "Supplementary Information — Temporal averaging bias in pathogen-risk projections", line_numbers=False)
+    configure_doc(si, "Supplementary Information — Temporal averaging bias in pathogen-risk projections", line_numbers=False, doc_title=f"Supplementary Information: {title_str}")
     add_rich_p(si, "Supplementary Information", size=14.5, bold=True, space_after=3, line_spacing=1.25)
     add_rich_p(si, title_str, size=11.5, italic=True, space_after=4, line_spacing=1.25)
     add_rich_p(si, "Ezekiel Ahn, Insuck Baek, Moon S. Kim, Seunghyun Lim, Sunchung Park, Lyndel W. Meinhardt, and Clint Magill", size=10.5, space_after=8, line_spacing=1.25)
@@ -1392,7 +1398,7 @@ def main() -> None:
     # =======================================================================
     def write_cover_letter(journal_name: str, out_name: str) -> None:
         cl = Document()
-        configure_doc(cl, "", line_numbers=False)
+        configure_doc(cl, "", line_numbers=False, doc_title=f"Cover Letter ({journal_name}): {title_str}")
         add_rich_p(cl, "November 29, 2026", size=11.0, space_after=8, line_spacing=1.2)
         add_rich_p(cl, "To the Editors,", size=11.0, space_after=2, line_spacing=1.2)
         add_rich_p(cl, f"<i>{journal_name}</i>", size=11.0, space_after=8, line_spacing=1.2)

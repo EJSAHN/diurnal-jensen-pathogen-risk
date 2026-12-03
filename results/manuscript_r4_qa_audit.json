@@ -1,7 +1,7 @@
 {
   "main": {
     "file": "Manuscript_Diurnal_Jensen_R4_NatureFamily.docx",
-    "size_kb": 3682.5,
+    "size_kb": 3682.6,
     "n_tables": 1,
     "errors": [],
     "title_words": 10,
@@ -16,7 +16,7 @@
   },
   "si": {
     "file": "Supplementary_Information_R4.docx",
-    "size_kb": 55.3,
+    "size_kb": 55.4,
     "n_tables": 8,
     "errors": [],
     "si_table_row_counts": [
@@ -32,14 +32,14 @@
   },
   "cover_letter_ncc": {
     "file": "Cover_Letter_NatureClimateChange_R4.docx",
-    "size_kb": 37.8,
+    "size_kb": 38.0,
     "n_tables": 0,
     "errors": [],
     "cover_letter_words": 286
   },
   "cover_letter_ncomms": {
     "file": "Cover_Letter_NatureCommunications_R4.docx",
-    "size_kb": 37.8,
+    "size_kb": 38.0,
     "n_tables": 0,
     "errors": [],
     "cover_letter_words": 284

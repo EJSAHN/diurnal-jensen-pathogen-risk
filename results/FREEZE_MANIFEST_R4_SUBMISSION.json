@@ -1,6 +1,6 @@
 {
   "manifest_type": "R4_FINAL_NCC_SUBMISSION_FREEZE",
-  "generated_utc": "2026-12-02T18:31:54Z",
+  "generated_utc": "2026-12-03T18:49:54Z",
   "target_primary": "Nature Climate Change (Article)",
   "target_transfer": "Nature Communications",
   "github_repo": "https://github.com/EJSAHN/diurnal-jensen-pathogen-risk",
@@ -12,8 +12,8 @@
   "submission_artifacts": [
     {
       "path": "manuscript_r4/Manuscript_Diurnal_Jensen_R4_NatureFamily.docx",
-      "size_bytes": 3770871,
-      "sha256": "e6c21078bdb3b9f8864a269942f0a27d42fdc66fcc638822301fa6c121bae74f"
+      "size_bytes": 3770994,
+      "sha256": "fc57980ae554e1b87c1fc56a2349aaed5c75ee34f0fa25257ef05b7c06898159"
     },
     {
       "path": "manuscript_r4/Manuscript_Diurnal_Jensen_R4_NatureFamily.md",
@@ -22,28 +22,28 @@
     },
     {
       "path": "manuscript_r4/Supplementary_Information_R4.docx",
-      "size_bytes": 56644,
-      "sha256": "3a32d9435939bffb1546c0d5faab40dd4d13862509e58d570ba723194452066a"
+      "size_bytes": 56780,
+      "sha256": "857876b068e3efd7ec929caa8a66bc9762176f93486c6bf00e1b2aa501ce29a5"
     },
     {
       "path": "manuscript_r4/Supplementary_Data_1_R4.zip",
-      "size_bytes": 255028,
-      "sha256": "089cb0b4fc15d8d0e9523a28c97d7377c06abc1b238e2afe6ca4d672089cc476"
+      "size_bytes": 255108,
+      "sha256": "c346a23ac549e145cdac501edd48a45f860d90dd2ee75c15463781bd499633d9"
     },
     {
       "path": "manuscript_r4/Cover_Letter_NatureClimateChange_R4.docx",
-      "size_bytes": 38736,
-      "sha256": "79c34d4503bb5b5bcc17aff5771a6df933a59957fe4008aa63f64f2454ab7774"
+      "size_bytes": 38887,
+      "sha256": "198a53b35e49ea8822ea4bbde3a3fd45f2677267b9c36e47c4ba19c6092a8746"
     },
     {
       "path": "manuscript_r4/Cover_Letter_NatureCommunications_R4.docx",
-      "size_bytes": 38743,
-      "sha256": "0bee130004a650b16e91c22b8b77c5cecec18a357785465e477ff04983f8e870"
+      "size_bytes": 38893,
+      "sha256": "1637b290b56a2349b72d8f14b9786e31e91884da3f5a427769d66c541612f161"
     },
     {
       "path": "manuscript_r4/manuscript_r4_qa_audit.json",
       "size_bytes": 2280,
-      "sha256": "1ef40380e4d611ed28b77febd1a02e8de73fe7e9eebeea60aa346f603cf9b6d5"
+      "sha256": "1002d64edae3376de43996ec0f35557602655e1830a3af01a03ba30d62294672"
     },
     {
       "path": "figures_r4/Fig1_Global_Mechanism_and_Spatial_Bias.png",
@@ -107,8 +107,8 @@
     },
     {
       "path": "code/19_build_manuscript_r4.py",
-      "size_bytes": 127358,
-      "sha256": "ad47df8baee8e40658b70bcc140a66b5aa0d9c0e0f3802a50196ebf68757e0ee"
+      "size_bytes": 127768,
+      "sha256": "f89226f6cb468911fd9b77c2024934dab16544719d017620da052d36d296824f"
     }
   ]
 }
