@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-06T23:57:34Z",
+  "timestamp_utc": "2026-12-07T00:25:37Z",
   "python_version": "3.10.19",
   "all_smoke_tests_pass": true,
   "error": null,
@@ -128,9 +128,9 @@
       "raw_byte_match": true,
       "normalized_text_match": true,
       "kirk_producer_alias_exact_match": true,
-      "rebuilt_md_sha256_raw": "4cba9e371af208347af3f0305894617d3cb805f26f438e2770566363a048448b",
-      "rebuilt_md_sha256_crlf_normalized": "4cba9e371af208347af3f0305894617d3cb805f26f438e2770566363a048448b",
-      "expected_frozen_windows_md_sha256": "4cba9e371af208347af3f0305894617d3cb805f26f438e2770566363a048448b"
+      "rebuilt_md_sha256_raw": "d2467a3e9ddaaced9dfe009c111903b472467b829642e6ffa805cbefda329f41",
+      "rebuilt_md_sha256_crlf_normalized": "d2467a3e9ddaaced9dfe009c111903b472467b829642e6ffa805cbefda329f41",
+      "expected_frozen_windows_md_sha256": "d2467a3e9ddaaced9dfe009c111903b472467b829642e6ffa805cbefda329f41"
     }
   }
 }

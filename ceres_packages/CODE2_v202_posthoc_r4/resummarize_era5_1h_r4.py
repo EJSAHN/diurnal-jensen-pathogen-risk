@@ -7,7 +7,7 @@ and bit-exact-verified 30-year ERA5 1h annual arrays from:
 and run-local CropGRIDS harvested areas from:
   <run-dir>/prepared_data/cropgrids_1deg_10crops_v201.npz
 
-ZERO GCS re-streaming and ZERO GCM re-computation.
+Uses saved arrays without downloading climate data or rerunning GCM processing.
 
 Key post-hoc specifications:
   1. Drops idx 29 (Ustilago tritici, misassigned cross-taxon pool) -> 47

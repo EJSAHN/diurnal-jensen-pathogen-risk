@@ -1,27 +1,9 @@
 #!/usr/bin/env python3
-"""Build Single-Source-of-Truth R4 Nature Climate Change (NCC) Article Manuscript,
-Supplementary Information (Supplementary Note 1, Supplementary Methods, Tables S1-S8),
-Cover Letters (NCC primary + Nature Communications transfer-ready), and Markdown mirror.
+"""Build the manuscript, supplementary information, and cover letters.
 
-ALL numeric values are dynamically loaded from frozen R4, Ceres task logs, and empirical SSOT files.
-Key methodological and formatting specifications implemented in this builder:
-  - Exact CMIP6 future period: 2071-2100 everywhere (matching gcm_worker.py PERIODS)
-  - Exact CMIP6 humidity derivation: 3-hourly tas + huss + native Amon monthly ps climatology,
-    with 3-model 3-hourly ps benchmark (0.26-0.29 pp RH MAE, 99.4-99.5% RH>=85% gate agreement)
-  - Exact CMIP6 native daily tasmin/tasmax/tas input disclosure + NEX-GDDP midpoint caveat
-  - Exact NCC Article format: Title <= 12 words, Abstract <= 150 words (zero citations),
-    <= 6 main display items (Figures 1-5 + Table 1; former Tables 2-3 moved to SI Tables S2-S3),
-    no 'Introduction' heading, Main Text <= 3,000 words
-  - Rigorous mathematical precision: support-contained Jensen sign condition, unclipped vs clipped
-    GC3-M mean preservation, exact harvested-area-weighted curve-fraction estimands, 32-combination
-    per-GCM covariance scope, 7/8 crossing vs 8/8 future-positive aerial rust nuance
-  - Full empirical honesty: held-out daily MAE (0.1126 -> 0.0100), Kirk ERA5 weather-window scope
-    & null field-incidence wild cluster bootstrap, GHCN-Daily GC3-specific caveat without unvalidated
-    shrinkage recommendation, Coffee native (17.09 C) / DEM (19.00 C) / Central America (20.97 C)
-    exact temperatures & exploratory 462-block / 108-paired multiplicity disclosure
-  - Exact 7-author list, USDA-ARS funding, GitHub (https://github.com/EJSAHN/diurnal-jensen-pathogen-risk)
-    + Zenodo DOI (https://doi.org/10.5281/zenodo.24668179), and the manuscript AI disclosure
-    (code development, refactoring, analytical verification, and language editing only).
+Reads curated summary tables and empirical benchmark outputs, and writes DOCX
+documents plus a Markdown manuscript mirror. Formatting limits are checked
+during generation.
 """
 from __future__ import annotations
 
@@ -134,7 +116,7 @@ USE_SCOPE_LABELS: Dict[str, str] = {
     "ILLUSTRATIVE_IN_CASE": "Illustrative IN example",
     "SOURCE_QUALIFIED_PROXY": "Crop-linked proxy",
     "FUNCTION_ONLY_NO_DISEASE_AREA_WEIGHT": "Function-only (no crop weight)",
-    "EXCLUDE_CURRENT": "Excluded from R4 panel",
+    "EXCLUDE_CURRENT": "Excluded from analysis",
 }
 
 ESTIMATOR_LABELS: Dict[str, str] = {
@@ -711,7 +693,7 @@ def main() -> None:
     abs_rich = (
         f"Global projections of crop-pathogen pressure commonly evaluate nonlinear thermal performance curves at monthly or daily mean temperatures rather than sub-daily cycles. "
         f"We quantified this temporal aggregation error across eight 3-hourly CMIP6 models (1985–2014 to 2071–2100), 30-year hourly ERA5 data, station and survey-window benchmarks, and a published coffee leaf rust (<i>Hemileia vastatrix</i>) spore-germination curve. "
-        f"Across 43 crop-attributed functions across nine crops (68 pairs; 47 overall), monthly averaging produced projection errors of {ratio(m5_raw):.2f}× (SSP5-8.5) and {ratio(m2_raw):.2f}× (SSP2-4.5) inter-model standard deviation, rising to {ratio(m5_bc):.2f}× and {ratio(m2_bc):.2f}× after ERA5 bias correction (confirmed on common support). "
+        f"For 43 crop-attributed functions spanning nine crops (68 pairs; 47 overall), monthly averaging produced projection errors of {ratio(m5_raw):.2f}× (SSP5-8.5) and {ratio(m2_raw):.2f}× (SSP2-4.5) inter-model standard deviation, rising to {ratio(m5_bc):.2f}× and {ratio(m2_bc):.2f}× after ERA5 bias correction (confirmed on common support). "
         f"It also reversed trend signs for {m5_raw['aw_sign_rev_strong_pct']:.2f}% of strong-consensus curves (area-weighted fraction). "
         f"Daily means removed only one-third of this error. "
         f"Mean-preserving three-point daily quadrature reduced monthly projection error by {red_pct(m5_raw['aw_ens_delta_mae'], gc3m_5['aw_ens_delta_mae']):.1f}% and hourly ERA5 error by {e5_l24.loc['gc3m_loc','pct_mae_reduction_vs_month']:.1f}% to 3-hourly sampling scale. "
@@ -746,7 +728,7 @@ def main() -> None:
         f"Two critical questions remain unresolved for global crop-pathogen modeling. "
         f"First, how large is diurnal-to-monthly aggregation error compared with CMIP6 multi-model spread once pathogen provenance, crop attribution, bias correction, growing-season calendars, and sub-daily sampling discretization are verified? "
         f"Second, can a closed-form numerical estimator operating solely on standard daily temperature summaries substantially reduce thermal aggregation error globally, and where does sub-daily coupling between temperature and relative humidity (RH) require explicit sub-daily treatment {c(['pequeno2024', 'thrasher2022'])}? "
-        f"Here we integrate four evidentiary pillars to quantify this error against multi-model spread and evaluate a closed-form diurnal quadrature remedy: an eight-model 3-hourly CMIP6 and 30-year 1-hourly ERA5 benchmark on a source-audited 47-function panel, a two-way held-out validation across 377 species, independent station and survey-window weather benchmarks, and a published coffee leaf rust (<i>Hemileia vastatrix</i>) spore-germination curve {c(['bebber2016'])}.",
+        f"Here we integrate four complementary benchmarks to quantify this error against multi-model spread and evaluate a closed-form diurnal quadrature remedy: an eight-model 3-hourly CMIP6 and 30-year 1-hourly ERA5 benchmark on a source-audited 47-function panel, a two-way held-out validation across 377 species, independent station and survey-window weather benchmarks, and a published coffee leaf rust (<i>Hemileia vastatrix</i>) spore-germination curve {c(['bebber2016'])}.",
         md_lines=md, first_indent=0.25,
     )
 
@@ -764,7 +746,7 @@ def main() -> None:
         f"For trajectories crossing <i>T</i><sub>inf</sub> or a cardinal boundary, bias sign cannot be inferred from mean temperature alone. "
         f"We partitioned these curvature regimes in a two-way held-out benchmark across 12 independent agroclimatic clusters (36 sites, 1995–2024 hourly ERA5) and 377 unseen fungal and oomycete species {c(['chaloner2020', 'bebber2020_dryad'])} (Supplementary Methods). "
         f"Daily-mean evaluation underestimated risk on convex days (+{hl['k12_h1_4regime_summary']['strict_convex_bias']:.4f}, {hl['k12_h1_4regime_summary']['sign_agree_strict_convex_pct']:.1f}% sign agreement) and overestimated risk on concave days ({hl['k12_h1_4regime_summary']['strict_concave_bias']:.4f}, {hl['k12_h1_4regime_summary']['sign_agree_strict_concave_pct']:.2f}% sign agreement; analytical curvature prediction <i>r</i> = {hl['k12_h1_4regime_summary']['r_th1_sine_vs_obs']:.3f}). "
-        f"At daily resolution (ruling out temporal cancellation), held-out daily MAE dropped from {hl['k12_mean_mae_day']['month']:.4f} (monthly) and {hl['k12_mean_mae_day']['d24']:.4f} (daily 24-h) to {hl['k12_mean_mae_day']['gc3m']:.4f} under mean-preserving three-point quadrature (daily RMSE {hl['k12_mean_rmse_day']['month']:.4f} → {hl['k12_mean_rmse_day']['gc3m']:.4f}).",
+        f"At daily resolution (ruling out temporal cancellation), held-out daily mean absolute error (MAE) dropped from {hl['k12_mean_mae_day']['month']:.4f} (monthly) and {hl['k12_mean_mae_day']['d24']:.4f} (daily 24-h) to {hl['k12_mean_mae_day']['gc3m']:.4f} under mean-preserving three-point quadrature, with daily root mean squared error (RMSE) falling from {hl['k12_mean_rmse_day']['month']:.4f} to {hl['k12_mean_rmse_day']['gc3m']:.4f}.",
         md_lines=md, first_indent=0.25,
     )
     add_rich_p(
@@ -868,7 +850,7 @@ def main() -> None:
     add_rich_p(
         doc,
         f"Under projected warming (2071–2100 vs 1985–2014), positive covariance shifts occurred in all eight GCMs across all 32 evaluated model-level combinations (Fig. 4b,c and Supplementary Table S8). "
-        f"These 32 combinations span both scenarios (SSP2-4.5 and SSP5-8.5), both humidity gates (RH ≥ 85% and 75–95% ramp), and both crop domains across the full panel and three diagnostic subsets (excluding records 30 and 48, three illustrative aerial rusts, and aerial/floral SG proxies). "
+        f"These 32 combinations span both scenarios (SSP2-4.5 and SSP5-8.5), both humidity gates (RH ≥ 85% and 75–95% ramp), and both crop domains across the full panel and three diagnostic subsets (excluding <i>U. hordei</i> and <i>P. philippinensis</i>, three illustrative aerial rusts, and aerial/floral SG proxies). "
         f"Under SSP5-8.5 (RH ≥ 85%), the 9-crop global mean covariance increases by +{h5_85['mean_covariance_change']:.5f} (across-GCM SD = {hag5_85['sd_pergcm_cov_change']:.5f}, range +{hag5_85['min_pergcm_cov_change']:.5f} to +{hag5_85['max_pergcm_cov_change']:.5f}), shifting from {h5_85['mean_covariance_hist']:.5f} to +{h5_85['mean_covariance_future']:.5f} ({int(hag5_85['n_gcms_future_positive'])}/8 GCMs positive; ramp +{h5_rmp['mean_covariance_future']:.5f}). "
         f"Global-mean zero-crossing depends on scenario and perennial cacao inclusion, remaining slightly negative under SSP2-4.5 ({h2_85['mean_covariance_future']:.5f}) and annual 8-crop RH ≥ 85% ({h5_a8['mean_covariance_future']:.5f}). "
         f"For the three illustrative aerial rust IN curves under SSP5-8.5 (RH ≥ 85%), the ensemble mean rises from {h5_rust['mean_covariance_hist']:.5f} to +{h5_rust['mean_covariance_future']:.5f}: all 8/8 GCMs are positive in 2071–2100, with {int(hag5_rust['n_gcms_hist_negative'])}/8 crossing from negative historical means while BCC-CSM2-MR was already positive (+{bcc_rust_hist:.5f}). "
@@ -914,15 +896,16 @@ def main() -> None:
         doc,
         f"Translating these thermal-exposure gains into operational disease forecasts requires attention to four physical and ecological boundaries. "
         f"First, laboratory thermal performance curves do not capture host resistance, inoculum dynamics, or crop management—consistent with our Kirk survey-window audit, where accurate weather aggregation alone did not predict field incidence. "
-        f"Second, daily-to-hourly air-temperature reconstruction {c(['felber2018'])} does not resolve microclimatic offsets between 2 m air and leaf or soil canopies {c(['parton1981', 'bernard2022'])}, which attenuate diurnal swings especially for the 13 soil and seedling infection curves. "
+        f"Second, daily-to-hourly air-temperature reconstruction {c(['felber2018'])} does not resolve differences between 2 m air temperature and leaf or soil temperatures {c(['parton1981', 'bernard2022'])}. Subsurface damping is particularly relevant to the 13 soil and seedling infection curves. "
         f"Third, continuous extreme thermometers and non-midnight observation windows widen daily ranges and modestly inflate quadrature error relative to discrete hourly station benchmarks. "
         f"Fourth, unanimous 8/8-model increases and regional sign reversals in Cov(<i>r</i>(<i>T</i>), <i>g</i>(RH)) demonstrate that moisture-gated disease models cannot rely on static daily temperature–humidity decoupling and require sub-daily or joint temperature–humidity formulations {c(['pequeno2024'])}.",
         md_lines=md, first_indent=0.25,
     )
     add_rich_p(
         doc,
-        f"Despite these boundaries, temporal aggregation bias stands apart from other sources of projection uncertainty: unlike underlying climate-model spread or unmeasured field heterogeneity, it is a purely numerical artifact that can be eliminated immediately with existing data. "
-        f"Adopting mean-preserving three-point diurnal quadrature as a standard numerical layer removes a model-spread-sized error across global croplands at negligible computational cost, sharpening global assessments of crop-pathogen thermal suitability and clarifying where genuine climate uncertainty—and coupled sub-daily moisture dynamics—must guide agricultural planning and disease surveillance.",
+        f"Despite these boundaries, temporal aggregation bias can be substantially reduced using existing daily temperature data. "
+        f"Adopting mean-preserving three-point quadrature as a standard numerical layer reduces an error comparable to inter-model spread at low computational cost, sharpening global projections of crop-pathogen thermal suitability. "
+        f"Moisture-dependent models also need to represent the joint variation of temperature and humidity within each day.",
         md_lines=md, first_indent=0.25,
     )
 

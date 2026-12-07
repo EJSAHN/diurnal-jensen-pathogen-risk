@@ -49,7 +49,7 @@ python tests/run_smoke_test.py --rebuild-manuscript
 6. Parity between `PANEL_DECISIONS_51_EN.csv` and frozen `PATHOGEN_51_FINAL_RECOMMENDATION_R4.csv` (exact actions, scopes, crop pairs, and function-only flags; zero pending rows; zero Korean text).
 7. Synthetic diurnal Jensen sign-reversal and exact hygro-thermal covariance decomposition (`< 1e-14`).
 8. SHA-256 verification of all published repository files (`checksums/SHA256SUMS_GITHUB_RELEASE.txt`) and frozen R4 headline invariants.
-9. With `--rebuild-manuscript`: isolated execution of `code/19_build_manuscript_r4.py` under both frozen (`study_capture_period`/`pre30d_plus_capture_period`) and producer (`survey_window`/`pre30d_plus_survey`) Kirk window labels, reporting raw byte SHA-256 match, line-ending-normalized text match against `results/FREEZE_MANIFEST_R4_SUBMISSION.json` (`4cba9e37...`), and exact alias-parity SHA-256 equality.
+9. With `--rebuild-manuscript`: isolated execution of `code/19_build_manuscript_r4.py` under both frozen (`study_capture_period`/`pre30d_plus_capture_period`) and producer (`survey_window`/`pre30d_plus_survey`) Kirk window labels, reporting raw byte SHA-256 match, line-ending-normalized text match against `results/FREEZE_MANIFEST_R4_SUBMISSION.json` (`d2467a3e...`), and exact alias-parity SHA-256 equality.
 
 ---
 

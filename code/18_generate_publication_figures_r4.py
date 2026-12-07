@@ -1,19 +1,8 @@
 #!/usr/bin/env python3
-"""Generate Publication Figures 1-5 for the R4 Final Panel Manuscript (Nature-family layout).
+"""Generate Figures 1-5 from the curated analysis and empirical benchmarks.
 
-Enforces strict journal art-direction & publication quality rules:
-  1. All species names and mathematical variables (r(T), g(RH), r) properly italicized.
-  2. ZERO internal code variable names, underscores, or awkward abbreviations
-     (Parton-Logan spelled out, RH >= 85%, local solar day, spore germination, aerial/floral).
-  3. ZERO overlap of ANY text, legend, marker, or annotation over curves, bars, points,
-     error bars, or dashed reference lines.
-  4. Exact future period 2071-2100 (matching gcm_worker.py PERIODS).
-  5. Fig 2b cleanly split into ratio vs percentage subpanels (ZERO mixed /10 axis).
-  6. Fig 5a separates schematic regional diurnal spans into a dedicated strip below the curve
-     (all 3 archives: Colombia native 17.1 C, Colombia 90 m DEM 19.0 C, Central America 21.0 C);
-     Fig 5d plots primary native-grid trajectories for both Colombia and Central America.
-  7. 7.20 in (183 mm) full two-column width, TrueType PDF + 600 DPI PNG, zero missing glyphs,
-     every PDF text span >= 6.0 pt verified via PyMuPDF.
+Writes vector PDF and 600-dpi PNG files to figures_r4/.
+Input paths are defined below; scientific calculations are performed upstream.
 """
 from __future__ import annotations
 
