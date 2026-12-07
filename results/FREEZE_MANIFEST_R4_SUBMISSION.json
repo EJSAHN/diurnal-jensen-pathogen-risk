@@ -1,6 +1,6 @@
 {
   "manifest_type": "R4_FINAL_NCC_SUBMISSION_FREEZE",
-  "generated_utc": "2026-12-03T18:49:54Z",
+  "generated_utc": "2026-12-06T23:49:05Z",
   "target_primary": "Nature Climate Change (Article)",
   "target_transfer": "Nature Communications",
   "github_repo": "https://github.com/EJSAHN/diurnal-jensen-pathogen-risk",
@@ -12,38 +12,38 @@
   "submission_artifacts": [
     {
       "path": "manuscript_r4/Manuscript_Diurnal_Jensen_R4_NatureFamily.docx",
-      "size_bytes": 3770994,
-      "sha256": "fc57980ae554e1b87c1fc56a2349aaed5c75ee34f0fa25257ef05b7c06898159"
+      "size_bytes": 3771795,
+      "sha256": "e4e31bd3c233d6176f3e9b2773b93f21d88bdc05e7af34226e873104336b7955"
     },
     {
       "path": "manuscript_r4/Manuscript_Diurnal_Jensen_R4_NatureFamily.md",
-      "size_bytes": 49887,
-      "sha256": "553b4595adb34fd4f64f06d10f53cbcdefb98e88ed9d8e7a6f87f6c48ddd42d1"
+      "size_bytes": 49588,
+      "sha256": "4cba9e371af208347af3f0305894617d3cb805f26f438e2770566363a048448b"
     },
     {
       "path": "manuscript_r4/Supplementary_Information_R4.docx",
-      "size_bytes": 56780,
-      "sha256": "857876b068e3efd7ec929caa8a66bc9762176f93486c6bf00e1b2aa501ce29a5"
+      "size_bytes": 56854,
+      "sha256": "d919756647eea1566348c96190f75284126256f148a2f7fbfbd82897bc8d8eda"
     },
     {
       "path": "manuscript_r4/Supplementary_Data_1_R4.zip",
-      "size_bytes": 255108,
-      "sha256": "c346a23ac549e145cdac501edd48a45f860d90dd2ee75c15463781bd499633d9"
+      "size_bytes": 255364,
+      "sha256": "1b505c9b7c1cb0571798f95de2438a63dcb36554a3e28c8a5143f78d7d6f5ac2"
     },
     {
       "path": "manuscript_r4/Cover_Letter_NatureClimateChange_R4.docx",
-      "size_bytes": 38887,
-      "sha256": "198a53b35e49ea8822ea4bbde3a3fd45f2677267b9c36e47c4ba19c6092a8746"
+      "size_bytes": 38886,
+      "sha256": "1b737e1b06c83e5038b51ade04e6443a346421225e808dd700795874543bb4f0"
     },
     {
       "path": "manuscript_r4/Cover_Letter_NatureCommunications_R4.docx",
-      "size_bytes": 38893,
-      "sha256": "1637b290b56a2349b72d8f14b9786e31e91884da3f5a427769d66c541612f161"
+      "size_bytes": 38891,
+      "sha256": "f6524de898dcefb97f6eb2e5bdfd687b6f3b23d38aba0416640f45c1ec1bbd8b"
     },
     {
       "path": "manuscript_r4/manuscript_r4_qa_audit.json",
       "size_bytes": 2280,
-      "sha256": "1002d64edae3376de43996ec0f35557602655e1830a3af01a03ba30d62294672"
+      "sha256": "eba1d08f83aac5fc7f9c163419a8195e171b9bb98cfa3793b76dae43393d6a96"
     },
     {
       "path": "figures_r4/Fig1_Global_Mechanism_and_Spatial_Bias.png",
@@ -53,37 +53,37 @@
     {
       "path": "figures_r4/Fig1_Global_Mechanism_and_Spatial_Bias.pdf",
       "size_bytes": 206311,
-      "sha256": "6eefa03a08b3e364a247b0384e7158ea85e6e065b727d055dd7af6ee601b9fed"
+      "sha256": "23a9564a632f0cbaf5e3d008f14b8784ff1d49df6ea1d5dd045195a5735041d1"
     },
     {
       "path": "figures_r4/Fig2_Estimator_Hierarchy_BiasCorrection_Sensitivities.png",
-      "size_bytes": 811254,
-      "sha256": "4e7102c37e8fa0e4fdad0c86ff0940f35bc04a36699db665822279336ce8844f"
+      "size_bytes": 812936,
+      "sha256": "4cf26f505d4356eec5dc91a18d1d87fce32ff827605f9dda6cef39e027942d26"
     },
     {
       "path": "figures_r4/Fig2_Estimator_Hierarchy_BiasCorrection_Sensitivities.pdf",
-      "size_bytes": 68281,
-      "sha256": "0ec4c9c7838b17b1241b9269644ba2bc74bfae264d15d1aa54d97c056b2bf461"
+      "size_bytes": 75519,
+      "sha256": "d511b11a71c7118827afb783d0ee2b23e2165536049e0419f54003ecc62b732a"
     },
     {
       "path": "figures_r4/Fig3_ERA5_1h_DiscreteRef_and_Station_Audits.png",
-      "size_bytes": 892747,
-      "sha256": "74fb94763e3e1fe23fea8d18fd77b860911eec910ef16a362190caa6ed588be1"
+      "size_bytes": 891763,
+      "sha256": "419033bc7698589c7a0106ca1f2b28c4eba7dea73d6d1a353f07ee08a2c9e777"
     },
     {
       "path": "figures_r4/Fig3_ERA5_1h_DiscreteRef_and_Station_Audits.pdf",
-      "size_bytes": 66199,
-      "sha256": "e0050643674dd1d3647d13a2b944898c54eb4792856022e3a26d500cbe04392d"
+      "size_bytes": 73387,
+      "sha256": "71794ad070e0646456907ab2d5e87cb44984a796b2a80b8761a88c435f77db60"
     },
     {
       "path": "figures_r4/Fig4_HygroThermal_Covariance_Global_Shifts.png",
-      "size_bytes": 873196,
-      "sha256": "d885d783c2dfece85e733d4ee603dd1137fed5c04c2ab9e549bfa46c702267d9"
+      "size_bytes": 874030,
+      "sha256": "cbc9bac35ba0ba7ae621c66ec15be8cc96086b450728fabf50b911cb51ad56ba"
     },
     {
       "path": "figures_r4/Fig4_HygroThermal_Covariance_Global_Shifts.pdf",
-      "size_bytes": 171029,
-      "sha256": "2749a0b40d3d8f8109fbbb9f958ed2501bb3534e4b3653a92daa7482678ed2a2"
+      "size_bytes": 171509,
+      "sha256": "8f555e51760210a2d464436d43e5a81bbcc9ba7636a4ef54169507058012266a"
     },
     {
       "path": "figures_r4/Fig5_Coffee_Rust_Bebber2016_Case_Study.png",
@@ -93,22 +93,22 @@
     {
       "path": "figures_r4/Fig5_Coffee_Rust_Bebber2016_Case_Study.pdf",
       "size_bytes": 80834,
-      "sha256": "cd07c33a698893ab96f54fc83bf0d517ff715174b3c5eaa88302202a720d5369"
+      "sha256": "3e7bc3b3a823c09c6688aa5056d7dcc0c226190b9dfe5881f4abce9c55675dd6"
     },
     {
       "path": "figures_r4/figures_r4_audit.json",
       "size_bytes": 2497,
-      "sha256": "ffca3f28b221a39866b39029603cd2e362c4f309071fad2ac2a623ab3273d060"
+      "sha256": "37de0a8fbfc4e0db8b991509942c95a51fb56de7f3626a42e1d84b4f60a4bb54"
     },
     {
       "path": "code/18_generate_publication_figures_r4.py",
-      "size_bytes": 54579,
-      "sha256": "aea8d59f7e78034762e5626bca46ea089ca7d14352674ed91eb2c36bbe23937b"
+      "size_bytes": 54611,
+      "sha256": "91820beb7de65c901f16d4c4ea9b879f88e2320902cfb79827e6f3c163b6f625"
     },
     {
       "path": "code/19_build_manuscript_r4.py",
-      "size_bytes": 127768,
-      "sha256": "f89226f6cb468911fd9b77c2024934dab16544719d017620da052d36d296824f"
+      "size_bytes": 128887,
+      "sha256": "6661a5ef3335e866c45df74cbd24c66352cd06223647c82f1aee4e7f2d0bdca5"
     }
   ]
 }

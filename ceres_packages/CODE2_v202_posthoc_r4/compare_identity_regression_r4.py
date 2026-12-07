@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Hardened Identity-51 regression gate for analyze_curated47_r4.py.
+"""Identity-51 regression gate for analyze_curated47_r4.py.
 
 Compares per_crop_thermal_summary_curated47_r4.csv (run with IDENTITY51_REGRESSION_DECISION_R4.csv)
 against the frozen v2.0.2 per_crop_thermal_summary_v2.csv across all shared numeric metrics.
 
-Hardening over V3 comparator (per R4 audit):
+Verification checks:
   - Explicitly checks NaN mask mismatches AND Inf mask / value mismatches AND rejects ANY Inf
-    values on either side (closing the latent finite-vs-Inf skip hole).
-  - Verifies exact 1-to-1 key alignment with zero duplicate or missing keys.
+    values on either side.
+  - Verifies 1-to-1 key alignment with zero duplicate or missing keys.
   - Exit code 0 = PASS, 1 = FAIL.
 """
 from __future__ import annotations

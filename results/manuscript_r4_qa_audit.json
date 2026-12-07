@@ -1,14 +1,14 @@
 {
   "main": {
     "file": "Manuscript_Diurnal_Jensen_R4_NatureFamily.docx",
-    "size_kb": 3682.6,
+    "size_kb": 3683.4,
     "n_tables": 1,
     "errors": [],
     "title_words": 10,
-    "abstract_words": 146,
-    "main_text_words_excl_headings": 2947,
-    "main_text_words_incl_headings": 2947,
-    "methods_words": 867,
+    "abstract_words": 148,
+    "main_text_words_excl_headings": 2929,
+    "main_text_words_incl_headings": 2929,
+    "methods_words": 863,
     "n_references": 32,
     "n_omml_equations": 2,
     "n_embedded_figures": 5,
@@ -16,16 +16,16 @@
   },
   "si": {
     "file": "Supplementary_Information_R4.docx",
-    "size_kb": 55.4,
+    "size_kb": 55.5,
     "n_tables": 8,
     "errors": [],
     "si_table_row_counts": [
       52,
-      17,
       9,
-      18,
       21,
+      18,
       13,
+      17,
       10,
       9
     ]
@@ -56,19 +56,19 @@
         "has_2071_2100": false,
         "has_fig1d_delta_err": false,
         "has_fig4d_short_xlabel": false,
-        "size_kb": 66.7
+        "size_kb": 73.7
       },
       "Fig3_ERA5_1h_DiscreteRef_and_Station_Audits.pdf": {
         "has_2071_2100": false,
         "has_fig1d_delta_err": false,
         "has_fig4d_short_xlabel": false,
-        "size_kb": 64.6
+        "size_kb": 71.7
       },
       "Fig4_HygroThermal_Covariance_Global_Shifts.pdf": {
         "has_2071_2100": true,
         "has_fig1d_delta_err": false,
         "has_fig4d_short_xlabel": true,
-        "size_kb": 167.0
+        "size_kb": 167.5
       },
       "Fig5_Coffee_Rust_Bebber2016_Case_Study.pdf": {
         "has_2071_2100": false,
@@ -80,7 +80,7 @@
     "errors": []
   },
   "markdown": {
-    "size_kb": 48.7,
+    "size_kb": 48.4,
     "errors": []
   },
   "total_errors": 0,

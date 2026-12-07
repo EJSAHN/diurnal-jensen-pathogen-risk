@@ -472,7 +472,7 @@ def make_figure2(df_glob: pd.DataFrame, df_f47: pd.DataFrame, df_rb: pd.DataFram
         ax_d.text(1.88, yi + 0.05, f"{mr['aw_sign_rev_strong_pct']:.1f}%", va="center", ha="right", fontsize=6.2, color=C_DARK)
     ax_d.axvline(1.0, color=C_DARK, ls="--", lw=0.8, zorder=4)
     ax_d.set_yticks(yc)
-    ax_d.set_yticklabels([f"{cr.capitalize()} (n={int(tc[(tc['crop']==cr)&(tc['estimator']=='month')]['n_species_in_job'].iloc[0])})" for cr in order], fontsize=6.4)
+    ax_d.set_yticklabels([rf"{cr.capitalize()} ($\it{{n}}$ = {int(tc[(tc['crop']==cr)&(tc['estimator']=='month')]['n_species_in_job'].iloc[0])})" for cr in order], fontsize=6.4)
     ax_d.set_xlim(0.0, 1.94)
     ax_d.set_xticks([0.0, 0.4, 0.8, 1.0, 1.4])
     ax_d.set_ylim(-0.6, len(order) - 0.1)
@@ -574,7 +574,7 @@ def make_figure3(df_e5: pd.DataFrame, ghcnh: dict, df_ghcnd: pd.DataFrame, kirk:
     wc = 0.25
     ax_c.bar(xc - wc, v_gh5, width=wc, color=C_BLUE, label="GHCN-Hourly 5-yr MAE (9 stations)", zorder=3)
     ax_c.bar(xc, v_ghd, width=wc, color=C_SKY, label="GHCN-Hourly daily RMSE (9 stations)", zorder=3)
-    ax_c.bar(xc + wc, v_kirk, width=wc, color=C_ORANGE, label="Survey-window ERA5 (n = 657)", zorder=3)
+    ax_c.bar(xc + wc, v_kirk, width=wc, color=C_ORANGE, label=r"Survey-window ERA5 ($\it{n}$ = 657)", zorder=3)
     ax_c.set_xticks(xc)
     ax_c.set_xticklabels(cats_c, fontsize=6.4)
     ax_c.set_ylim(0, 0.176)
@@ -698,7 +698,7 @@ def make_figure4(maps: dict, crop: dict, df_hyg: pd.DataFrame, df_hyg_pg: pd.Dat
     for yi, (_, r) in zip(yd, hc.iterrows()):
         ax_d.text(float(r["covariance_sign_reversal_pct"]) + 1.2, yi - hd / 2, f"{r['covariance_sign_reversal_pct']:.1f}%", va="center", fontsize=6.0, color=C_RED, fontweight="bold")
     ax_d.set_yticks(yd)
-    ax_d.set_yticklabels([f"{cr.capitalize()} (n={int(n)})" for cr, n in zip(hc["crop"], hc["n_species_in_job"])], fontsize=6.4)
+    ax_d.set_yticklabels([rf"{cr.capitalize()} ($\it{{n}}$ = {int(n)})" for cr, n in zip(hc["crop"], hc["n_species_in_job"])], fontsize=6.4)
     ax_d.set_xlim(0, 95)
     ax_d.set_ylim(-0.6, len(hc) - 0.3)
     ax_d.set_xlabel("Harvested-area-weighted fraction (%)", fontsize=7.1)

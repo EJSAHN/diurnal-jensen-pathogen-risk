@@ -1,12 +1,11 @@
-"""Stage 12 (NCC / Nature Food Kill-Test Pilot):
-Multi-Model CMIP6 HighResMIP (6 GCMs, 1985-2014 vs 2021-2050 SSP5-8.5) future warming Delta-risk
-evaluation on HOST-RESTRICTED crop pathogens across all K=12 held-out agroclimatic clusters.
+"""Stage 12: Multi-Model CMIP6 HighResMIP Pilot (6 GCMs, 1985-2014 vs 2021-2050 SSP5-8.5)
+evaluating future warming Delta-risk on host-restricted crop pathogens across K=12 held-out clusters.
 
-Directly answers the decisive NCC / Nature Food Go/No-Go question from both external reviews:
+Evaluates two core questions:
   1. On future warming projections Delta_r = r(2021-2050) - r(1985-2014), how often do Monthly-mean
      and Daily-mean projections invert the sign of future pathogen suitability change relative to
      sub-daily quadrature (GC3-M / Parton-Logan)?
-  2. Does the aggregation bias (Monthly/Daily vs GC3-M/PL) survive multi-GCM consensus (>=5/6 GCMs),
+  2. Does aggregation bias (Monthly/Daily vs GC3-M/PL) persist under multi-GCM consensus (>=5/6 GCMs),
      and how large is aggregation bias relative to inter-GCM structural uncertainty (SD across 6 GCMs)?
 """
 from __future__ import annotations

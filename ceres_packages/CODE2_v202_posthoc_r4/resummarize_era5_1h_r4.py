@@ -9,12 +9,12 @@ and run-local CropGRIDS harvested areas from:
 
 ZERO GCS re-streaming and ZERO GCM re-computation.
 
-Key R4 upgrades:
-  1. Drops idx 29 (Ustilago tritici, misassigned cross-taxon pool) -> exact 47
+Key post-hoc specifications:
+  1. Drops idx 29 (Ustilago tritici, misassigned cross-taxon pool) -> 47
      retained historical thermal functions (26 IN, 21 SG), 43 crop-linked functions
      (24 IN, 19 SG), 9 crops / 68 crop-function pairs (zero coffee pairs), and
      8 annual crops / 66 pairs.
-  2. FIXED-24H ACTIVE MASK (R4 audit fix): Locks BOTH the 24-point 1h reference
+  2. FIXED-24H ACTIVE MASK: Locks BOTH the 24-point 1h reference
      comparison AND the 8-point 3h subset comparison to ONE IDENTICAL active mask
      defined by the 24-point reference (ref_24hr >= 0.01 intersected with joint
      finite support across all estimators within each day convention). Explicitly

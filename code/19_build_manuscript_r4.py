@@ -711,7 +711,8 @@ def main() -> None:
     abs_rich = (
         f"Global projections of crop-pathogen pressure commonly evaluate nonlinear thermal performance curves at monthly or daily mean temperatures rather than sub-daily cycles. "
         f"We quantified this temporal aggregation error across eight 3-hourly CMIP6 models (1985–2014 to 2071–2100), 30-year hourly ERA5 data, station and survey-window benchmarks, and a published coffee leaf rust (<i>Hemileia vastatrix</i>) spore-germination curve. "
-        f"Across 43 crop-attributed functions spanning nine crops (68 pairs; 47 functions overall), monthly averaging produced projection errors of {ratio(m5_raw):.2f}× (SSP5-8.5) and {ratio(m2_raw):.2f}× (SSP2-4.5) inter-model standard deviation—rising to {ratio(m5_bc):.2f}× and {ratio(m2_bc):.2f}× after ERA5 bias correction (confirmed on common support)—and reversed trend signs for {m5_raw['aw_sign_rev_strong_pct']:.2f}% of strong-consensus curves (area-weighted fraction). "
+        f"Across 43 crop-attributed functions across nine crops (68 pairs; 47 overall), monthly averaging produced projection errors of {ratio(m5_raw):.2f}× (SSP5-8.5) and {ratio(m2_raw):.2f}× (SSP2-4.5) inter-model standard deviation, rising to {ratio(m5_bc):.2f}× and {ratio(m2_bc):.2f}× after ERA5 bias correction (confirmed on common support). "
+        f"It also reversed trend signs for {m5_raw['aw_sign_rev_strong_pct']:.2f}% of strong-consensus curves (area-weighted fraction). "
         f"Daily means removed only one-third of this error. "
         f"Mean-preserving three-point daily quadrature reduced monthly projection error by {red_pct(m5_raw['aw_ens_delta_mae'], gc3m_5['aw_ens_delta_mae']):.1f}% and hourly ERA5 error by {e5_l24.loc['gc3m_loc','pct_mae_reduction_vs_month']:.1f}% to 3-hourly sampling scale. "
         f"Sub-daily thermal–humidity covariance increased in all eight models across evaluated combinations, showing moisture-gated models require sub-daily inputs."
@@ -730,7 +731,7 @@ def main() -> None:
         doc,
         f"Fungal and oomycete plant pathogens cause substantial chronic yield losses across major global crops {c(['savary2019'])}, and historical observations document poleward shifts in agricultural pest and pathogen distributions alongside twentieth-century warming {c(['bebber2013', 'bebber2015', 'singh2023'])}. "
         f"Global assessments of future thermal suitability rely heavily on mechanistic thermal performance curves (TPCs)—most commonly the three-parameter Yan–Hunt / Yin Beta function parameterized from cardinal minimum, optimum, and maximum temperatures {c(['yin1995', 'yan1999', 'magarey2005', 'chaloner2020', 'chaloner2021'])}. "
-        f"Notably, Chaloner, Gurr & Bebber (2021) combined historical cardinal-temperature compilations {c(['bebber2020_dryad'])} with crop-yield projections to map future shifts in relative infection risk across twelve crops {c(['chaloner2021'])}.",
+        f"Chaloner, Gurr & Bebber (2021) combined historical cardinal-temperature compilations {c(['bebber2020_dryad'])} with crop-yield projections to map future shifts in relative infection risk across twelve crops {c(['chaloner2021'])}.",
         md_lines=md, first_indent=0.25,
     )
     add_rich_p(
@@ -743,9 +744,9 @@ def main() -> None:
     add_rich_p(
         doc,
         f"Two critical questions remain unresolved for global crop-pathogen modeling. "
-        f"First, how large is diurnal-to-monthly aggregation error compared directly against CMIP6 multi-model spread once pathogen provenance, crop attribution, bias correction, growing-season calendars, and sub-daily sampling discretization are audited rigorously? "
+        f"First, how large is diurnal-to-monthly aggregation error compared with CMIP6 multi-model spread once pathogen provenance, crop attribution, bias correction, growing-season calendars, and sub-daily sampling discretization are verified? "
         f"Second, can a closed-form numerical estimator operating solely on standard daily temperature summaries substantially reduce thermal aggregation error globally, and where does sub-daily coupling between temperature and relative humidity (RH) require explicit sub-daily treatment {c(['pequeno2024', 'thrasher2022'])}? "
-        f"Here we integrate four evidentiary pillars—an eight-model 3-hourly CMIP6 and 30-year 1-hourly ERA5 benchmark on a source-audited 47-function panel, a two-way held-out validation across 377 species, independent station and survey-window weather benchmarks, and a published coffee leaf rust (<i>Hemileia vastatrix</i>) spore-germination curve {c(['bebber2016'])}—to quantify this error against multi-model spread and provide a closed-form diurnal quadrature remedy.",
+        f"Here we integrate four evidentiary pillars to quantify this error against multi-model spread and evaluate a closed-form diurnal quadrature remedy: an eight-model 3-hourly CMIP6 and 30-year 1-hourly ERA5 benchmark on a source-audited 47-function panel, a two-way held-out validation across 377 species, independent station and survey-window weather benchmarks, and a published coffee leaf rust (<i>Hemileia vastatrix</i>) spore-germination curve {c(['bebber2016'])}.",
         md_lines=md, first_indent=0.25,
     )
 
@@ -758,20 +759,23 @@ def main() -> None:
     add_rich_h(doc, "Curvature mechanism and source-audited global thermal panel", level=2, md_lines=md)
     add_rich_p(
         doc,
-        f"For the standard Beta thermal performance curve <i>r</i>(<i>T</i>) with exponent <i>a</i> = 1 and skewness parameter <i>b</i> = (<i>T</i><sub>opt</sub> − <i>T</i><sub>min</sub>)/(<i>T</i><sub>max</sub> − <i>T</i><sub>opt</sub>) {c(['yin1995', 'yan1999'])}, left-skewed curves (<i>b</i> > 1) possess an exact convex-to-concave inflection point at <i>T</i><sub>inf</sub> = 2<i>T</i><sub>opt</sub> − <i>T</i><sub>max</sub> (Fig. 1a; Methods). "
-        f"When the full experienced temperature range lies strictly within the convex segment (<i>T</i><sub>min</sub>, <i>T</i><sub>inf</sub>), mean-temperature evaluation underestimates the integrated response; the reverse holds when the full range lies strictly within the concave segment (<i>T</i><sub>inf</sub>, <i>T</i><sub>max</sub>). "
+        f"For the standard Beta thermal performance curve <i>r</i>(<i>T</i>) with exponent <i>a</i> = 1 and skewness parameter <i>b</i> = (<i>T</i><sub>opt</sub> − <i>T</i><sub>min</sub>)/(<i>T</i><sub>max</sub> − <i>T</i><sub>opt</sub>) {c(['yin1995', 'yan1999'])}, left-skewed curves (<i>b</i> > 1) possess a convex-to-concave inflection point at <i>T</i><sub>inf</sub> = 2<i>T</i><sub>opt</sub> − <i>T</i><sub>max</sub> (Fig. 1a; Methods). "
+        f"When the full experienced temperature range lies entirely within the convex segment (<i>T</i><sub>min</sub>, <i>T</i><sub>inf</sub>), mean-temperature evaluation underestimates the integrated response; the reverse holds within the concave segment (<i>T</i><sub>inf</sub>, <i>T</i><sub>max</sub>). "
         f"For trajectories crossing <i>T</i><sub>inf</sub> or a cardinal boundary, bias sign cannot be inferred from mean temperature alone. "
-        f"We therefore partitioned these regimes in our two-way held-out benchmark across 12 independent agroclimatic clusters (36 sites, 1995–2024 hourly ERA5) and 377 unseen fungal and oomycete species {c(['chaloner2020', 'bebber2020_dryad'])} (Supplementary Methods): daily-mean evaluation underestimated risk on strictly convex days (+{hl['k12_h1_4regime_summary']['strict_convex_bias']:.4f}, {hl['k12_h1_4regime_summary']['sign_agree_strict_convex_pct']:.1f}% sign agreement) and overestimated risk on strictly concave days ({hl['k12_h1_4regime_summary']['strict_concave_bias']:.4f}, {hl['k12_h1_4regime_summary']['sign_agree_strict_concave_pct']:.2f}% sign agreement; analytical curvature prediction <i>r</i> = {hl['k12_h1_4regime_summary']['r_th1_sine_vs_obs']:.3f}). "
+        f"We partitioned these curvature regimes in a two-way held-out benchmark across 12 independent agroclimatic clusters (36 sites, 1995–2024 hourly ERA5) and 377 unseen fungal and oomycete species {c(['chaloner2020', 'bebber2020_dryad'])} (Supplementary Methods). "
+        f"Daily-mean evaluation underestimated risk on convex days (+{hl['k12_h1_4regime_summary']['strict_convex_bias']:.4f}, {hl['k12_h1_4regime_summary']['sign_agree_strict_convex_pct']:.1f}% sign agreement) and overestimated risk on concave days ({hl['k12_h1_4regime_summary']['strict_concave_bias']:.4f}, {hl['k12_h1_4regime_summary']['sign_agree_strict_concave_pct']:.2f}% sign agreement; analytical curvature prediction <i>r</i> = {hl['k12_h1_4regime_summary']['r_th1_sine_vs_obs']:.3f}). "
         f"At daily resolution (ruling out temporal cancellation), held-out daily MAE dropped from {hl['k12_mean_mae_day']['month']:.4f} (monthly) and {hl['k12_mean_mae_day']['d24']:.4f} (daily 24-h) to {hl['k12_mean_mae_day']['gc3m']:.4f} under mean-preserving three-point quadrature (daily RMSE {hl['k12_mean_rmse_day']['month']:.4f} → {hl['k12_mean_rmse_day']['gc3m']:.4f}).",
         md_lines=md, first_indent=0.25,
     )
     add_rich_p(
         doc,
-        f"To evaluate global aggregation bias without conflating laboratory response functions with field-calibrated disease models, we audited all 51 legacy panel entries matched to global CropGRIDS harvested areas {c(['bebber2020_dryad', 'chaloner2021', 'tang2024_cropgrids'])} against the digitized Togashi cardinal-temperature records (474 matched records across 50 functions; legacy coffee entry absent) and consulted original studies and modern taxonomic treatments for contested assignments (Supplementary Note 1, Supplementary Table S1, and Supplementary Data 1). "
-        f"Four entries failed identity or transferability checks and were excluded: <i>Ustilago tritici</i> (29 of 32 legacy rows represent common bunt <i>Tilletia tritici</i> and 3 represent <i>Ustilago hordei</i>), <i>Erysiphe polygoni</i> (pea/cumin records not transferable to canola), <i>Phomopsis phaseoli</i> (traced to sweet potato <i>Diaporthe batatas</i>), and the unattributed 10/22/32.5 °C <i>Hemileia vastatrix</i> entry (replaced by the published Bebber et al. 2016 case study below {c(['bebber2016'])}). "
-        f"Four legacy species-complex or non-crop-source records (<i>Rhizoctonia solani</i>, <i>Ceratocystis fimbriata</i> [sweet potato black rot], <i>Fusarium fujikuroi</i>, and <i>Colletotrichum gloeosporioides</i>) were retained exclusively in a 47-curve cropland-weighted exposure benchmark without crop-disease attribution. "
-        f"The resulting primary panel comprises 43 crop-attributed historical functions (24 infection [IN], 19 spore germination [SG]) spanning nine crops (wheat, maize, barley, sorghum, potato, rice, canola, soybean, and cacao; 68 crop–function pairs, zero coffee pairs; eight annual crops = 66 pairs). "
-        f"We strictly separated IN original-source organ/stage strata (including three illustrative aerial-infection rust examples: <i>Puccinia sorghi</i>, <i>Puccinia triticina</i> [legacy key <i>P. recondita</i>], and <i>Puccinia hordei</i>) from SG disease-associated proxies, corrected rice kernel smut to <i>Tilletia horrida</i> (legacy key <i>T. barclayana</i>), and tested individual and joint exclusion sensitivity to two flagged records (<i>U. hordei</i> and <i>Peronosclerospora philippinensis</i>).",
+        f"To separate laboratory response functions from field-calibrated disease models, we verified all 51 historical panel entries matched to global CropGRIDS harvested areas {c(['bebber2020_dryad', 'chaloner2021', 'tang2024_cropgrids'])} against 474 digitized Togashi cardinal-temperature records (spanning 50 functions; the coffee entry was absent). "
+        f"For contested assignments, we also consulted original studies and modern taxonomic treatments (Supplementary Note 1, Supplementary Table S1, and Supplementary Data 1). "
+        f"Four entries failed identity or host-transferability checks and were excluded: <i>Ustilago tritici</i> (29 of 32 source rows represent common bunt <i>Tilletia tritici</i> and 3 represent <i>Ustilago hordei</i>), <i>Erysiphe polygoni</i> (pea and cumin records not transferable to canola), <i>Phomopsis phaseoli</i> (traced to sweet potato <i>Diaporthe batatas</i>), and an unattributed 10/22/32.5 °C <i>Hemileia vastatrix</i> entry, replaced below by the published Bebber et al. (2016) curve {c(['bebber2016'])}. "
+        f"Four species-complex or non-crop-source records (<i>Rhizoctonia solani</i>, sweet potato black rot <i>Ceratocystis fimbriata</i>, <i>Fusarium fujikuroi</i>, and <i>Colletotrichum gloeosporioides</i>) were retained only in a 47-curve cropland-weighted exposure benchmark without crop-disease attribution. "
+        f"The resulting primary panel comprises 43 crop-attributed functions—24 infection (IN) and 19 spore germination (SG)—spanning nine crops (wheat, maize, barley, sorghum, potato, rice, canola, soybean, and cacao; 68 crop–function pairs, zero coffee pairs; eight annual crops = 66 pairs). "
+        f"We separated IN original-source organ and stage strata (including three illustrative aerial-infection rusts: <i>Puccinia sorghi</i>, <i>Puccinia triticina</i>, formerly <i>P. recondita</i>, and <i>Puccinia hordei</i>) from SG disease-associated proxies. "
+        f"We also updated rice kernel smut to <i>Tilletia horrida</i> (formerly <i>T. barclayana</i>) and tested individual and joint exclusion sensitivity to two flagged records (<i>U. hordei</i> and <i>Peronosclerospora philippinensis</i>).",
         md_lines=md, first_indent=0.25,
     )
 
@@ -779,11 +783,13 @@ def main() -> None:
     add_rich_h(doc, "Monthly and daily averaging errors rival CMIP6 spread and amplify after bias correction", level=2, md_lines=md)
     add_rich_p(
         doc,
-        f"Across eight 3-hourly CMIP6 Earth system models from five modeling centers (1985–2014 to 2071–2100; Supplementary Table S8), monthly-mean evaluation exhibits strong spatial structure in baseline bias—overestimating risk across warm tropical, subtropical, and many mid-to-high-latitude croplands while underestimating risk primarily in cool highland regions (such as the Andes and Tibetan Plateau) and select cool northern margins (Fig. 1b)—propagating into projected warming changes (Fig. 1c,d). "
+        f"Across eight 3-hourly CMIP6 Earth system models from five modeling centers (1985–2014 to 2071–2100; Supplementary Table S2), monthly-mean evaluation exhibits strong spatial structure in baseline bias. "
+        f"It overestimates risk across warm tropical, subtropical, and many mid-to-high-latitude croplands while underestimating risk primarily in cool highlands such as the Andes and Tibetan Plateau and select cool northern margins (Fig. 1b), propagating into projected warming changes (Fig. 1c,d). "
         f"In the primary 9-crop, 68-pair rollup under raw SSP5-8.5, monthly averaging yields a harvested-area-weighted projection error of ΔMAE = {m5_raw['aw_ens_delta_mae']:.4f} (historical MAE = {m5_raw['aw_ens_hist_mae']:.4f}), equal to {ratio(m5_raw):.2f}× the inter-GCM standard deviation ({m5_raw['aw_mean_gcm_sd']:.4f}; Table 1 and Fig. 2a). "
-        f"As harvested-area-weighted mean curve fractions (Methods), monthly bias exceeds inter-GCM spread for {m5_raw['aw_bias_gt_gcmsd_active_pct']:.1f}% of active curves ({m5_raw['aw_bias_gt_gcmsd_strong_pct']:.1f}% of strong-consensus curves, where historical rate ≥ 0.01, |Δ<i>r</i>| ≥ 0.01, and ≥ 75% model sign agreement) and reverses projected trend signs for {m5_raw['aw_sign_rev_strong_pct']:.2f}% of strong-consensus curves ({m5_raw['aw_sign_rev_active_pct']:.2f}% of active curves). "
+        f"As harvested-area-weighted mean curve fractions (Methods), monthly bias exceeds inter-GCM spread for {m5_raw['aw_bias_gt_gcmsd_active_pct']:.1f}% of active curves and {m5_raw['aw_bias_gt_gcmsd_strong_pct']:.1f}% of strong-consensus curves (historical rate ≥ 0.01, |Δ<i>r</i>| ≥ 0.01, and ≥ 75% model sign agreement). "
+        f"It also reverses projected trend signs for {m5_raw['aw_sign_rev_strong_pct']:.2f}% of strong-consensus curves ({m5_raw['aw_sign_rev_active_pct']:.2f}% of active curves). "
         f"Daily 24-h means remove only one-third of this error (ΔMAE = {d5_raw['aw_ens_delta_mae']:.4f}, {ratio(d5_raw):.2f}× GCM SD; {d5_raw['aw_sign_rev_strong_pct']:.2f}% strong-curve reversals), and daily midpoints yield ΔMAE = {dm5_raw['aw_ens_delta_mae']:.4f} ({ratio(dm5_raw):.2f}× GCM SD). "
-        f"Under moderate SSP2-4.5 warming, where inter-model spread shrinks to {m2_raw['aw_mean_gcm_sd']:.4f}, raw monthly error already exceeds multi-model spread (ΔMAE = {m2_raw['aw_ens_delta_mae']:.4f}, {ratio(m2_raw):.2f}× GCM SD; {m2_raw['aw_bias_gt_gcmsd_active_pct']:.1f}% active / {m2_raw['aw_bias_gt_gcmsd_strong_pct']:.1f}% strong curves exceeding SD).",
+        f"Under moderate SSP2-4.5 warming, where inter-model spread shrinks to {m2_raw['aw_mean_gcm_sd']:.4f}, raw monthly error already exceeds multi-model spread (ΔMAE = {m2_raw['aw_ens_delta_mae']:.4f}, {ratio(m2_raw):.2f}× GCM SD; {m2_raw['aw_bias_gt_gcmsd_active_pct']:.1f}% active and {m2_raw['aw_bias_gt_gcmsd_strong_pct']:.1f}% strong curves exceeding SD).",
         md_lines=md, first_indent=0.25,
     )
     diurnal_comp = df_dec[(df_dec['crop_scope']=='primary_9crops_68pairs')&(df_dec['ssp']=='ssp585')&(df_dec['cal_mode']=='raw_gcm')&(df_dec['stratum']=='all_curated')&(df_dec['component']=='daily_minus_3hr')]['metric'].iloc[0]
@@ -792,7 +798,7 @@ def main() -> None:
         doc,
         f"Component decomposition on common active support confirms that sub-daily diurnal variation dominates temporal aggregation error: under raw SSP5-8.5, the daily-minus-3-hourly diurnal component MAE ({diurnal_comp:.4f}) exceeds the month-minus-daily synoptic component MAE ({synoptic_comp:.4f}; total = {m5_raw['aw_ens_delta_mae']:.4f}). "
         f"ERA5 monthly-climatology temperature bias correction reduces inter-GCM spread from {m5_raw['aw_mean_gcm_sd']:.4f} to {m5_bc['aw_mean_gcm_sd']:.4f} under SSP5-8.5, amplifying relative monthly error to {ratio(m5_bc):.2f}× GCM SD (ΔMAE = {m5_bc['aw_ens_delta_mae']:.4f}; {m5_bc['aw_bias_gt_gcmsd_strong_pct']:.1f}% strong curves exceeding SD) and to {ratio(m2_bc):.2f}× GCM SD under SSP2-4.5 (ΔMAE = {m2_bc['aw_ens_delta_mae']:.4f}; Fig. 2a). "
-        f"Intersecting saved active masks (359,292 identical common-active pairs; Fig. 2b and Supplementary Table S5) confirms this amplification is not a support-shift artifact: monthly ΔMAE/SD rises from {rb5_m['raw_delta_mae_over_gcm_sd']:.3f}× to {rb5_m['bc_delta_mae_over_gcm_sd']:.3f}× under SSP5-8.5 ({rb2_m['raw_delta_mae_over_gcm_sd']:.3f}× to {rb2_m['bc_delta_mae_over_gcm_sd']:.3f}× under SSP2-4.5), and common-strong curves with |bias| > SD rise from {rb5_m['raw_aw_bias_gt_gcmsd_strong_pct']:.1f}% to {rb5_m['bc_aw_bias_gt_gcmsd_strong_pct']:.1f}%. "
+        f"Intersecting saved active masks (359,292 identical common-active pairs; Fig. 2b and Supplementary Table S3) confirms this amplification is not a support-shift artifact: monthly ΔMAE/SD rises from {rb5_m['raw_delta_mae_over_gcm_sd']:.3f}× to {rb5_m['bc_delta_mae_over_gcm_sd']:.3f}× under SSP5-8.5 ({rb2_m['raw_delta_mae_over_gcm_sd']:.3f}× to {rb2_m['bc_delta_mae_over_gcm_sd']:.3f}× under SSP2-4.5), while common-strong curves with |bias| > SD rise from {rb5_m['raw_aw_bias_gt_gcmsd_strong_pct']:.1f}% to {rb5_m['bc_aw_bias_gt_gcmsd_strong_pct']:.1f}%. "
         f"By contrast, sign-reversal changes under bias correction depend on mask conditioning: on separately defined native strong masks, reversals shift from {m5_raw['aw_sign_rev_strong_pct']:.2f}% to {m5_bc['aw_sign_rev_strong_pct']:.2f}%, whereas on the joint common-strong intersection ({int(rb5_m['n_strong_common']):,} pairs), reversals decrease from {rb5_m['raw_aw_sign_rev_strong_pct']:.2f}% to {rb5_m['bc_aw_sign_rev_strong_pct']:.2f}% (SSP2-4.5: {rb2_m['raw_aw_sign_rev_strong_pct']:.2f}% to {rb2_m['bc_aw_sign_rev_strong_pct']:.2f}%).",
         md_lines=md, first_indent=0.25,
     )
@@ -802,20 +808,22 @@ def main() -> None:
     add_rich_p(
         doc,
         f"To counter diurnal curvature bias using daily model summaries, we developed mean-preserving three-point Gauss–Chebyshev quadrature (GC3-M), which evaluates <i>r</i>(<i>T</i>) at three Chebyshev nodes defined by daily extrema and adjusts outer weights analytically to anchor the daily mean <i>T</i><sub>mean</sub> (Methods; Fig. 1a). "
-        f"Crucially, in the CMIP6 UTC benchmark, GC3-M operated on native model-output daily <i>tasmin</i>, <i>tasmax</i>, and <i>tas</i> (computed at internal model integration steps rather than 3-hourly subsamples). "
-        f"Whereas symmetric GC3 reduces raw SSP5-8.5 monthly ΔMAE by {red_pct(m5_raw['aw_ens_delta_mae'], gc3_5['aw_ens_delta_mae']):.1f}% to {gc3_5['aw_ens_delta_mae']:.4f} ({ratio(gc3_5):.3f}× SD) and 48-point Parton–Logan waveforms {c(['parton1981'])} achieve {pl_5['aw_ens_delta_mae']:.4f} ({ratio(pl_5):.3f}× SD), GC3-M reduces monthly error by {red_pct(m5_raw['aw_ens_delta_mae'], gc3m_5['aw_ens_delta_mae']):.1f}% and daily-mean error by {red_pct(d5_raw['aw_ens_delta_mae'], gc3m_5['aw_ens_delta_mae']):.1f}%—yielding ΔMAE = {gc3m_5['aw_ens_delta_mae']:.4f} ({ratio(gc3m_5):.3f}× SD for the primary UTC native-daily evaluation; {gc3ml_5['aw_ens_delta_mae']:.4f}, {ratio(gc3ml_5):.3f}× SD on local solar days; Methods), reducing strong-curve |bias| > SD to {gc3m_5['aw_bias_gt_gcmsd_strong_pct']:.3f}%, and lowering strong-curve reversals to {gc3m_5['aw_sign_rev_strong_pct']:.4f}% (Table 1). "
+        f"In the CMIP6 UTC benchmark, GC3-M operated on native model-output daily <i>tasmin</i>, <i>tasmax</i>, and <i>tas</i> (computed at internal model integration steps rather than 3-hourly subsamples). "
+        f"Symmetric GC3 reduces raw SSP5-8.5 monthly ΔMAE by {red_pct(m5_raw['aw_ens_delta_mae'], gc3_5['aw_ens_delta_mae']):.1f}% to {gc3_5['aw_ens_delta_mae']:.4f} ({ratio(gc3_5):.3f}× SD), and 48-point Parton–Logan waveforms {c(['parton1981'])} achieve {pl_5['aw_ens_delta_mae']:.4f} ({ratio(pl_5):.3f}× SD). "
+        f"GC3-M goes further, reducing monthly error by {red_pct(m5_raw['aw_ens_delta_mae'], gc3m_5['aw_ens_delta_mae']):.1f}% and daily-mean error by {red_pct(d5_raw['aw_ens_delta_mae'], gc3m_5['aw_ens_delta_mae']):.1f}% to ΔMAE = {gc3m_5['aw_ens_delta_mae']:.4f} ({ratio(gc3m_5):.3f}× SD for the primary UTC native-daily evaluation; {gc3ml_5['aw_ens_delta_mae']:.4f}, {ratio(gc3ml_5):.3f}× SD on local solar days; Methods). "
+        f"It lowers strong-curve |bias| > SD to {gc3m_5['aw_bias_gt_gcmsd_strong_pct']:.3f}% and strong-curve sign reversals to {gc3m_5['aw_sign_rev_strong_pct']:.4f}% (Table 1). "
         f"After ERA5 bias correction, GC3-M maintains a {red_pct(m5_bc['aw_ens_delta_mae'], gc3m5_bc['aw_ens_delta_mae']):.1f}% reduction (ΔMAE = {gc3m5_bc['aw_ens_delta_mae']:.4f}, {ratio(gc3m5_bc):.3f}× SD under SSP5-8.5; {gc3m2_bc['aw_ens_delta_mae']:.4f}, {ratio(gc3m2_bc):.3f}× SD under SSP2-4.5).",
         md_lines=md, first_indent=0.25,
     )
     add_rich_p(
         doc,
-        f"The estimator ranking was maintained across all evaluated taxonomic, calendar, and structural sensitivities (Fig. 2c and Supplementary Tables S4 and S6). "
+        f"The estimator ranking held across all evaluated taxonomic, calendar, and structural sensitivities (Fig. 2c and Supplementary Tables S4 and S5). "
         f"Restricting to eight annual crops (66 pairs) gives nearly identical raw SSP5-8.5 ratios (monthly {ratio(a8_m5):.3f}× SD; GC3-M 0.048× SD). "
         f"Applying GGCMI growing-season calendar envelopes increases both absolute and relative monthly error (ΔMAE = {cal_m5['aw_ens_delta_mae']:.4f}, {ratio(cal_m5):.3f}× SD raw; {cal_m5_bc['aw_ens_delta_mae']:.4f}, {ratio(cal_m5_bc):.3f}× SD ERA5-BC), consistent with warmer seasonal windows sampling steeper curvature near <i>T</i><sub>opt</sub>. "
-        f"Jointly excluding both R4-flagged curves (<i>U. hordei</i> and <i>P. philippinensis</i>; 66 pairs) yields {drop3048_m5['aw_ens_delta_mae']:.4f} ({ratio(drop3048_m5):.3f}× SD) vs {drop3048_g5['aw_ens_delta_mae']:.4f} ({ratio(drop3048_g5):.3f}× SD) for GC3-M; excluding steep upper-cliff curves (< 3 °C margin) yields 0.901× vs 0.047× SD. "
+        f"Jointly excluding both flagged curves (<i>U. hordei</i> and <i>P. philippinensis</i>; 66 pairs) yields {drop3048_m5['aw_ens_delta_mae']:.4f} ({ratio(drop3048_m5):.3f}× SD) vs {drop3048_g5['aw_ens_delta_mae']:.4f} ({ratio(drop3048_g5):.3f}× SD) for GC3-M; excluding steep upper-cliff curves (< 3 °C margin) yields 0.901× vs 0.047× SD. "
         f"Weighting all 47 retained functions uniformly by nine-crop cropland area without host attribution gives 0.952× SD vs 0.052× SD ({f47_m5['aw_ens_delta_mae']:.4f} vs {f47_g5['aw_ens_delta_mae']:.4f}; unweighted cells 0.895× vs 0.050×). "
-        f"Equal weighting of the five modeling centers gives 0.886× SD (leave-one-center-out range: 0.829×–1.116× SD; GC3-M: 0.046×–0.061× SD; Supplementary Table S6). "
-        f"Within strictly separated strata, monthly error equals {ratio(in_m5):.3f}× SD across all 24 crop-linked IN curves, {ratio(rust3_m5):.3f}× SD ({rust3_m5['aw_sign_rev_strong_pct']:.2f}% strong reversals; GC3-M {rust3_g5['aw_sign_rev_strong_pct']:.2f}%) across the three illustrative aerial rusts, and {ratio(sg_m5):.3f}× SD across all 19 SG proxies. "
+        f"Equal weighting of the five modeling centers gives 0.886× SD (leave-one-center-out range: 0.829×–1.116× SD; GC3-M: 0.046×–0.061× SD; Supplementary Table S5). "
+        f"Within separated strata, monthly error equals {ratio(in_m5):.3f}× SD across all 24 crop-linked IN curves, {ratio(rust3_m5):.3f}× SD ({rust3_m5['aw_sign_rev_strong_pct']:.2f}% strong reversals; GC3-M {rust3_g5['aw_sign_rev_strong_pct']:.2f}%) across the three illustrative aerial rusts, and {ratio(sg_m5):.3f}× SD across all 19 SG proxies. "
         f"By crop (Fig. 2d), monthly ΔMAE exceeds inter-GCM SD in soybean (1.32×), wheat (1.17×, 13.0% reversals), barley (1.16×, 15.5% reversals), and sorghum (1.06×), whereas GC3-M remains below 0.063× SD across all nine crops.",
         md_lines=md, first_indent=0.25,
     )
@@ -824,7 +832,7 @@ def main() -> None:
     add_rich_h(doc, "Hourly ERA5 discrete reference and independent weather benchmarks", level=2, md_lines=md)
     add_rich_p(
         doc,
-        f"To benchmark sub-daily sampling discretization directly on 1-hourly data, we evaluated all estimators against 30 years (1985–2014, 10,957 days) of 1-hourly ERA5 temperatures {c(['hersbach2020'])} across all 9,287 1° cropland cells under a locked fixed 24-point active mask (357,762 active crop–cell–function pairs, 842.5 Mha weight; Fig. 3a,b and Supplementary Table S2). "
+        f"To benchmark sub-daily sampling discretization on 1-hourly data, we evaluated all estimators against 30 years (1985–2014, 10,957 days) of 1-hourly ERA5 temperatures {c(['hersbach2020'])} across all 9,287 1° cropland cells under a locked fixed 24-point active mask (357,762 active crop–cell–function pairs, 842.5 Mha weight; Fig. 3a,b and Supplementary Table S6). "
         f"Relative to the 24-point hourly reference on local solar days, monthly averaging yields period-mean MAE of {e5_l24.loc['month_loc','aw_mae']:.4f}, daily midpoints {e5_l24.loc['dmid_loc','aw_mae']:.4f}, daily 24-h means {e5_l24.loc['d24_loc','aw_mae']:.4f}, GC3 {e5_l24.loc['gc3_loc','aw_mae']:.4f}, and Parton–Logan {e5_l24.loc['pl48_loc','aw_mae']:.4f}. "
         f"GC3-M cuts monthly error by {e5_l24.loc['gc3m_loc','pct_mae_reduction_vs_month']:.1f}% to {e5_l24.loc['gc3m_loc','aw_mae']:.4f} on local solar days ({e5_u24.loc['gc3m_utc','aw_mae']:.4f}, −{e5_u24.loc['gc3m_utc','pct_mae_reduction_vs_month']:.1f}% on UTC days), comparable in magnitude to 3-hourly sampling discretization ({e5_u24.loc['8pt_p2_utc','aw_mae']:.4f} at 02 UTC, {e5_u24.loc['8pt_p0_utc','aw_mae']:.4f} at 00 UTC, {e5_u24.loc['8pt_p1_utc','aw_mae']:.4f} at 01 UTC; {e5_l24.loc['8pt_p0_loc','aw_mae']:.4f} local-solar 00h; Fig. 3a). "
         f"Because 3-hourly performance varies with sampling phase—with 02 UTC ({e5_u24.loc['8pt_p2_utc','aw_mae']:.4f}) outperforming GC3-M across scopes—GC3-M matches the scale of 3-hourly discretization rather than universally beating every 3-hourly grid. "
@@ -834,8 +842,9 @@ def main() -> None:
     add_rich_p(
         doc,
         f"Additional benchmarks used station weather observations and hourly ERA5 series matched to 657 published disease-survey windows from Kirk et al. {c(['kirk2025_ele', 'kirk2024_borealis'])} (Fig. 3c,d and Supplementary Methods). "
-        f"Across nine strict agricultural GHCN-Hourly stations (2019–2023, ≥ 22 observed h/day), GC3-M reduced 5-year MAE from {gh['strict_9_stations_excl_bethlehem']['mae_5yr']['dmid']:.4f} (daily midpoint) and {gh['strict_9_stations_excl_bethlehem']['mae_5yr']['d24']:.4f} (daily 24-h) to {gh['strict_9_stations_excl_bethlehem']['mae_5yr']['gc3m']:.4f} (daily RMSE {gh['strict_9_stations_excl_bethlehem']['rmse_day']['dmid']:.3f} → {gh['strict_9_stations_excl_bethlehem']['rmse_day']['gc3m']:.4f}). "
-        f"Across the 657 survey windows (10 studies, 11 species), GC3-M cut thermal-exposure MAE against hourly ERA5 from {kirk['thermal_mae_vs_hourly']['window_mean']:.4f} (window mean) to {kirk['thermal_mae_vs_hourly']['gc3m']:.4f}, although improved weather aggregation alone did not yield detectable within-study prediction of observed field incidence (study-clustered wild cluster bootstrap <i>P</i> > 0.31 [minimum <i>P</i> = {kirk_therm_min_p:.3f}] across thermal estimators; <i>P</i> > 0.18 [minimum <i>P</i> = {kirk_all_min_p:.3f}] across all thermal and hygro-thermal specifications; Supplementary Table S7). "
+        f"Across nine high-completeness agricultural GHCN-Hourly stations (2019–2023, ≥ 22 observed h/day), GC3-M reduced 5-year MAE from {gh['strict_9_stations_excl_bethlehem']['mae_5yr']['dmid']:.4f} (daily midpoint) and {gh['strict_9_stations_excl_bethlehem']['mae_5yr']['d24']:.4f} (daily 24-h) to {gh['strict_9_stations_excl_bethlehem']['mae_5yr']['gc3m']:.4f} (daily RMSE {gh['strict_9_stations_excl_bethlehem']['rmse_day']['dmid']:.3f} → {gh['strict_9_stations_excl_bethlehem']['rmse_day']['gc3m']:.4f}). "
+        f"Across the 657 survey windows (10 studies, 11 species), GC3-M cut thermal-exposure MAE against hourly ERA5 from {kirk['thermal_mae_vs_hourly']['window_mean']:.4f} (window mean) to {kirk['thermal_mae_vs_hourly']['gc3m']:.4f}. "
+        f"However, improved weather aggregation alone did not yield detectable within-study prediction of observed field incidence: study-clustered wild cluster bootstrap <i>P</i> > 0.31 (minimum <i>P</i> = {kirk_therm_min_p:.3f}) across thermal estimators and <i>P</i> > 0.18 (minimum <i>P</i> = {kirk_all_min_p:.3f}) across all thermal and hygro-thermal specifications (Supplementary Table S7). "
         f"In a six-station co-located GHCN-Daily thermometer audit (Fig. 3d), continuous extreme-thermometer ranges exceeded discrete hourly extrema by +0.84 to +0.97 °C at three midnight-aligned stations—raising symmetric GC3 MAE by 1.81× ({gh['ghcnd_true_minmax_thermometer_audit']['primary_midnight_aligned_3_stations_US_CA_HU']['mean_mae_gc3_from_hourly']:.4f} → {gh['ghcnd_true_minmax_thermometer_audit']['primary_midnight_aligned_3_stations_US_CA_HU']['mean_mae_gc3_from_ghcnd']:.4f}, still −77.3% vs daily midpoint)—and by 3.17× at three stations with non-midnight resets, highlighting sensitivity to station instrumentation and observation windows.",
         md_lines=md, first_indent=0.25,
     )
@@ -851,30 +860,35 @@ def main() -> None:
     add_rich_p(
         doc,
         f"Moisture-dependent infection requires simultaneous thermal suitability <i>r</i>(<i>T</i><sub>h</sub>) and adequate humidity <i>g</i>(RH<sub>h</sub>), decomposing daily as E[<i>r</i>(<i>T</i><sub>h</sub>) <i>g</i>(RH<sub>h</sub>)] = E[<i>r</i>(<i>T</i><sub>h</sub>)] E[<i>g</i>(RH<sub>h</sub>)] + Cov(<i>r</i>(<i>T</i><sub>h</sub>), <i>g</i>(RH<sub>h</sub>)) (Methods). "
-        f"Because diurnal temperature and RH anti-correlate (observed station hourly <i>r</i>(<i>T</i>, RH) = {gh['strict_9_stations_excl_bethlehem']['hygro_thermal_covariance']['mean_hourly_corr_T_RH']:.2f}; ERA5 hourly <i>r</i>(<i>T</i>, RH) = {kirk['mean_survey_corr_T_RH']:.2f} matched to the 657 Kirk survey windows), daily thermal-response–humidity-gate covariance Cov(<i>r</i>(<i>T</i>), <i>g</i>(RH))—distinct from raw Cov(<i>T</i>, RH)—is predominantly negative historically ({h5_85['mean_covariance_hist']:.5f} under RH ≥ 85%, negative in 8/8 GCMs; Fig. 4a), where humid nighttime hours are cooler than thermal optima. "
+        f"Diurnal temperature and RH anti-correlate across both station observations (hourly <i>r</i>(<i>T</i>, RH) = {gh['strict_9_stations_excl_bethlehem']['hygro_thermal_covariance']['mean_hourly_corr_T_RH']:.2f}) and ERA5 series matched to the 657 Kirk survey windows (<i>r</i>(<i>T</i>, RH) = {kirk['mean_survey_corr_T_RH']:.2f}). "
+        f"Consequently, daily thermal-response–humidity-gate covariance Cov(<i>r</i>(<i>T</i>), <i>g</i>(RH))—distinct from raw Cov(<i>T</i>, RH)—is predominantly negative historically ({h5_85['mean_covariance_hist']:.5f} under RH ≥ 85%, negative in 8/8 GCMs; Fig. 4a), where humid nighttime hours are cooler than thermal optima. "
         f"Against historical ERA5 (1985–2014), the 8-GCM ensemble reproduces spatial covariance patterns closely (area-weighted MAE = {ecov_lo:.4f}–{ecov_hi:.4f}; median within-species spatial <i>r</i> = {ecov_rmed_min:.2f}–{ecov_rmed_max:.2f}, pooled <i>r</i> = {ecov_rpool_min:.2f}–{ecov_rpool_max:.2f}).",
         md_lines=md, first_indent=0.25,
     )
     add_rich_p(
         doc,
-        f"Under projected warming (2071–2100 vs 1985–2014), positive covariance shifts occurred in all eight GCMs across all 32 evaluated model-level combinations—both scenarios (SSP2-4.5 and SSP5-8.5), both humidity gates (RH ≥ 85% and 75–95% ramp), and both crop domains across the full panel and the three subsets with model-level diagnostics (exclusion of records 30 and 48, three illustrative aerial rusts, and aerial/floral SG proxies; Fig. 4b,c and Supplementary Table S3). "
+        f"Under projected warming (2071–2100 vs 1985–2014), positive covariance shifts occurred in all eight GCMs across all 32 evaluated model-level combinations (Fig. 4b,c and Supplementary Table S8). "
+        f"These 32 combinations span both scenarios (SSP2-4.5 and SSP5-8.5), both humidity gates (RH ≥ 85% and 75–95% ramp), and both crop domains across the full panel and three diagnostic subsets (excluding records 30 and 48, three illustrative aerial rusts, and aerial/floral SG proxies). "
         f"Under SSP5-8.5 (RH ≥ 85%), the 9-crop global mean covariance increases by +{h5_85['mean_covariance_change']:.5f} (across-GCM SD = {hag5_85['sd_pergcm_cov_change']:.5f}, range +{hag5_85['min_pergcm_cov_change']:.5f} to +{hag5_85['max_pergcm_cov_change']:.5f}), shifting from {h5_85['mean_covariance_hist']:.5f} to +{h5_85['mean_covariance_future']:.5f} ({int(hag5_85['n_gcms_future_positive'])}/8 GCMs positive; ramp +{h5_rmp['mean_covariance_future']:.5f}). "
-        f"Global-mean zero-crossing depends on scenario and perennial cacao inclusion (remaining slightly negative under SSP2-4.5 [{h2_85['mean_covariance_future']:.5f}] and annual 8-crop RH ≥ 85% [{h5_a8['mean_covariance_future']:.5f}]); for the three illustrative aerial rust IN curves under SSP5-8.5 (RH ≥ 85%), the ensemble mean rises from {h5_rust['mean_covariance_hist']:.5f} to +{h5_rust['mean_covariance_future']:.5f}, with all 8/8 GCMs positive in 2071–2100, including {int(hag5_rust['n_gcms_hist_negative'])}/8 crossing from negative historical means while BCC-CSM2-MR was already positive historically (+{bcc_rust_hist:.5f}). "
+        f"Global-mean zero-crossing depends on scenario and perennial cacao inclusion, remaining slightly negative under SSP2-4.5 ({h2_85['mean_covariance_future']:.5f}) and annual 8-crop RH ≥ 85% ({h5_a8['mean_covariance_future']:.5f}). "
+        f"For the three illustrative aerial rust IN curves under SSP5-8.5 (RH ≥ 85%), the ensemble mean rises from {h5_rust['mean_covariance_hist']:.5f} to +{h5_rust['mean_covariance_future']:.5f}: all 8/8 GCMs are positive in 2071–2100, with {int(hag5_rust['n_gcms_hist_negative'])}/8 crossing from negative historical means while BCC-CSM2-MR was already positive (+{bcc_rust_hist:.5f}). "
         f"Regionally, under SSP5-8.5 (RH ≥ 85%), the area-weighted eligible-curve covariance reversal fraction reaches {h5_85['covariance_sign_reversal_pct']:.1f}% ({h5_rmp['covariance_sign_reversal_pct']:.1f}% ramp; {h2_85['covariance_sign_reversal_pct']:.1f}% SSP2-4.5), led by rice (44.5%), cacao (26.1%), maize (17.6%), potato (16.6%), and sorghum (14.0%; Fig. 4d), while harvested area with ≥ 1 reversing eligible curve totals {h5_85['union_pct_area_any_cov_reversal']:.1f}% across crops (including cross-crop overlap, not unique physical land). "
         f"These shifts are consistent with warming pushing daytime temperatures above optima while warming humid nights, showing that moisture-gated models cannot rely on static daily temperature–humidity decoupling.",
         md_lines=md, first_indent=0.25,
     )
 
-    # Subsection 6
+    # Subsection 6 (STRICT 5a -> 5b -> 5c -> 5d panel callout order!)
     add_rich_h(doc, "Published case study: coffee leaf rust spore germination", level=2, md_lines=md)
     add_rich_p(
         doc,
-        f"Because coffee retained zero crop-linked curves in our Togashi R4 panel after excluding the unattributed 10/22/32.5 °C entry and assigning <i>C. fimbriata</i> to function-only status, we evaluated the published <i>Hemileia vastatrix</i> spore-germination curve of Bebber, Castillo & Gurr (2016) (<i>T</i><sub>min</sub> = 12.9 °C, <i>T</i><sub>opt</sub> = 21.4 °C, <i>T</i><sub>max</sub> = 30.9 °C) {c(['bebber2016', 'avelino2015'])} across three Colombian and four Central American coffee sites (1995–2024 hourly ERA5; Fig. 5 and Supplementary Methods). "
-        f"Mean temperatures were {col_raw_t:.2f} °C for the Colombia native-grid archive, {col_dem_t:.2f} °C for the Colombia 90 m DEM-adjusted archive, and {ca_raw_t:.2f} °C for Central America (schematic mean ± 0.5 DTR spans in Fig. 5a), sampling distinct portions of the germination curve where mean-temperature evaluation overestimates hourly period-mean response in every archive. "
+        f"Because coffee retained zero crop-linked curves in our curated Togashi panel—after excluding the unattributed 10/22/32.5 °C entry and assigning <i>C. fimbriata</i> to function-only status—we evaluated the published <i>Hemileia vastatrix</i> spore-germination curve of Bebber, Castillo & Gurr (2016) {c(['bebber2016', 'avelino2015'])}. "
+        f"Using its published cardinals (<i>T</i><sub>min</sub> = 12.9 °C, <i>T</i><sub>opt</sub> = 21.4 °C, <i>T</i><sub>max</sub> = 30.9 °C), we analyzed 1995–2024 hourly ERA5 temperatures across three Colombian and four Central American coffee sites (Fig. 5 and Supplementary Methods). "
+        f"Mean temperatures were {col_raw_t:.2f} °C for Colombia native grid, {col_dem_t:.2f} °C for Colombia 90 m DEM, and {ca_raw_t:.2f} °C for Central America (schematic mean ± 0.5 DTR spans in Fig. 5a), sampling portions of the germination curve where mean-temperature evaluation overestimates hourly response in every archive. "
         f"Monthly MAE reaches {col_raw['mae_month']:.4f} (Colombia native), {col_dem['mae_month']:.4f} (Colombia 90 m DEM), and {ca_raw['mae_month']:.4f} (Central America native), with daily 24-h MAE still {col_raw['mae_d24']:.4f}–{col_dem['mae_d24']:.4f} (Fig. 5b). "
-        f"GC3-M reduces monthly thermal error by {red_pct(col_raw['mae_month'], col_raw['mae_gc3m']):.1f}% to {red_pct(ca_raw['mae_month'], ca_raw['mae_gc3m']):.1f}% ({col_raw['mae_gc3m']:.4f}, {col_dem['mae_gc3m']:.4f}, and {ca_raw['mae_gc3m']:.4f}), closely tracking the 30-year native-grid hourly trajectories across both regions (Fig. 5d; annual series in Supplementary Data 1). "
+        f"GC3-M reduces monthly thermal error by {red_pct(col_raw['mae_month'], col_raw['mae_gc3m']):.1f}% to {red_pct(ca_raw['mae_month'], ca_raw['mae_gc3m']):.1f}% ({col_raw['mae_gc3m']:.4f}, {col_dem['mae_gc3m']:.4f}, and {ca_raw['mae_gc3m']:.4f}). "
         f"Under the RH ≥ 85% gate (Fig. 5c), daily-naive evaluation incurs {col_raw['hyg85_daily_naive_rel_err_pct']:.1f}% (Colombia native), {col_dem['hyg85_daily_naive_rel_err_pct']:.1f}% (Colombia DEM), and {ca_raw['hyg85_daily_naive_rel_err_pct']:.1f}% (Central America) relative error versus hourly coupled suitability, including {col_raw['hyg85_decoupled_rel_err_pct']:.1f}%, {col_dem['hyg85_decoupled_rel_err_pct']:.1f}%, and {ca_raw['hyg85_decoupled_rel_err_pct']:.1f}% from omitted diurnal covariance alone. "
-        f"Additional summaries for appressorium formation (11.0/11.5/32.1 °C), the legacy 10/22/32.5 °C audit bridge, and exploratory historical epidemic block-attribution tests (462 block and 108 paired tests, yielding mixed or null contrasts on the germination sub-model alone) are provided in Supplementary Table S7.",
+        f"Across the 30-year record, GC3-M closely tracks native-grid hourly germination trajectories in both regions (Fig. 5d; annual series in Supplementary Data 1). "
+        f"Additional summaries for appressorium formation (11.0/11.5/32.1 °C), the legacy 10/22/32.5 °C comparison, and exploratory historical epidemic block-attribution tests (462 block and 108 paired tests, yielding mixed or null contrasts on the germination sub-model alone) are provided in Supplementary Table S7.",
         md_lines=md, first_indent=0.25,
     )
 
@@ -885,14 +899,15 @@ def main() -> None:
     add_rich_p(
         doc,
         f"Our results bridge macroecological projections of crop-pathogen thermal suitability {c(['bebber2013', 'chaloner2021', 'singh2023'])} and biophysical critiques of nonlinear temporal averaging {c(['scherm1994', 'ruel1999', 'sinclair2016', 'denny2017', 'bernhardt2018'])}. "
-        f"Whereas Scherm & van Bruggen (1994) demonstrated the nonlinear-averaging principle conceptually in plant pathology {c(['scherm1994'])}, quantifying it across a multi-model CMIP6 ensemble shows that monthly aggregation error rivals inter-model spread ({ratio(m5_raw):.2f}×–{ratio(m2_raw):.2f}× raw SD; {ratio(m5_bc):.2f}×–{ratio(m2_bc):.2f}× after ERA5 bias correction, confirmed on identical common support) and reverses projected warming-trend signs most frequently in cool-temperate cereals such as wheat (13.0%) and barley (15.5%). "
-        f"Crucially, mean-temperature bias correction without sub-daily quadrature worsens the ratio of aggregation error to inter-model spread because it narrows inter-GCM spread while preserving—and in our global ensemble increasing—absolute monthly error (0.0386 to 0.0486 under SSP5-8.5).",
+        f"Whereas Scherm & van Bruggen (1994) demonstrated the nonlinear-averaging principle conceptually in plant pathology {c(['scherm1994'])}, our multi-model CMIP6 analysis shows that monthly aggregation error rivals inter-model spread ({ratio(m5_raw):.2f}×–{ratio(m2_raw):.2f}× raw SD; {ratio(m5_bc):.2f}×–{ratio(m2_bc):.2f}× after ERA5 bias correction on identical common support) and reverses warming-trend signs most frequently in wheat (13.0%) and barley (15.5%). "
+        f"Mean-temperature bias correction without sub-daily quadrature worsens the ratio of aggregation error to inter-model spread because it narrows inter-GCM spread while preserving—and in our global ensemble increasing—absolute monthly error (0.0386 to 0.0486 under SSP5-8.5).",
         md_lines=md, first_indent=0.25,
     )
     add_rich_p(
         doc,
-        f"Mean-preserving three-point Gauss–Chebyshev quadrature (GC3-M) offers a zero-parameter numerical remedy requiring daily <i>tasmin</i>, <i>tasmax</i>, and an independently computed daily mean <i>tas</i> (available in native CMIP6 daily output), reducing monthly thermal error by ~95% in both CMIP6 projections and 30-year hourly ERA5 benchmarks using just three evaluations per day. "
-        f"In downscaled products where daily <i>tas</i> is derived as the midpoint of <i>tasmin</i> and <i>tasmax</i> (for example, NEX-GDDP-CMIP6 {c(['thrasher2022'])}), GC3-M reduces algebraically to symmetric GC3, which still cuts monthly projection error by ~80% (78% in ERA5), while calibrated Parton–Logan waveforms remove ~86–87%.",
+        f"Mean-preserving three-point Gauss–Chebyshev quadrature (GC3-M) offers a zero-parameter numerical remedy requiring daily <i>tasmin</i>, <i>tasmax</i>, and an independently computed daily mean <i>tas</i> (available in native CMIP6 daily output). "
+        f"Using just three evaluations per day, it reduces monthly thermal error by ~95% in both CMIP6 projections and 30-year hourly ERA5 benchmarks. "
+        f"In downscaled products where daily <i>tas</i> is derived as the midpoint of <i>tasmin</i> and <i>tasmax</i>, such as NEX-GDDP-CMIP6 {c(['thrasher2022'])}, GC3-M reduces algebraically to symmetric GC3, which still cuts monthly projection error by ~80% (78% in ERA5), while calibrated Parton–Logan waveforms remove ~86–87%.",
         md_lines=md, first_indent=0.25,
     )
     add_rich_p(
@@ -906,7 +921,7 @@ def main() -> None:
     )
     add_rich_p(
         doc,
-        f"Despite these boundaries, temporal aggregation bias stands apart from other sources of projection uncertainty: unlike irreducible climate-model spread or unmeasured field heterogeneity, it is a purely numerical artifact that can be eliminated immediately with existing data. "
+        f"Despite these boundaries, temporal aggregation bias stands apart from other sources of projection uncertainty: unlike underlying climate-model spread or unmeasured field heterogeneity, it is a purely numerical artifact that can be eliminated immediately with existing data. "
         f"Adopting mean-preserving three-point diurnal quadrature as a standard numerical layer removes a model-spread-sized error across global croplands at negligible computational cost, sharpening global assessments of crop-pathogen thermal suitability and clarifying where genuine climate uncertainty—and coupled sub-daily moisture dynamics—must guide agricultural planning and disease surveillance.",
         md_lines=md, first_indent=0.25,
     )
@@ -965,21 +980,21 @@ def main() -> None:
     add_rich_h(doc, "Global CMIP6 experiment, humidity derivation, bias correction, and estimands", level=2, md_lines=md)
     add_rich_p(
         doc,
-        f"We used 3-hourly near-surface air temperature (<i>tas</i>) and specific humidity (<i>huss</i>), together with native daily <i>tas</i>, <i>tasmin</i>, and <i>tasmax</i>, from eight CMIP6 models representing five modeling centers (BCC-CSM2-MR, CanESM5, CNRM-CM6-1, CNRM-ESM2-1, EC-Earth3, EC-Earth3-Veg, MPI-ESM1-2-HR, MPI-ESM1-2-LR; exact member and grid identifiers in Supplementary Table S8) for 1985–2014 and 2071–2100 under SSP2-4.5 and SSP5-8.5 on the 1° CropGRIDS cropland grid (9,287 cells with > 100 ha 10-crop harvested area) {c(['tang2024_cropgrids'])}. "
-        f"Relative humidity was derived from 3-hourly <i>huss</i> and <i>tas</i> using each experiment's native Amon surface-pressure (<i>ps</i>) monthly climatology rather than directly archived 3-hourly <i>hurs</i>; in the three models providing 3-hourly <i>ps</i> (CNRM-CM6-1, CNRM-ESM2-1, CanESM5; 2000–2002, 8,760–8,768 matched steps), substituting 3-hourly <i>ps</i> changed RH by {ps_rh_lo:.2f}–{ps_rh_hi:.2f} percentage points (MAE), with {ps_gate_lo:.1f}–{ps_gate_hi:.1f}% agreement in the RH ≥ 85% gate and {ps_hyg_lo:.5f}–{ps_hyg_hi:.5f} mean absolute difference in coupled hygro-thermal suitability (Supplementary Table S8). "
+        f"We used 3-hourly near-surface air temperature (<i>tas</i>) and specific humidity (<i>huss</i>), together with native daily <i>tas</i>, <i>tasmin</i>, and <i>tasmax</i>, from eight CMIP6 models representing five modeling centers (BCC-CSM2-MR, CanESM5, CNRM-CM6-1, CNRM-ESM2-1, EC-Earth3, EC-Earth3-Veg, MPI-ESM1-2-HR, MPI-ESM1-2-LR; member and grid identifiers in Supplementary Table S2) for 1985–2014 and 2071–2100 under SSP2-4.5 and SSP5-8.5 on the 1° CropGRIDS cropland grid (9,287 cells with > 100 ha 10-crop harvested area) {c(['tang2024_cropgrids'])}. "
+        f"Relative humidity was derived from 3-hourly <i>huss</i> and <i>tas</i> using each experiment's native Amon surface-pressure (<i>ps</i>) monthly climatology rather than directly archived 3-hourly <i>hurs</i>; in the three models providing 3-hourly <i>ps</i> (CNRM-CM6-1, CNRM-ESM2-1, CanESM5; 2000–2002, 8,760–8,768 matched steps), substituting 3-hourly <i>ps</i> changed RH by {ps_rh_lo:.2f}–{ps_rh_hi:.2f} percentage points (MAE), with {ps_gate_lo:.1f}–{ps_gate_hi:.1f}% agreement in the RH ≥ 85% gate and {ps_hyg_lo:.5f}–{ps_hyg_hi:.5f} mean absolute difference in coupled hygro-thermal suitability (Supplementary Table S2). "
         f"Using native CMIP6 daily <i>tasmin</i>, <i>tasmax</i>, and <i>tas</i> means that UTC GC3-M evaluations reflect realistic model-timestep daily extrema rather than 3-hourly subsampled extrema; by contrast, local-solar estimators derive daily mean and extrema from the same eight 3-hourly samples that define their reference, so they are not independent of it; the UTC native-daily evaluation is the primary estimate. "
         f"Estimators were evaluated on 0.01 °C Beta lookup tables under UTC and longitude-rounded local solar days (≥ 20 valid days/month and ≥ 90% 30-year coverage). "
         f"ERA5 additive monthly-climatology bias correction shifted each model's 3-hourly temperatures by the cell-by-month 1985–2014 offset between ERA5 and that GCM while preserving sub-daily and projected change anomalies. "
         f"For each crop and cell, we first averaged the indicator of interest over eligible curves and then averaged these within-cell fractions using CropGRIDS harvested-area weights; accordingly, reported error-exceedance and sign-reversal percentages are harvested-area-weighted mean curve fractions (100 × Σ[area × within-cell mean indicator] / Σ[area with eligible curves]), not simple counts of pairs or unique physical land fractions. "
         f"The any-curve statistic marks whether at least one eligible curve meets the condition in a crop-cell; cross-crop totals include overlapping harvested areas. "
-        f"Numerical fidelity of the R4 post-hoc re-aggregation code was verified by an identity-51 regression test against the frozen baseline table: all 1,200 rows × 65 numeric metrics (78,000 values) matched with zero failures and zero infinite values (maximum correlation difference 2.44 × 10<sup>−15</sup>).",
+        f"Numerical fidelity of the post-hoc re-aggregation code was verified by an identity-51 regression test against the baseline table: all 1,200 rows × 65 numeric metrics (78,000 values) matched with zero failures and zero infinite values (maximum correlation difference 2.44 × 10<sup>−15</sup>).",
         md_lines=md,
     )
 
     add_rich_h(doc, "Hourly ERA5 discrete reference, hygro-thermal covariance, and empirical benchmarks", level=2, md_lines=md)
     add_rich_p(
         doc,
-        f"We streamed 30 complete years (1985–2014, 10,957 days) of WeatherBench2 conservatively regridded 1-hourly ERA5 2 m temperature across all 3,851 ERA5 land cells mapped to the 9,287 1° cropland cells {c(['hersbach2020'])}, evaluating all 47 retained R4 curves identically against the 24-point 1-hourly reference and 8-point 3-hourly subsets under UTC (phases 00, 01, 02 UTC plus 6-hourly 4-point) and integer-hour local solar days. "
+        f"We extracted 30 complete years (1985–2014, 10,957 days) of WeatherBench2 conservatively regridded 1-hourly ERA5 2 m temperature across all 3,851 ERA5 land cells mapped to the 9,287 1° cropland cells {c(['hersbach2020'])}, evaluating all 47 retained curves identically against the 24-point 1-hourly reference and 8-point 3-hourly subsets under UTC (phases 00, 01, 02 UTC plus 6-hourly 4-point) and integer-hour local solar days. "
         f"Both 24-point and 8-point evaluations were locked to one fixed 24-point active mask (24-h reference ≥ 0.01 intersected with joint finite support; 357,762 active pairs, 0 pair difference, 0.0 ha denominator difference across 936 cross-reference checks, and max absolute difference 0.0 across 5 UTC keys × 436,489 cell–curve values versus the frozen baseline ERA5 archive). "
         f"Hygro-thermal coupling used binary RH ≥ 85% and a linear 75–95% ramp <i>g</i>(RH) = clip((RH − 75)/20, 0, 1), decomposing daily coupled suitability E<sub>h</sub>[<i>r</i>(<i>T</i><sub>h</sub>) <i>g</i>(RH<sub>h</sub>)] into decoupled suitability E<sub>h</sub>[<i>r</i>(<i>T</i><sub>h</sub>)] E<sub>h</sub>[<i>g</i>(RH<sub>h</sub>)] plus within-day covariance Cov(<i>r</i>(<i>T</i>), <i>g</i>(RH)), with sign reversals evaluated where |Cov<sub>hist</sub>| ≥ 0.001 and |Cov<sub>fut</sub>| ≥ 0.001. "
         f"Detailed protocols for the 12-cluster/377-species held-out benchmark, nine GHCN-Hourly and six GHCN-Daily stations, 657 Kirk et al. ERA5 survey windows {c(['kirk2025_ele', 'kirk2024_borealis'])}, and 1995–2024 hourly ERA5 coffee leaf rust (<i>H. vastatrix</i>) evaluations {c(['bebber2016'])} are provided in Supplementary Methods.",
@@ -1028,7 +1043,7 @@ def main() -> None:
     add_rich_h(doc, "Data and code availability", level=1, md_lines=md)
     add_rich_p(
         doc,
-        f"All analysis scripts, figure and manuscript generation pipelines, R4 source-audit decision tables, verification gates, and annual benchmark series are publicly available at {GITHUB_URL} and permanently archived on Zenodo ({ZENODO_DOI}). The complete 51-record decision ledger, 474 matched Togashi cardinal-temperature records, annual coffee germination series (Fig. 5d), and exploratory test tables are also provided in Supplementary Data 1. Primary biological cardinal-temperature compilations are publicly available via Dryad (https://doi.org/10.5061/dryad.tqjq2bvw6; digitized Togashi ledger archived at Zenodo record 3897456), global crop harvested areas via CropGRIDS (https://doi.org/10.1038/s41597-024-03247-7), CMIP6 3-hourly and daily outputs via ESGF/AWS Open Data, hourly ERA5 temperatures via WeatherBench2/Copernicus C3S and Open-Meteo Archive, NOAA GHCN-Hourly/GHCN-Daily records via NCEI, and field disease surveys via Borealis (https://doi.org/10.5683/SP3/OS56WJ).",
+        f"All analysis scripts, figure and manuscript generation pipelines, source-audit decision tables, verification gates, and annual benchmark series are publicly available at {GITHUB_URL} and permanently archived on Zenodo (release v1.0.0; {ZENODO_DOI}). The complete 51-record decision table, 474 matched Togashi cardinal-temperature records, annual coffee germination series (Fig. 5d), and exploratory test tables are also provided in Supplementary Data 1. Primary biological cardinal-temperature compilations are publicly available via Dryad (https://doi.org/10.5061/dryad.tqjq2bvw6; digitized Togashi dataset archived at Zenodo record 3897456), global crop harvested areas via CropGRIDS (https://doi.org/10.1038/s41597-024-03247-7), CMIP6 3-hourly and daily outputs via ESGF/AWS Open Data, hourly ERA5 temperatures via WeatherBench2/Copernicus C3S and Open-Meteo Archive, NOAA GHCN-Hourly/GHCN-Daily records via NCEI, and field disease surveys via Borealis (https://doi.org/10.5683/SP3/OS56WJ).",
         md_lines=md,
     )
 
@@ -1053,7 +1068,7 @@ def main() -> None:
     add_landscape(doc)
     add_rich_p(
         doc,
-        "<b>Table 1.</b> Global CMIP6 temporal aggregation error across the R4 primary panel (9 crops, 43 crop-attributed historical functions [24 IN, 19 SG], 68 crop–function pairs; 8 GCMs, 5 modeling centers; 1985–2014 to 2071–2100). Ratio denotes projected ΔMAE divided by inter-GCM standard deviation (SD). Percentage columns report harvested-area-weighted mean curve fractions (active curves and strong-consensus curves with |Δ<i>r</i>| ≥ 0.01 and ≥ 75% model sign agreement; Methods). Local-solar estimators derive daily mean and extrema from the same eight 3-hourly samples that define their reference, so they are not independent of it; the UTC native-daily evaluation is the primary estimate.",
+        "<b>Table 1.</b> Global CMIP6 temporal aggregation error across the primary curated panel (9 crops, 43 crop-attributed functions: 24 IN and 19 SG, 68 crop–function pairs; 8 GCMs, 5 modeling centers; 1985–2014 to 2071–2100). Ratio denotes projected ΔMAE divided by inter-GCM standard deviation (SD). Percentage columns report harvested-area-weighted mean curve fractions (active curves and strong-consensus curves with |Δ<i>r</i>| ≥ 0.01 and ≥ 75% model sign agreement; Methods). Local-solar estimators derive daily mean and extrema from the same eight 3-hourly samples that define their reference, so they are not independent of it; the UTC native-daily evaluation is the primary estimate.",
         md_lines=md, size=10.0, space_after=4, line_spacing=1.2,
     )
     t1_hdr = ["Scenario & calibration", "Estimator", "Hist. MAE", "ΔMAE", "GCM SD", "ΔMAE / SD", "Active |Bias|>SD (%)", "Strong |Bias|>SD (%)", "Strong rev. (%)", "Red. vs month (%)"]
@@ -1104,34 +1119,38 @@ def main() -> None:
         (
             "Fig1_Global_Mechanism_and_Spatial_Bias.png",
             "Figure 1 | Curvature sign-reversal mechanism and global spatial structure of monthly thermal aggregation error.",
-            "<b>a,</b> Left-skewed Beta thermal performance curve illustrated for <i>Bipolaris sorokiniana</i> (9.0 / 29.0 / 34.8 °C; exact unrounded maximum 34.75 °C and inflection 23.25 °C), illustrating underestimation when trajectories remain strictly within the convex segment, overestimation when strictly within the concave segment, and the three mean-preserving Gauss–Chebyshev (GC3-M) quadrature nodes. "
-            "<b>b,</b> Historical (1985–2014) 8-GCM ensemble-mean monthly bias (3-hourly minus monthly) across the R4 primary 9-crop, 68-pair domain (9,287 1° cropland cells). "
+            "<b>a,</b> Left-skewed Beta thermal performance curve illustrated for <i>Bipolaris sorokiniana</i> (9.0 / 29.0 / 34.8 °C; unrounded maximum 34.75 °C and inflection 23.25 °C), illustrating underestimation when trajectories remain entirely within the convex segment, overestimation within the concave segment, and the three mean-preserving Gauss–Chebyshev (GC3-M) quadrature nodes. "
+            "<b>b,</b> Historical (1985–2014) 8-GCM ensemble-mean monthly bias (3-hourly minus monthly) across the primary 9-crop, 68-pair domain (9,287 1° cropland cells). "
             "<b>c,</b> Projected end-of-century (2071–2100 vs 1985–2014) absolute change error |Δ<i>r</i>(monthly) − Δ<i>r</i>(3-hourly)| under raw SSP5-8.5 (global harvested-area ΔMAE = 0.0386). "
             "<b>d,</b> Within-cell active-curve error-exceedance fraction where monthly projection error exceeds the 8-GCM standard deviation (harvested-area-weighted mean = 45.2%; 60.1% after ERA5 bias correction).",
+            "Four-panel figure showing the Beta thermal performance curve with GC3-M quadrature nodes and global 1-degree maps of historical monthly bias, projected SSP5-8.5 monthly error, and fraction of active curves exceeding 8-GCM standard deviation.",
         ),
         (
             "Fig2_Estimator_Hierarchy_BiasCorrection_Sensitivities.png",
-            "Figure 2 | Global estimator hierarchy, Raw vs bias-corrected audit, strict R4 strata, and per-crop errors.",
+            "Figure 2 | Global estimator hierarchy, raw vs bias-corrected comparison, separated source strata, and per-crop errors.",
             "<b>a,</b> Projected ΔMAE relative to inter-GCM standard deviation (SD) across seven temporal estimators under raw and ERA5-bias-corrected SSP5-8.5 and SSP2-4.5 (9 crops, 68 pairs; 1985–2014 to 2071–2100). "
-            "<b>b,</b> Split comparison of raw vs ERA5-bias-corrected monthly error showing common-mask ΔMAE/SD ratios (left; 359,292 identical active pairs) and harvested-area-weighted strong-curve percentage fractions (right; 299,458 common-strong pairs for SSP5-8.5), separating robust error-exceedance amplification from conditioning-dependent sign reversals (native vs common-strong masks). "
-            "<b>c,</b> R4 sensitivity suite and strictly separated IN organ/stage vs SG proxy strata under raw SSP5-8.5 (orange band shows 5-center leave-one-center-out range; 'All 47 curves (cropland-wt.)' weights all 47 retained functions by total 9-crop area without host attribution; 'Excl. 2 flagged curves' excludes <i>Ustilago hordei</i> and <i>Peronosclerospora philippinensis</i>). "
-            "<b>d,</b> Per-crop ΔMAE/SD for monthly, daily 24-h, and GC3-M estimators alongside monthly strong-curve sign-reversal fractions across all nine R4 crops.",
+            "<b>b,</b> Split comparison of raw vs ERA5-bias-corrected monthly error showing common-mask ΔMAE/SD ratios (left; 359,292 identical active pairs) and harvested-area-weighted strong-curve percentage fractions (right; 299,458 common-strong pairs for SSP5-8.5), separating error-exceedance amplification from conditioning-dependent sign reversals (native vs common-strong masks). "
+            "<b>c,</b> Sensitivity suite and separated IN organ/stage vs SG proxy strata under raw SSP5-8.5 (orange band shows 5-center leave-one-center-out range; 'All 47 curves (cropland-wt.)' weights all 47 retained functions by total 9-crop area without host attribution; 'Excl. 2 flagged curves' excludes <i>Ustilago hordei</i> and <i>Peronosclerospora philippinensis</i>). "
+            "<b>d,</b> Per-crop ΔMAE/SD for monthly, daily 24-h, and GC3-M estimators alongside monthly strong-curve sign-reversal fractions across all nine crops.",
+            "Four-panel figure showing global estimator error ratios relative to GCM standard deviation, common-mask raw versus ERA5 bias-corrected monthly errors, sensitivity strata, and per-crop errors with monthly sign-reversal percentages.",
         ),
         (
             "Fig3_ERA5_1h_DiscreteRef_and_Station_Audits.png",
             "Figure 3 | Hourly ERA5 discrete-reference benchmark and independent station and survey-window weather audits.",
-            "<b>a,</b> 30-year (1985–2014) period-mean MAE against the 24-point 1-hourly ERA5 discrete reference across UTC and local solar days (9 crops, 68 pairs), explicitly reporting all three 3-hourly UTC phases (00, 01, 02 UTC) alongside GC3-M. "
-            "<b>b,</b> Support-locked cross-reference audit comparing errors against the 24-point (1-h) reference vs the phase-0 8-point (3-h) subset on the identical fixed 24-point active mask (357,762 active pairs, 842.5 Mha). "
-            "<b>c,</b> Independent weather-based aggregation benchmarks across nine strict agricultural GHCN-Hourly stations (2019–2023 5-yr MAE and daily RMSE) and hourly ERA5 temperatures matched to 657 published disease-survey windows (Kirk et al.; measured against hourly-derived thermal suitability, not observed disease incidence; Parton–Logan was not computed for the survey-window benchmark). "
+            "<b>a,</b> 30-year (1985–2014) period-mean MAE against the 24-point 1-hourly ERA5 discrete reference across UTC and local solar days (9 crops, 68 pairs), reporting all three 3-hourly UTC phases (00, 01, 02 UTC) alongside GC3-M. "
+            "<b>b,</b> Support-locked cross-reference comparison contrasting errors against the 24-point (1-h) reference vs the phase-0 8-point (3-h) subset on the identical fixed 24-point active mask (357,762 active pairs, 842.5 Mha). "
+            "<b>c,</b> Independent weather-based aggregation benchmarks across nine high-completeness agricultural GHCN-Hourly stations (2019–2023 5-yr MAE and daily RMSE) and hourly ERA5 temperatures matched to 657 published disease-survey windows (Kirk et al.; measured against hourly-derived thermal suitability, not observed disease incidence; Parton–Logan was not computed for the survey-window benchmark). "
             "<b>d,</b> Continuous extreme-thermometer audit across six co-located GHCN-Daily/GHCN-Hourly stations, contrasting midnight-aligned stations (1.81× symmetric GC3 inflation, still −77.3% vs daily midpoint) with observation-day-shifted stations (3.17× inflation).",
+            "Four-panel benchmark figure showing 30-year 1-hourly ERA5 estimator errors, fixed-24-hour cross-reference errors, GHCN-Hourly station and 657 survey-window ERA5 errors, and six-station GHCN-Daily continuous thermometer audits.",
         ),
         (
             "Fig4_HygroThermal_Covariance_Global_Shifts.png",
             "Figure 4 | Unanimous positive shifts and regional sign reversals in diurnal thermal-response–humidity-gate covariance.",
             "<b>a,</b> Historical (1985–2014) ensemble-mean daily covariance Cov(<i>r</i>(<i>T</i>), <i>g</i>(RH ≥ 85%)) across the primary 9-crop, 68-pair domain. "
             "<b>b,</b> Projected covariance shift ΔCov under SSP5-8.5 (2071–2100 minus 1985–2014). "
-            "<b>c,</b> Paired historical (1985–2014, blue circles) to future (2071–2100, orange diamonds) ensemble means and individual 8-GCM values (faint markers) demonstrating unanimous 8/8 GCM covariance increases across evaluated scenarios, humidity gates, and R4 strata (for the 3 IN aerial rusts, all 8/8 GCMs are positive in 2071–2100, including 7/8 crossing from negative historical means while BCC-CSM2-MR was positive historically). "
+            "<b>c,</b> Paired historical (1985–2014, blue circles) to future (2071–2100, orange diamonds) ensemble means and individual 8-GCM values (faint markers) showing unanimous 8/8 GCM covariance increases across evaluated scenarios, humidity gates, and source strata (for the 3 IN aerial rusts, all 8/8 GCMs are positive in 2071–2100, including 7/8 crossing from negative historical means while BCC-CSM2-MR was positive historically). "
             "<b>d,</b> Per-crop area-weighted mean eligible-curve sign-reversal fractions and per-crop harvested area with ≥ 1 reversing eligible curve under SSP5-8.5 (RH ≥ 85%), with inset historical ERA5 spatial covariance validation.",
+            "Four-panel figure mapping historical diurnal thermal-humidity covariance, projected SSP5-8.5 covariance shifts, unanimous 8-of-8 GCM covariance increases across strata, and per-crop covariance sign-reversal fractions.",
         ),
         (
             "Fig5_Coffee_Rust_Bebber2016_Case_Study.png",
@@ -1140,17 +1159,19 @@ def main() -> None:
             "<b>b,</b> 30-year thermal aggregation MAE across the three regional archives showing 85.3–93.0% error reduction by GC3-M relative to monthly means. "
             "<b>c,</b> Hygro-thermal coupling error under the RH ≥ 85% gate separating pure decoupled covariance error (7.4–22.1%) from total daily-naive error (28.4–45.8%). "
             "<b>d,</b> 30-year (1995–2024) annual thermal germination index tracking on the primary native ERA5 grid for both Central America and Colombia (annual series archived in Supplementary Data 1).",
+            "Four-panel coffee leaf rust case study showing the Bebber 2016 Hemileia vastatrix germination curve with regional diurnal temperature spans, 30-year thermal MAE by estimator, hygro-thermal coupling error decomposition, and 1995–2024 annual germination trajectories.",
         ),
     ]
 
-    for idx_f, (fname, ftitle, leg_rich) in enumerate(fig_specs, start=1):
+    for idx_f, (fname, ftitle, leg_rich, alt_text) in enumerate(fig_specs, start=1):
         if idx_f > 1:
             doc.add_page_break()
         p_img = doc.add_paragraph()
         p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_img.paragraph_format.space_before = Pt(2)
         p_img.paragraph_format.space_after = Pt(6)
-        p_img.add_run().add_picture(str(FIG_DIR / fname), width=Inches(7.05))
+        inline = p_img.add_run().add_picture(str(FIG_DIR / fname), width=Inches(7.05))
+        inline._inline.docPr.set("descr", alt_text)
         add_rich_p(doc, ftitle, md_lines=md, size=10.5, bold=True, space_after=2, line_spacing=1.25)
         add_rich_p(doc, leg_rich, md_lines=md, size=10.0, space_after=4, line_spacing=1.25)
 
@@ -1171,10 +1192,10 @@ def main() -> None:
     add_rich_p(si, "Ezekiel Ahn, Insuck Baek, Moon S. Kim, Seunghyun Lim, Sunchung Park, Lyndel W. Meinhardt, and Clint Magill", size=10.5, space_after=8, line_spacing=1.25)
 
     # Supplementary Note 1 (with decisive modern taxonomic citations!)
-    add_rich_h(si, "Supplementary Note 1. Source-provenance audit of the 51 legacy Togashi records (R4 panel)", level=1)
+    add_rich_h(si, "Supplementary Note 1. Source-provenance audit of the 51 legacy Togashi records", level=1)
     add_rich_p(
         si,
-        "All 51 legacy Togashi/Chaloner pathogen entries matched to the 10-crop CropGRIDS domain were audited against the digitized Togashi cardinal-temperature ledger (474 matched entries across records 0–49 from Bebber, Chaloner & Gurr 2020 [Dryad https://doi.org/10.5061/dryad.tqjq2bvw6; digitized CSV archived at Zenodo record 3897456, SHA-256 d95764abc106fce843e6172534b9f8ce8892a691542a543a08ff3c63c8cf9afa]) and targeted primary studies and modern taxonomic treatments for contested assignments without mutating original source indices (0–50), species keys, or cardinal temperatures (Supplementary Table S1 and Supplementary Data 1). "
+        "All 51 historical Togashi/Chaloner pathogen entries matched to the 10-crop CropGRIDS domain were verified against the digitized Togashi cardinal-temperature records (474 matched entries across records 0–49 from Bebber, Chaloner & Gurr 2020 [Dryad https://doi.org/10.5061/dryad.tqjq2bvw6; digitized CSV archived at Zenodo record 3897456, SHA-256 d95764abc106fce843e6172534b9f8ce8892a691542a543a08ff3c63c8cf9afa]) and targeted primary studies and modern taxonomic treatments for contested assignments without mutating original source indices (0–50), species keys, or cardinal temperatures (Supplementary Table S1 and Supplementary Data 1). "
         "Four entries were excluded from quantitative analysis: record 29 (<i>Ustilago tritici</i>; 29 of 32 legacy rows represent <i>Tilletia tritici</i> common bunt and 3 represent <i>Ustilago hordei</i>; Hambleton, Carey & Redhead 2025, https://doi.org/10.1002/tax.13331), record 40 (<i>Erysiphe polygoni</i>; pea and cumin conidia records not transferable to canola), record 49 (<i>Phomopsis phaseoli</i>; all rows traced to sweet potato <i>Diaporthe batatas</i>), and record 50 (unattributed 10.0/22.0/32.5 °C <i>Hemileia vastatrix</i> entry absent from the Togashi compilation). "
         "Four legacy species-complex or non-crop-source entries were retained exclusively in the 47-curve cropland-weighted benchmark (zero crop-disease harvested-area weighting): record 0 (<i>Rhizoctonia solani</i>), record 23 (<i>Ceratocystis fimbriata</i>; all 12 IN rows represent sweet potato black rot in soil, distinct from cacao/coffee <i>Ceratocystis</i> lineages; Engelbrecht & Harrington 2005, Mycologia 97:57–69), record 36 (<i>Fusarium fujikuroi</i>), and record 38 (<i>Colletotrichum gloeosporioides</i>). "
         "Record 22 (<i>Sclerospora graminicola</i>) was reclassified to the IN soil/seedling stratum based on Hiura (1935, J. Fac. Agric. Hokkaido Imp. Univ. 36:121–283). "
@@ -1221,13 +1242,13 @@ def main() -> None:
     )
 
     # -----------------------------------------------------------------------
-    # Supplementary Tables S1-S8 (Landscape, clean >= 8.2 pt typography, zero orphan splits!)
+    # Supplementary Tables S1-S8 (strictly ordered by first main-text callout!)
     # -----------------------------------------------------------------------
     add_landscape(si)
 
-    # Table S1: Complete 51-Record R4 Provenance Table (8.2 pt!)
-    add_rich_h(si, "Supplementary Table S1. Complete 51-record R4 source-provenance audit and disposition table", level=1)
-    s1_hdr = ["No.", "Species / display name", "Stage", "Cardinals (°C)", "R4 source group", "R4 disposition", "Retained crops", "Audit flag"]
+    # Table S1: Complete 51-Record Source-Provenance Table (8.2 pt!)
+    add_rich_h(si, "Supplementary Table S1. Complete 51-record source-provenance audit and disposition table", level=1)
+    s1_hdr = ["No.", "Species / display name", "Stage", "Cardinals (°C)", "Source group", "Disposition", "Retained crops", "Audit flag"]
     s1_rows = []
     for _, r in r4_dec.sort_values("source_species_index").iterrows():
         idx_i = int(r["source_species_index"])
@@ -1255,50 +1276,54 @@ def main() -> None:
         s1_rows.append([str(idx_i), sp_rich, proc, cards, pg, disp, crops_str, flag])
     add_three_line_table(si, s1_hdr, s1_rows, [0.36, 2.40, 0.44, 1.15, 1.58, 1.32, 1.25, 1.20], font_pt=8.2, left_cols=(1, 2, 4, 5, 6, 7))
 
-    # Table S2: ERA5 1-Hourly Discrete Reference (moved from Main Table 2!)
+    # Table S2: CMIP6 8-GCM Manifest & 3-Hourly Pressure Benchmark
     si.add_page_break()
-    add_rich_h(si, "Supplementary Table S2. 30-year (1985–2014) hourly ERA5 discrete-reference benchmark on locked fixed 24-point mask", level=1)
-    add_rich_p(si, "Evaluated across the R4 primary 9-crop, 68-pair panel under one fixed 24-point active mask (357,762 identical active crop–cell–function pairs; 842,512,009.9 ha weight across both 24-point and 8-point references). All values measure 30-year climatological period-mean spatial error on discrete 1-h daily extrema.", size=9.6, space_after=4, line_spacing=1.2)
-    s2_hdr = ["Day convention", "Reference", "Estimator", "MAE", "Signed bias", "RMSE", "Red. vs monthly (%)", "Active pairs"]
+    add_rich_h(si, "Supplementary Table S2. CMIP6 8-GCM ensemble manifest, historical ERA5 offsets, and 3-hourly vs monthly surface-pressure RH audit", level=1)
+    add_rich_p(si, "All models supplied 3-hourly <i>tas</i> and <i>huss</i>, native daily <i>tas</i>, <i>tasmin</i>, and <i>tasmax</i>, native <i>fx/sftlf</i> land masks, and per-experiment Amon <i>ps</i> monthly climatologies for 1985–2014 and 2071–2100 (SSP2-4.5 and SSP5-8.5) via AWS CMIP6 Open Data Zarr archives. Three models also archived 3-hourly historical <i>ps</i> (2000–2002 benchmark).", size=9.3, space_after=4, line_spacing=1.18)
+    s2_hdr = ["Model", "Member", "Grid", "Center", "Calendar", "Land cells", "Hist. vs ERA5 (°C)", "3-h vs Amon <i>ps</i> RH MAE (pp)", "RH ≥ 85% agree (%)", "Coupled diff."]
+    man_by_id = {m["source_id"]: m for m in d["gcm_manifest"]}
     s2_rows = []
-    for dc_lbl, df_sub, est_list in [
-        ("Local solar day", e5_l24, [("Monthly mean", "month_loc"), ("Daily midpoint", "dmid_loc"), ("Daily 24-h mean", "d24_loc"), ("GC3 (symmetric)", "gc3_loc"), ("Parton–Logan (48-pt)", "pl48_loc"), ("3-h subset (00h)", "8pt_p0_loc"), ("GC3-M", "gc3m_loc")]),
-        ("UTC day", e5_u24, [("Monthly mean", "month_utc"), ("Daily 24-h mean", "d24_utc"), ("6-h subset (4-pt)", "4pt_6h_utc"), ("3-h subset (01 UTC)", "8pt_p1_utc"), ("3-h subset (00 UTC)", "8pt_p0_utc"), ("GC3-M", "gc3m_utc"), ("3-h subset (02 UTC)", "8pt_p2_utc")]),
-        ("Local solar day", e5_l8, [("Monthly mean (vs 8-pt)", "month_loc"), ("GC3-M (vs 8-pt)", "gc3m_loc")]),
-    ]:
-        ref_lbl = "8-pt (3-h) subset" if df_sub is e5_l8 else "24-pt (1-h) ref."
-        for elbl, ek in est_list:
-            r = df_sub.loc[ek]
-            s2_rows.append([dc_lbl, ref_lbl, elbl, f"{r['aw_mae']:.5f}", f"{r['aw_signed_bias']:+.5f}", f"{r['aw_rmse']:.5f}", f"{r['pct_mae_reduction_vs_month']:.2f}", f"{int(r['n_active_cell_sp_pairs']):,}"])
-    add_three_line_table(si, s2_hdr, s2_rows, [1.25, 1.25, 1.75, 0.85, 0.95, 0.85, 1.30, 1.05], font_pt=9.2, left_cols=(0, 1, 2))
+    for ts in d["task_statuses"]:
+        sid = ts["source_id"]
+        m = man_by_id[sid]
+        cal_fam = ts["period_diagnostics"]["hist"]["calendar_family"]
+        bc_d = ts["era5_bias_correction_diagnostics"]
+        ps_b = ts.get("ps_3hr_vs_amon_benchmark")
+        s2_rows.append([
+            sid, ts["member_id"], m["grid_label"], ts["modeling_center"], cal_fam.replace("_", " "),
+            f"{int(ts['land_mask_diagnostics']['n_unique_matched_land_cells']):,}",
+            f"{bc_d['mean_gcm_minus_era5_c']:+.2f} (MAE {bc_d['mae_gcm_vs_era5_c']:.2f})",
+            f"{ps_b['rh_mae_pct_3hrps_vs_amonps']:.3f}" if ps_b else "—",
+            f"{ps_b['rh85_gate_agreement_pct']:.2f}" if ps_b else "—",
+            f"{ps_b['hygro_coupled_85_mean_abs_diff']:.5f}" if ps_b else "—",
+        ])
+    add_three_line_table(si, s2_hdr, s2_rows, [1.20, 0.78, 0.42, 0.96, 1.06, 0.72, 1.48, 1.15, 0.96, 0.92], font_pt=8.4, left_cols=(0, 1, 2, 3, 4))
 
-    # Table S3: Hygro-Thermal Covariance (moved from Main Table 3!)
+    # Table S3: Common-Mask Raw vs ERA5-BC Comparison
     si.add_page_break()
-    add_rich_h(si, "Supplementary Table S3. Diurnal thermal-response–humidity-gate covariance Cov(<i>r</i>(<i>T</i>), <i>g</i>(RH)) and per-GCM agreement (1985–2014 to 2071–2100)", level=1)
-    add_rich_p(si, "Summary across key scopes, scenarios, humidity gates, and R4 strata with model-level diagnostics (32 evaluated combinations across 4 strata × 2 domains × 2 SSPs × 2 gates; all 32 show 8/8 GCMs with ΔCov > 0). 'Curve rev. (%)' is the harvested-area-weighted mean eligible-curve reversal fraction; 'Area ≥1 rev. (%)' sums per-crop harvested areas with ≥ 1 reversing eligible curve and includes cross-crop overlap. Note: for IN illustrative aerial rusts (SSP5-8.5 / RH ≥ 85%), all 8/8 GCMs are positive in 2071–2100, including 7/8 crossing from negative historical means while BCC-CSM2-MR was already positive historically (+0.00135).", size=9.4, space_after=4, line_spacing=1.18)
-    s3_hdr = ["Scope & stratum", "Scenario / gate", "Hist. Cov", "Future Cov", "ΔCov (mean ± SD)", "GCMs ΔCov>0", "GCMs Fut>0", "Curve rev. (%)", "Area ≥1 rev. (%)"]
-    s3_specs = [
-        ("Primary 9 crops (68 pairs)", "SSP5-8.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp585", "hygro_85", "all_curated_crop_attributed"),
-        ("Primary 9 crops (68 pairs)", "SSP5-8.5 / ramp", "primary_9crops_68pairs", "ssp585", "hygro_ramp", "all_curated_crop_attributed"),
-        ("Primary 9 crops (68 pairs)", "SSP2-4.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp245", "hygro_85", "all_curated_crop_attributed"),
-        ("Annual 8 crops (66 pairs)", "SSP5-8.5 / RH ≥ 85%", "annual_8crops_66pairs", "ssp585", "hygro_85", "all_curated_crop_attributed"),
-        ("Annual 8 crops (66 pairs)", "SSP5-8.5 / ramp", "annual_8crops_66pairs", "ssp585", "hygro_ramp", "all_curated_crop_attributed"),
-        ("Excl. <i>U. hordei</i> & <i>P. philippinensis</i> (66)", "SSP5-8.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp585", "hygro_85", "sens_exclude_idx30_and_48"),
-        ("IN: illustrative aerial rusts (3)", "SSP5-8.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp585", "hygro_85", "IN_aerial_example_3rusts"),
-        ("SG: aerial + floral proxy (13)", "SSP5-8.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp585", "hygro_85", "SG_aerial_floral_disease_proxy"),
-    ]
+    add_rich_h(si, "Supplementary Table S3. Matched common-mask Raw vs ERA5-BC comparison (primary 9 crops, monthly & GC3-M)", level=1)
+    add_rich_p(si, "Common active pairs intersect saved finite active masks across Raw and ERA5-BC; |Bias|>SD and sign-reversal columns are evaluated on the joint common-strong intersection (common strong N reported explicitly).", size=9.3, space_after=3, line_spacing=1.15)
+    rb_sub = df_rb[(df_rb["crop_scope"] == "primary_9crops_68pairs") & (df_rb["estimator_family"].isin(["month", "gc3m"])) & (df_rb["stratum"].isin(["all_curated", "sens_exclude_idx30_and_48", "IN_only", "SG_only", "IN_aerial_example_3rusts"]))]
+    s3_hdr = ["Scenario", "Source stratum", "Estimator", "Common act.", "Common str.", "Raw Δ/SD", "BC Δ/SD", "Raw str. |B|>SD%", "BC str. |B|>SD%", "Raw str. rev%", "BC str. rev%"]
     s3_rows = []
-    for slbl, g_lbl, sc, ssp, est, st in s3_specs:
-        hr = df_hyg[(df_hyg["crop_scope"] == sc) & (df_hyg["ssp"] == ssp) & (df_hyg["estimator"] == est) & (df_hyg["panel_stratum"] == st)].iloc[0]
-        ar = df_hag[(df_hag["crop_scope"] == sc) & (df_hag["ssp"] == ssp) & (df_hag["estimator"] == est) & (df_hag["panel_stratum"] == st)].iloc[0]
-        s3_rows.append([slbl, g_lbl, f"{hr['mean_covariance_hist']:+.5f}", f"{hr['mean_covariance_future']:+.5f}", f"{hr['mean_covariance_change']:+.5f} ± {ar['sd_pergcm_cov_change']:.5f}", f"{int(ar['n_gcms_positive_shift'])}/8", f"{int(ar['n_gcms_future_positive'])}/8", f"{hr['covariance_sign_reversal_pct']:.2f}", f"{hr['union_pct_area_any_cov_reversal']:.2f}"])
-    add_three_line_table(si, s3_hdr, s3_rows, [2.05, 1.25, 0.80, 0.80, 1.44, 0.76, 0.76, 0.86, 0.96], font_pt=9.0, left_cols=(0, 1))
+    for _, r in rb_sub.iterrows():
+        s3_rows.append([
+            SSP_LABELS.get(str(r["ssp"]), str(r["ssp"]).upper()),
+            STRATUM_LABELS.get(str(r["stratum"]), str(r["stratum"]).replace("_", " ")),
+            ESTIMATOR_LABELS.get(str(r["estimator_family"]), str(r["estimator_family"])),
+            f"{int(r['n_active_common']):,}",
+            f"{int(r['n_strong_common']):,}",
+            f"{r['raw_delta_mae_over_gcm_sd']:.3f}×", f"{r['bc_delta_mae_over_gcm_sd']:.3f}×",
+            f"{r['raw_aw_bias_gt_gcmsd_strong_pct']:.1f}", f"{r['bc_aw_bias_gt_gcmsd_strong_pct']:.1f}",
+            f"{r['raw_aw_sign_rev_strong_pct']:.2f}", f"{r['bc_aw_sign_rev_strong_pct']:.2f}",
+        ])
+    add_three_line_table(si, s3_hdr, s3_rows, [0.68, 2.25, 0.84, 0.78, 0.78, 0.68, 0.68, 0.80, 0.80, 0.70, 0.70], font_pt=8.2, left_cols=(0, 1, 2))
 
-    # Table S4: Complete 17-Stratum R4 Matrix (fits cleanly on 1 single landscape page!)
+    # Table S4: Complete 17-Stratum Matrix (fits cleanly on 1 single landscape page!)
     si.add_page_break()
-    add_rich_h(si, "Supplementary Table S4. Complete R4 source-stratum and sensitivity matrix (SSP5-8.5 raw, primary 9 crops, 1985–2014 to 2071–2100)", level=1)
+    add_rich_h(si, "Supplementary Table S4. Complete source-stratum and sensitivity matrix (SSP5-8.5 raw, primary 9 crops, 1985–2014 to 2071–2100)", level=1)
     st_sub = df_g[(df_g["crop_scope"] == "primary_9crops") & (df_g["ssp"] == "ssp585") & (df_g["cal_mode"] == "raw_gcm")]
-    s4_hdr = ["R4 stratum / sensitivity", "Month ΔMAE", "Month/SD", "D24 ΔMAE", "D24/SD", "GC3-M ΔMAE", "GC3-M/SD", "Month rev (%)", "GC3-M rev (%)"]
+    s4_hdr = ["Stratum / sensitivity", "Month ΔMAE", "Month/SD", "D24 ΔMAE", "D24/SD", "GC3-M ΔMAE", "GC3-M/SD", "Month rev (%)", "GC3-M rev (%)"]
     ordered_strata = [
         "IN_only", "SG_only", "IN_aerial_example_3rusts", "IN_mixed_or_unresolved_source", "IN_mixed_organ_or_stage", "IN_soil_or_seedling",
         "SG_aerial_disease_proxy", "SG_aerial_plus_opportunistic_proxy", "SG_floral_disease_proxy", "SG_aerial_floral_disease_proxy",
@@ -1315,37 +1340,34 @@ def main() -> None:
         s4_rows.append([STRATUM_LABELS.get(st_k, st_k.replace("_", " ")), f"{rm['aw_ens_delta_mae']:.4f}", f"{ratio(rm):.3f}×", f"{rd['aw_ens_delta_mae']:.4f}", f"{ratio(rd):.3f}×", f"{rg['aw_ens_delta_mae']:.4f}", f"{ratio(rg):.3f}×", f"{rm['aw_sign_rev_strong_pct']:.2f}", f"{rg['aw_sign_rev_strong_pct']:.4f}"])
     add_three_line_table(si, s4_hdr, s4_rows, [3.10, 0.80, 0.72, 0.80, 0.72, 0.86, 0.76, 0.94, 0.96], font_pt=7.9, left_cols=(0,))
 
-    # Table S5: Common-Mask Raw vs ERA5-BC WITH explicit common-strong N & headers!
+    # Table S5: 5-Center Equal Weight & LOCO
     si.add_page_break()
-    add_rich_h(si, "Supplementary Table S5. Matched common-mask Raw vs ERA5-BC comparison (primary 9 crops, monthly & GC3-M)", level=1)
-    add_rich_p(si, "Common active pairs intersect saved finite active masks across Raw and ERA5-BC; |Bias|>SD and sign-reversal columns are evaluated on the joint common-strong intersection (common strong N reported explicitly).", size=9.3, space_after=3, line_spacing=1.15)
-    rb_sub = df_rb[(df_rb["crop_scope"] == "primary_9crops_68pairs") & (df_rb["estimator_family"].isin(["month", "gc3m"])) & (df_rb["stratum"].isin(["all_curated", "sens_exclude_idx30_and_48", "IN_only", "SG_only", "IN_aerial_example_3rusts"]))]
-    s5_hdr = ["Scenario", "R4 stratum", "Estimator", "Common act.", "Common str.", "Raw Δ/SD", "BC Δ/SD", "Raw str. |B|>SD%", "BC str. |B|>SD%", "Raw str. rev%", "BC str. rev%"]
-    s5_rows = []
-    for _, r in rb_sub.iterrows():
-        s5_rows.append([
-            SSP_LABELS.get(str(r["ssp"]), str(r["ssp"]).upper()),
-            STRATUM_LABELS.get(str(r["stratum"]), str(r["stratum"]).replace("_", " ")),
-            ESTIMATOR_LABELS.get(str(r["estimator_family"]), str(r["estimator_family"])),
-            f"{int(r['n_active_common']):,}",
-            f"{int(r['n_strong_common']):,}",
-            f"{r['raw_delta_mae_over_gcm_sd']:.3f}×", f"{r['bc_delta_mae_over_gcm_sd']:.3f}×",
-            f"{r['raw_aw_bias_gt_gcmsd_strong_pct']:.1f}", f"{r['bc_aw_bias_gt_gcmsd_strong_pct']:.1f}",
-            f"{r['raw_aw_sign_rev_strong_pct']:.2f}", f"{r['bc_aw_sign_rev_strong_pct']:.2f}",
-        ])
-    add_three_line_table(si, s5_hdr, s5_rows, [0.68, 2.25, 0.84, 0.78, 0.78, 0.68, 0.68, 0.80, 0.80, 0.70, 0.70], font_pt=8.2, left_cols=(0, 1, 2))
-
-    # Table S6: 5-Center Equal Weight & LOCO
-    si.add_page_break()
-    add_rich_h(si, "Supplementary Table S6. Five-modeling-center equal weighting and leave-one-center-out (LOCO) audit (SSP5-8.5 raw)", level=1)
+    add_rich_h(si, "Supplementary Table S5. Five-modeling-center equal weighting and leave-one-center-out (LOCO) audit (SSP5-8.5 raw)", level=1)
     sc_sub = df_sens[(df_sens["crop_scope"] == "primary_9crops_68pairs") & (df_sens["ssp"] == "ssp585") & (df_sens["cal_mode"] == "raw_gcm") & (df_sens["stratum"] == "all_curated") & (df_sens["estimator"].isin(["month", "gc3m_gcm"])) & (df_sens["sens_type"].str.startswith(("equal_center", "LOCO_")))]
-    s6_hdr = ["Sensitivity configuration", "Estimator", "ΔMAE", "Center SD", "ΔMAE / SD", "Strong rev. (%)"]
-    s6_rows = []
+    s5_hdr = ["Sensitivity configuration", "Estimator", "ΔMAE", "Center SD", "ΔMAE / SD", "Strong rev. (%)"]
+    s5_rows = []
     for _, r in sc_sub.iterrows():
-        s6_rows.append([format_sens_label(str(r["sens_type"])), ESTIMATOR_LABELS.get(str(r["estimator"]), str(r["estimator"])), f"{r['aw_ens_delta_mae']:.4f}", f"{r['aw_mean_gcm_sd']:.4f}", f"{ratio(r):.3f}×", f"{r['aw_sign_rev_strong_pct']:.3f}"])
-    add_three_line_table(si, s6_hdr, s6_rows, [3.15, 1.35, 1.15, 1.15, 1.25, 1.55], font_pt=9.2, left_cols=(0, 1))
+        s5_rows.append([format_sens_label(str(r["sens_type"])), ESTIMATOR_LABELS.get(str(r["estimator"]), str(r["estimator"])), f"{r['aw_ens_delta_mae']:.4f}", f"{r['aw_mean_gcm_sd']:.4f}", f"{ratio(r):.3f}×", f"{r['aw_sign_rev_strong_pct']:.3f}"])
+    add_three_line_table(si, s5_hdr, s5_rows, [3.15, 1.35, 1.15, 1.15, 1.25, 1.55], font_pt=9.2, left_cols=(0, 1))
 
-    # Table S7: Coffee Leaf Rust Exploratory Sensitivity (with AR1 + 462/108 disclosure) + Kirk Null Audit
+    # Table S6: ERA5 1-Hourly Discrete Reference
+    si.add_page_break()
+    add_rich_h(si, "Supplementary Table S6. 30-year (1985–2014) hourly ERA5 discrete-reference benchmark on locked fixed 24-point mask", level=1)
+    add_rich_p(si, "Evaluated across the primary 9-crop, 68-pair panel under one fixed 24-point active mask (357,762 identical active crop–cell–function pairs; 842,512,009.9 ha weight across both 24-point and 8-point references). All values measure 30-year climatological period-mean spatial error on discrete 1-h daily extrema.", size=9.6, space_after=4, line_spacing=1.2)
+    s6_hdr = ["Day convention", "Reference", "Estimator", "MAE", "Signed bias", "RMSE", "Red. vs monthly (%)", "Active pairs"]
+    s6_rows = []
+    for dc_lbl, df_sub, est_list in [
+        ("Local solar day", e5_l24, [("Monthly mean", "month_loc"), ("Daily midpoint", "dmid_loc"), ("Daily 24-h mean", "d24_loc"), ("GC3 (symmetric)", "gc3_loc"), ("Parton–Logan (48-pt)", "pl48_loc"), ("3-h subset (00h)", "8pt_p0_loc"), ("GC3-M", "gc3m_loc")]),
+        ("UTC day", e5_u24, [("Monthly mean", "month_utc"), ("Daily 24-h mean", "d24_utc"), ("6-h subset (4-pt)", "4pt_6h_utc"), ("3-h subset (01 UTC)", "8pt_p1_utc"), ("3-h subset (00 UTC)", "8pt_p0_utc"), ("GC3-M", "gc3m_utc"), ("3-h subset (02 UTC)", "8pt_p2_utc")]),
+        ("Local solar day", e5_l8, [("Monthly mean (vs 8-pt)", "month_loc"), ("GC3-M (vs 8-pt)", "gc3m_loc")]),
+    ]:
+        ref_lbl = "8-pt (3-h) subset" if df_sub is e5_l8 else "24-pt (1-h) ref."
+        for elbl, ek in est_list:
+            r = df_sub.loc[ek]
+            s6_rows.append([dc_lbl, ref_lbl, elbl, f"{r['aw_mae']:.5f}", f"{r['aw_signed_bias']:+.5f}", f"{r['aw_rmse']:.5f}", f"{r['pct_mae_reduction_vs_month']:.2f}", f"{int(r['n_active_cell_sp_pairs']):,}"])
+    add_three_line_table(si, s6_hdr, s6_rows, [1.25, 1.25, 1.75, 0.85, 0.95, 0.85, 1.30, 1.05], font_pt=9.2, left_cols=(0, 1, 2))
+
+    # Table S7: Coffee Leaf Rust Exploratory Sensitivity + Kirk Null Audit
     si.add_page_break()
     add_rich_h(si, "Supplementary Table S7. Coffee leaf rust (<i>Hemileia vastatrix</i>) exploratory sensitivity summary and Kirk et al. clustered incidence audit", level=1)
     add_rich_p(
@@ -1366,28 +1388,27 @@ def main() -> None:
         ])
     add_three_line_table(si, s7_hdr, s7_rows, [1.95, 1.90, 1.00, 0.74, 0.74, 0.80, 1.52, 1.00], font_pt=8.4, left_cols=(0, 1))
 
-    # Table S8: CMIP6 8-GCM Manifest & 3-Hourly Pressure Benchmark
+    # Table S8: Hygro-Thermal Covariance
     si.add_page_break()
-    add_rich_h(si, "Supplementary Table S8. CMIP6 8-GCM ensemble manifest, historical ERA5 offsets, and 3-hourly vs monthly surface-pressure RH audit", level=1)
-    add_rich_p(si, "All models supplied 3-hourly <i>tas</i> and <i>huss</i>, native daily <i>tas</i>, <i>tasmin</i>, and <i>tasmax</i>, native <i>fx/sftlf</i> land masks, and per-experiment Amon <i>ps</i> monthly climatologies for 1985–2014 and 2071–2100 (SSP2-4.5 and SSP5-8.5) via AWS CMIP6 Open Data Zarr archives. Three models also archived 3-hourly historical <i>ps</i> (2000–2002 benchmark).", size=9.3, space_after=4, line_spacing=1.18)
-    s8_hdr = ["Model", "Member", "Grid", "Center", "Calendar", "Land cells", "Hist. vs ERA5 (°C)", "3-h vs Amon <i>ps</i> RH MAE (pp)", "RH ≥ 85% agree (%)", "Coupled diff."]
-    man_by_id = {m["source_id"]: m for m in d["gcm_manifest"]}
+    add_rich_h(si, "Supplementary Table S8. Diurnal thermal-response–humidity-gate covariance Cov(<i>r</i>(<i>T</i>), <i>g</i>(RH)) and per-GCM agreement (1985–2014 to 2071–2100)", level=1)
+    add_rich_p(si, "Summary across key scopes, scenarios, humidity gates, and source strata with model-level diagnostics (32 evaluated combinations across 4 strata × 2 domains × 2 SSPs × 2 gates; all 32 show 8/8 GCMs with ΔCov > 0). 'Curve rev. (%)' is the harvested-area-weighted mean eligible-curve reversal fraction; 'Area ≥1 rev. (%)' sums per-crop harvested areas with ≥ 1 reversing eligible curve and includes cross-crop overlap. Note: for IN illustrative aerial rusts (SSP5-8.5 / RH ≥ 85%), all 8/8 GCMs are positive in 2071–2100, including 7/8 crossing from negative historical means while BCC-CSM2-MR was already positive historically (+0.00135).", size=9.4, space_after=4, line_spacing=1.18)
+    s8_hdr = ["Scope & stratum", "Scenario / gate", "Hist. Cov", "Future Cov", "ΔCov (mean ± SD)", "GCMs ΔCov>0", "GCMs Fut>0", "Curve rev. (%)", "Area ≥1 rev. (%)"]
+    s8_specs = [
+        ("Primary 9 crops (68 pairs)", "SSP5-8.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp585", "hygro_85", "all_curated_crop_attributed"),
+        ("Primary 9 crops (68 pairs)", "SSP5-8.5 / ramp", "primary_9crops_68pairs", "ssp585", "hygro_ramp", "all_curated_crop_attributed"),
+        ("Primary 9 crops (68 pairs)", "SSP2-4.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp245", "hygro_85", "all_curated_crop_attributed"),
+        ("Annual 8 crops (66 pairs)", "SSP5-8.5 / RH ≥ 85%", "annual_8crops_66pairs", "ssp585", "hygro_85", "all_curated_crop_attributed"),
+        ("Annual 8 crops (66 pairs)", "SSP5-8.5 / ramp", "annual_8crops_66pairs", "ssp585", "hygro_ramp", "all_curated_crop_attributed"),
+        ("Excl. <i>U. hordei</i> & <i>P. philippinensis</i> (66)", "SSP5-8.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp585", "hygro_85", "sens_exclude_idx30_and_48"),
+        ("IN: illustrative aerial rusts (3)", "SSP5-8.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp585", "hygro_85", "IN_aerial_example_3rusts"),
+        ("SG: aerial + floral proxy (13)", "SSP5-8.5 / RH ≥ 85%", "primary_9crops_68pairs", "ssp585", "hygro_85", "SG_aerial_floral_disease_proxy"),
+    ]
     s8_rows = []
-    for ts in d["task_statuses"]:
-        sid = ts["source_id"]
-        m = man_by_id[sid]
-        cal_fam = ts["period_diagnostics"]["hist"]["calendar_family"]
-        bc_d = ts["era5_bias_correction_diagnostics"]
-        ps_b = ts.get("ps_3hr_vs_amon_benchmark")
-        s8_rows.append([
-            sid, ts["member_id"], m["grid_label"], ts["modeling_center"], cal_fam.replace("_", " "),
-            f"{int(ts['land_mask_diagnostics']['n_unique_matched_land_cells']):,}",
-            f"{bc_d['mean_gcm_minus_era5_c']:+.2f} (MAE {bc_d['mae_gcm_vs_era5_c']:.2f})",
-            f"{ps_b['rh_mae_pct_3hrps_vs_amonps']:.3f}" if ps_b else "—",
-            f"{ps_b['rh85_gate_agreement_pct']:.2f}" if ps_b else "—",
-            f"{ps_b['hygro_coupled_85_mean_abs_diff']:.5f}" if ps_b else "—",
-        ])
-    add_three_line_table(si, s8_hdr, s8_rows, [1.20, 0.78, 0.42, 0.96, 1.06, 0.72, 1.48, 1.15, 0.96, 0.92], font_pt=8.4, left_cols=(0, 1, 2, 3, 4))
+    for slbl, g_lbl, sc, ssp, est, st in s8_specs:
+        hr = df_hyg[(df_hyg["crop_scope"] == sc) & (df_hyg["ssp"] == ssp) & (df_hyg["estimator"] == est) & (df_hyg["panel_stratum"] == st)].iloc[0]
+        ar = df_hag[(df_hag["crop_scope"] == sc) & (df_hag["ssp"] == ssp) & (df_hag["estimator"] == est) & (df_hag["panel_stratum"] == st)].iloc[0]
+        s8_rows.append([slbl, g_lbl, f"{hr['mean_covariance_hist']:+.5f}", f"{hr['mean_covariance_future']:+.5f}", f"{hr['mean_covariance_change']:+.5f} ± {ar['sd_pergcm_cov_change']:.5f}", f"{int(ar['n_gcms_positive_shift'])}/8", f"{int(ar['n_gcms_future_positive'])}/8", f"{hr['covariance_sign_reversal_pct']:.2f}", f"{hr['union_pct_area_any_cov_reversal']:.2f}"])
+    add_three_line_table(si, s8_hdr, s8_rows, [2.05, 1.25, 0.80, 0.80, 1.44, 0.76, 0.76, 0.86, 0.96], font_pt=9.0, left_cols=(0, 1))
 
     si_docx = OUT_DIR / "Supplementary_Information_R4.docx"
     si.save(si_docx)
@@ -1413,7 +1434,7 @@ def main() -> None:
         add_rich_p(
             cl,
             f"Beyond quantifying this bias, we provide an immediate, zero-parameter numerical remedy—mean-preserving three-point Gauss–Chebyshev quadrature (GC3-M)—requiring only native daily minimum, maximum, and mean temperatures to reduce monthly projection error by 94.7% and hourly ERA5 error by 95.1% to the scale of 3-hourly sampling discretization, while also revealing unanimous 8/8-model positive shifts and regional sign reversals in sub-daily thermal–humidity covariance across all 32 evaluated model-level combinations. "
-            f"All 51 legacy panel entries were audited against digitized Togashi cardinal-temperature records (474 matched entries across 50 functions; complete decision ledger in Supplementary Data 1), all code and verification suites are publicly available at {GITHUB_URL} (archived on Zenodo: {ZENODO_DOI}), and no portion of this manuscript is under consideration elsewhere. "
+            f"All 51 legacy panel entries were audited against digitized Togashi cardinal-temperature records (474 matched entries across 50 functions; complete decision table in Supplementary Data 1), all code and verification suites are publicly available at {GITHUB_URL} (archived on Zenodo: {ZENODO_DOI}), and no portion of this manuscript is under consideration elsewhere. "
             f"We look forward to your editorial evaluation.",
             size=11.0, space_after=8, line_spacing=1.25,
         )
